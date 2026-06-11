@@ -1,0 +1,458 @@
+.mfa-lab-page .landing-nav-current {
+  font-size: 0.85rem;
+  color: #c084fc;
+  font-weight: 600;
+}
+
+[data-theme="light"] .mfa-lab-page .landing-nav-current {
+  color: #6d28d9;
+}
+
+.mfa-lab-main {
+  padding-block: 2.5rem 2.5rem;
+}
+
+.mfa-lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.mfa-lab-toolbar-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+}
+
+.mfa-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.mfa-stat strong {
+  font-size: 0.95rem;
+  color: #c084fc;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="light"] .mfa-stat strong {
+  color: #6d28d9;
+}
+
+.mfa-totp-badge {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(168, 85, 247, 0.08);
+  color: #d8b4fe;
+  font-family: ui-monospace, monospace;
+}
+
+.mfa-totp-badge--idle {
+  color: var(--text-muted);
+  background: var(--bg);
+}
+
+.mfa-totp-badge--active {
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.mfa-totp-badge--urgent {
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+[data-theme="light"] .mfa-totp-badge--active {
+  color: #15803d;
+}
+
+[data-theme="light"] .mfa-totp-badge--urgent {
+  color: #b45309;
+}
+
+.mfa-lab-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mfa-meta-bar {
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  font-size: 0.75rem;
+  color: #d8b4fe;
+}
+
+[data-theme="light"] .mfa-meta-bar {
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.06);
+}
+
+.mfa-lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1rem;
+  align-items: start;
+  min-height: 480px;
+}
+
+@media (max-width: 900px) {
+  .mfa-lab-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mfa-login-panel {
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+.mfa-step-flow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.mfa-step-flow-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.mfa-step-flow-item.is-active .mfa-step-flow-num {
+  background: rgba(168, 85, 247, 0.25);
+  color: #e9d5ff;
+  border-color: rgba(192, 132, 252, 0.45);
+}
+
+.mfa-step-flow-item.is-done .mfa-step-flow-num {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.mfa-step-flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mfa-step-flow-line {
+  flex: 1;
+  min-width: 1.5rem;
+  height: 1px;
+  background: var(--border);
+}
+
+.mfa-login-window {
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .mfa-login-window {
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.08);
+}
+
+.mfa-login-titlebar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.85rem;
+  background: rgba(168, 85, 247, 0.08);
+  border-bottom: 1px solid var(--border);
+}
+
+.mfa-login-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: 0.2rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.mfa-login-dot:nth-child(1) { background: #f87171; }
+.mfa-login-dot:nth-child(2) { background: #fbbf24; }
+.mfa-login-dot:nth-child(3) { background: #4ade80; }
+
+.mfa-login-title {
+  flex: 1;
+  margin-left: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mfa-login-lang {
+  flex-shrink: 0;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.mfa-login-body {
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+
+.mfa-step-panel.hidden {
+  display: none;
+}
+
+.mfa-panel-heading {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: #e9d5ff;
+}
+
+.mfa-panel-heading--success {
+  color: #86efac;
+}
+
+[data-theme="light"] .mfa-panel-heading {
+  color: #5b21b6;
+}
+
+[data-theme="light"] .mfa-panel-heading--success {
+  color: #15803d;
+}
+
+.mfa-panel-lead {
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.mfa-field {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.mfa-field span {
+  display: block;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+}
+
+.mfa-field input {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.mfa-field--totp input {
+  font-family: ui-monospace, monospace;
+  font-size: 1.35rem;
+  letter-spacing: 0.35em;
+  text-align: center;
+  padding: 0.65rem;
+}
+
+.mfa-step2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.mfa-success-card {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.mfa-success-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.mfa-success-card code {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: #86efac;
+  word-break: break-all;
+}
+
+[data-theme="light"] .mfa-success-card code {
+  color: #15803d;
+}
+
+.mfa-status {
+  margin: 0.85rem 0 0;
+  font-size: 0.82rem;
+  min-height: 1.25rem;
+  color: var(--text-muted);
+}
+
+.mfa-status[data-state="ok"] {
+  color: #86efac;
+}
+
+.mfa-status[data-state="error"] {
+  color: #fca5a5;
+}
+
+[data-theme="light"] .mfa-status[data-state="ok"] {
+  color: #15803d;
+}
+
+[data-theme="light"] .mfa-status[data-state="error"] {
+  color: #b91c1c;
+}
+
+.mfa-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: sticky;
+  top: 5rem;
+}
+
+.mfa-inspector-card {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.mfa-inspector-card--output {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+.mfa-inspector-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.mfa-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.mfa-hint code {
+  font-size: 0.72rem;
+  color: #c084fc;
+}
+
+[data-theme="light"] .mfa-hint code {
+  color: #6d28d9;
+}
+
+.mfa-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mfa-secret-display {
+  display: block;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: #c084fc;
+  word-break: break-all;
+}
+
+[data-theme="light"] .mfa-secret-display {
+  color: #6d28d9;
+}
+
+.mfa-output {
+  flex: 1;
+  margin: 0;
+  padding: 0.75rem;
+  min-height: 8rem;
+  max-height: 280px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #1a0a28;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #e9d5ff;
+  white-space: pre-wrap;
+}
+
+[data-theme="light"] .mfa-output {
+  color: #4c1d95;
+  background: #faf5ff;
+}
+
+@media (max-width: 900px) {
+  .mfa-step-flow {
+    flex-wrap: wrap;
+  }
+
+  .mfa-step-flow-line {
+    display: none;
+  }
+}

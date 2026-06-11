@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="MFA two-step login illustration">
+  <defs>
+    <linearGradient id="mfa-bg" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a855f7" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="mfa-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#mfa-bg)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#1a0a28" stroke="#6b21a8" stroke-width="1.5"/>
+  <text x="44" y="52" fill="#d8b4fe" font-family="ui-monospace,monospace" font-size="11">/api/mfa &#183; TOTP simulator</text>
+  <g filter="url(#mfa-shadow)">
+    <rect x="56" y="72" width="160" height="200" rx="12" fill="#2e1065" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="76" y="100" fill="#e9d5ff" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Step 1</text>
+    <text x="76" y="120" fill="#c084fc" font-family="ui-monospace,monospace" font-size="9">POST /login</text>
+    <rect x="76" y="132" width="120" height="28" rx="6" fill="#1a0a28" stroke="#7c3aed"/>
+    <text x="86" y="150" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="8">email + password</text>
+    <text x="76" y="178" fill="#86efac" font-family="ui-monospace,monospace" font-size="8">&#10003; challengeId</text>
+    <text x="76" y="196" fill="#86efac" font-family="ui-monospace,monospace" font-size="8">mfaRequired: true</text>
+    <rect x="264" y="72" width="160" height="200" rx="12" fill="#2e1065" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="284" y="100" fill="#e9d5ff" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Step 2</text>
+    <text x="284" y="120" fill="#c084fc" font-family="ui-monospace,monospace" font-size="9">POST /login/complete</text>
+    <rect x="284" y="132" width="120" height="36" rx="6" fill="#1a0a28" stroke="#7c3aed"/>
+    <text x="294" y="150" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="10" letter-spacing="0.2em">4 8 2 9 1 3</text>
+    <text x="294" y="164" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="7">6-digit TOTP</text>
+    <text x="284" y="196" fill="#86efac" font-family="ui-monospace,monospace" font-size="8">&#10003; token issued</text>
+    <text x="284" y="214" fill="#86efac" font-family="ui-monospace,monospace" font-size="8">mfaVerified: true</text>
+    <path d="M216 172h40" stroke="#c084fc" stroke-width="2" stroke-dasharray="5 4"/>
+    <polygon points="256,172 248,168 248,176" fill="#c084fc"/>
+    <rect x="88" y="292" width="304" height="28" rx="6" fill="#0f0518" stroke="#6b21a8"/>
+    <text x="104" y="310" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="9">GET /api/mfa/test-code &#8594; current TOTP for automation</text>
+  </g>
+</svg>

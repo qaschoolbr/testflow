@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swagger UI — TestFlow API</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" />
+  <link rel="stylesheet" href="/api/css/api.css" />
+</head>
+<body data-page="api-docs" class="landing-page api-portal api-docs-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="swagger-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/api/" class="portal-back-link" data-testid="nav-back-api" aria-label="Back to API portal">←</a>
+        <a href="/api/" class="logo" data-testid="api-logo">
+          <span class="logo-mark" aria-hidden="true">API</span>
+          TestFlow API
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow API navigation">
+        <a href="/api/#endpoints" data-testid="nav-endpoints">Endpoints</a>
+        <a href="/api/#journey" data-testid="nav-journey">Training path</a>
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-swagger-current">Swagger UI</span>
+        <a href="/api/openapi.yaml" class="btn btn-secondary landing-nav-cta" data-testid="nav-openapi" download>OpenAPI spec</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="swagger-docs-main">
+    <section class="docs-intro" data-testid="swagger-intro">
+      <div class="docs-intro-inner">
+        <p class="hero-eyebrow docs-intro-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          Interactive docs · <code>/api/docs.html</code>
+        </p>
+        <h1>Swagger UI</h1>
+        <p class="docs-intro-lead">
+          Explore and execute TestFlow REST operations — auth, users CRUD, catalog, and training endpoints.
+          Use <strong>Authorize</strong> with a token from <code>POST /api/auth/login</code>.
+        </p>
+        <div class="hero-credentials docs-intro-credentials" data-testid="swagger-credentials">
+          <span class="hero-credentials-label">Demo login</span>
+          <code>demo@automation.io</code>
+          <span class="hero-credentials-sep">/</span>
+          <code>Demo123!</code>
+        </div>
+      </div>
+    </section>
+
+    <div class="swagger-panel">
+      <div id="swagger-ui" class="swagger-wrap" data-testid="swagger-ui-container"></div>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="swagger-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">API</span>
+        <span>TestFlow API · Swagger UI</span>
+      </div>
+      <p class="landing-footer-meta">
+        Token header: <code>Authorization: Bearer &lt;token&gt;</code> · Spec: <a href="/api/openapi.yaml">openapi.yaml</a>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/api/">API portal</a>
+        <a href="/api/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js"></script>
+  <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-standalone-preset.js"></script>
+  <script>
+    function swaggerSyntaxTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'light' ? 'agate' : 'monokai'
+    }
+
+    function initSwaggerUi() {
+      window.ui = SwaggerUIBundle({
+        url: '/api/openapi.yaml',
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+        layout: 'StandaloneLayout',
+        tryItOutEnabled: true,
+        persistAuthorization: true,
+        displayRequestDuration: true,
+        filter: true,
+        docExpansion: 'list',
+        defaultModelsExpandDepth: 1,
+        syntaxHighlight: { theme: swaggerSyntaxTheme() },
+      })
+    }
+
+    window.onload = initSwaggerUi
+  </script>
+</body>
+</html>

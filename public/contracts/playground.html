@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contracts Playground — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/contracts/css/landing.css" />
+  <link rel="stylesheet" href="/contracts/css/lab.css" />
+</head>
+<body data-page="contracts-playground" class="landing-page contracts-portal contracts-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+  <header class="landing-header" data-testid="contracts-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/contracts/" class="portal-back-link" data-testid="nav-back" aria-label="Back to Contracts portal">←</a>
+        <a href="/contracts/" class="logo" data-testid="contracts-logo">
+          <span class="logo-mark" aria-hidden="true">PC</span>
+          TestFlow Contracts
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Contracts lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Playground</span>
+        <a href="/api/contracts/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="contracts-lab-main">
+    <div class="contracts-meta-bar" data-testid="meta-bar">Loading…</div>
+    <div class="contracts-body">
+      <aside class="contracts-sidebar" data-testid="contracts-sidebar">
+        <h3 class="contracts-sidebar-title">Verify pact</h3>
+        <label>Consumer<input data-testid="consumer-input" value="testflow-web" /></label>
+        <label>Provider<input data-testid="provider-input" value="sandbox-api" /></label>
+        <button type="button" class="btn btn-primary" data-testid="verify-btn">Verify pact</button>
+        <button type="button" class="btn btn-secondary" data-testid="list-btn">List pacts</button>
+        <button type="button" class="btn btn-secondary" data-testid="reset-btn">Reset seed</button>
+        <hr class="contracts-sidebar-divider" />
+        <h3 class="contracts-sidebar-title">Breaking changes</h3>
+        <button type="button" class="btn btn-secondary" data-testid="v1-btn">GET users v1</button>
+        <button type="button" class="btn btn-secondary" data-testid="v2-btn">GET users v2</button>
+        <button type="button" class="btn btn-secondary" data-testid="diff-btn">Schema diff</button>
+        <span class="contracts-query-status" data-testid="query-status">Ready</span>
+      </aside>
+      <section class="contracts-panel">
+        <div class="contracts-panel-header">Result</div>
+        <pre class="contracts-output" data-testid="result-output">Run verify or compare schemas.</pre>
+      </section>
+      <section class="contracts-panel">
+        <div class="contracts-panel-header">Pacts</div>
+        <pre class="contracts-output" data-testid="pacts-output">—</pre>
+      </section>
+    </div>
+  </main>
+  <footer class="landing-footer" data-testid="contracts-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">PC</span> TestFlow Contracts</div>
+      <p class="landing-footer-meta">Verify: <code>POST /api/contracts/verify</code> · Lab: <code>/contracts/playground.html</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/contracts/">Contracts portal</a>
+        <a href="/api/contracts/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/contracts/js/playground.js"></script>
+</body>
+</html>

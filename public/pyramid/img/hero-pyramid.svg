@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="Test automation pyramid illustration">
+  <defs>
+    <linearGradient id="py-bg" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#78350f" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="py-e2e" x1="240" y1="72" x2="240" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a16207"/>
+      <stop offset="1" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="py-int" x1="240" y1="112" x2="240" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b45309"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="py-comp" x1="240" y1="156" x2="240" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d97706"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="py-unit" x1="240" y1="200" x2="240" y2="248" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="py-glow" x1="240" y1="72" x2="240" y2="248" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fcd34d" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="py-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="360" rx="16" fill="url(#py-bg)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#1c1917" stroke="#d97706" stroke-width="1.5"/>
+
+  <text x="44" y="52" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="11">Test pyramid guide &#183; /pyramid/</text>
+
+  <!-- side annotations (outside pyramid) -->
+  <text x="52" y="92" fill="#78716c" font-family="ui-monospace,monospace" font-size="8">few</text>
+  <text x="52" y="108" fill="#57534e" font-family="ui-monospace,monospace" font-size="7">tests</text>
+  <path d="M68 96h18" stroke="#57534e" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="52" y="232" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="8">many</text>
+  <text x="52" y="248" fill="#78716c" font-family="ui-monospace,monospace" font-size="7">tests</text>
+  <path d="M68 240h18" stroke="#78716c" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <text x="428" y="92" fill="#78716c" font-family="ui-monospace,monospace" font-size="8" text-anchor="end">slow</text>
+  <path d="M394 96h18" stroke="#57534e" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="428" y="232" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="8" text-anchor="end">fast</text>
+  <path d="M394 240h18" stroke="#78716c" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <g filter="url(#py-shadow)">
+    <ellipse cx="240" cy="158" rx="148" ry="98" fill="url(#py-glow)"/>
+
+    <!-- pyramid — centered, no overlapping panels -->
+    <polygon points="240,72 292,108 188,108" fill="url(#py-e2e)" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="200" y1="100" x2="280" y2="100" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <text x="240" y="96" fill="#fef3c7" font-family="system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle">E2E</text>
+    <text x="240" y="106" fill="#fde68a" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle">10%</text>
+
+    <polygon points="188,112 292,112 322,152 158,152" fill="url(#py-int)" stroke="#92400e" stroke-width="1.5"/>
+    <line x1="170" y1="144" x2="310" y2="144" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <text x="240" y="136" fill="#fff7ed" font-family="system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle">Integration</text>
+    <text x="240" y="146" fill="#fed7aa" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle">20%</text>
+
+    <polygon points="158,156 322,156 352,196 128,196" fill="url(#py-comp)" stroke="#b45309" stroke-width="1.5"/>
+    <line x1="140" y1="188" x2="340" y2="188" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <text x="240" y="180" fill="#fff" font-family="system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle">Component</text>
+    <text x="240" y="190" fill="#ffedd5" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle">20%</text>
+
+    <polygon points="128,200 352,200 382,248 98,248" fill="url(#py-unit)" stroke="#f59e0b" stroke-width="1.5"/>
+    <line x1="112" y1="240" x2="368" y2="240" stroke="rgba(28,25,23,0.15)" stroke-width="1"/>
+    <text x="240" y="228" fill="#1c1917" font-family="system-ui,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Unit</text>
+    <text x="240" y="240" fill="#78350f" font-family="ui-monospace,monospace" font-size="8.5" text-anchor="middle">50%</text>
+  </g>
+
+  <!-- ratio bar below pyramid -->
+  <g>
+    <rect x="98" y="262" width="284" height="10" rx="5" fill="#292524" stroke="#57534e" stroke-width="1"/>
+    <rect x="98" y="262" width="28" height="10" rx="5" fill="#78350f"/>
+    <rect x="126" y="262" width="57" height="10" fill="#92400e"/>
+    <rect x="183" y="262" width="57" height="10" fill="#b45309"/>
+    <rect x="240" y="262" width="142" height="10" rx="5" fill="#f59e0b"/>
+    <text x="112" y="284" fill="#a8a29e" font-family="ui-monospace,monospace" font-size="7" text-anchor="middle">E2E</text>
+    <text x="154" y="284" fill="#a8a29e" font-family="ui-monospace,monospace" font-size="7" text-anchor="middle">API</text>
+    <text x="211" y="284" fill="#a8a29e" font-family="ui-monospace,monospace" font-size="7" text-anchor="middle">CT</text>
+    <text x="311" y="284" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="7" text-anchor="middle">Unit</text>
+  </g>
+
+  <!-- footer only -->
+  <rect x="56" y="300" width="368" height="28" rx="6" fill="#0c0a09" stroke="#78350f"/>
+  <circle cx="72" cy="314" r="4" fill="#fbbf24"/>
+  <text x="82" y="318" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="8">4 layers &#183; click to explore &#183; ?layer=unit &#183; any stack</text>
+</svg>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Playground — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/security/css/landing.css" />
+  <link rel="stylesheet" href="/security/css/playground.css" />
+</head>
+<body data-page="security-playground" class="landing-page security-portal security-playground-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header security-playground-header" data-testid="security-playground-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/security/" class="portal-back-link" data-testid="nav-back-security" aria-label="Back to Security portal">←</a>
+        <a href="/security/" class="logo" data-testid="security-logo">
+          <span class="logo-mark" aria-hidden="true">SEC</span>
+          TestFlow Security
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Security playground navigation">
+        <a href="/security/" data-testid="nav-portal">Portal</a>
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-playground-current">Playground</span>
+        <a href="/api/security/meta" class="btn btn-primary landing-nav-cta" data-testid="nav-meta" target="_blank" rel="noopener noreferrer">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="security-playground-main">
+    <div class="sec-playground-toolbar">
+      <div class="sec-playground-toolbar-inner">
+        <div class="sec-playground-intro">
+          <p class="sec-playground-eyebrow" data-testid="playground-eyebrow">
+            <span class="sec-playground-eyebrow-dot"></span>
+            OWASP training surface · <code>/security/playground.html</code>
+          </p>
+          <h1 class="sec-playground-title" data-testid="playground-title">Security playground</h1>
+          <p class="sec-playground-lead" data-testid="playground-lead">
+            Probe intentionally vulnerable API scenarios — injection, IDOR, auth bypass, data exposure,
+            missing headers, CSRF, and weak JWT validation. For DAST, API security, and CI pipeline checks.
+          </p>
+        </div>
+        <div class="sec-playground-stats" aria-label="Playground highlights" data-testid="playground-stats">
+          <div class="sec-playground-stat"><strong>8</strong><span>Scenarios</span></div>
+          <div class="sec-playground-stat"><strong>OWASP</strong><span>Top 10</span></div>
+          <div class="sec-playground-stat"><strong>DAST</strong><span>Ready</span></div>
+        </div>
+      </div>
+
+      <div class="sec-playground-banner" data-testid="playground-banner" role="status">
+        <span class="sec-playground-banner-icon" aria-hidden="true">⚠</span>
+        <span>These endpoints are <strong>intentionally insecure</strong> for QA training. Do not reuse patterns in production.</span>
+      </div>
+
+      <nav class="sec-scenario-nav" aria-label="Quick scenario select" data-testid="scenario-nav">
+        <button type="button" class="sec-scenario-chip is-active" data-scenario="sqli" data-testid="scenario-chip-sqli">SQLi</button>
+        <button type="button" class="sec-scenario-chip" data-scenario="xss" data-testid="scenario-chip-xss">XSS</button>
+        <button type="button" class="sec-scenario-chip" data-scenario="idor" data-testid="scenario-chip-idor">IDOR</button>
+        <button type="button" class="sec-scenario-chip" data-scenario="auth-bypass" data-testid="scenario-chip-auth">Auth</button>
+        <button type="button" class="sec-scenario-chip" data-scenario="exposure" data-testid="scenario-chip-exposure">Exposure</button>
+        <button type="button" class="sec-scenario-chip" data-scenario="headers" data-testid="scenario-chip-headers">Headers</button>
+        <button type="button" class="sec-scenario-chip" data-scenario="csrf" data-testid="scenario-chip-csrf">CSRF</button>
+        <button type="button" class="sec-scenario-chip" data-scenario="jwt-weak" data-testid="scenario-chip-jwt">JWT</button>
+      </nav>
+
+      <div class="sec-live-stats" data-testid="stats-bar" role="status" aria-live="polite" aria-atomic="true">
+        <div class="sec-live-stats-inner">
+          <p class="sec-live-stats-label">
+            <span class="sec-live-stats-dot" aria-hidden="true"></span>
+            Probe stats
+          </p>
+          <dl class="sec-live-stats-metrics">
+            <div class="sec-live-stats-metric">
+              <dt>Probes</dt>
+              <dd data-testid="stats-probes">—</dd>
+            </div>
+            <div class="sec-live-stats-metric">
+              <dt>Scenario</dt>
+              <dd data-testid="stats-scenario">—</dd>
+            </div>
+            <div class="sec-live-stats-metric">
+              <dt>Session</dt>
+              <dd data-testid="stats-started"><time datetime="">—</time></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-playground-shell">
+      <aside class="sec-sidebar" data-testid="sec-sidebar">
+        <div class="sec-control-panel">
+          <div class="sec-control-head">
+            <h2>Scenario runner</h2>
+            <p>Pick a vulnerability class and send a probe request.</p>
+          </div>
+
+          <label class="sec-field">
+            <span class="sec-field-label">Scenario</span>
+            <select data-testid="scenario-select" aria-label="Security scenario">
+              <option value="sqli">SQL injection (mock)</option>
+              <option value="xss">Reflected XSS echo</option>
+              <option value="idor">IDOR – notes by ID</option>
+              <option value="auth-bypass">Broken authentication</option>
+              <option value="exposure">Sensitive data exposure</option>
+              <option value="headers">Missing security headers</option>
+              <option value="csrf">CSRF – state change</option>
+              <option value="jwt-weak">Weak JWT validation</option>
+            </select>
+          </label>
+
+          <p class="sec-owasp-tag" data-testid="scenario-owasp">A03:2021 – Injection</p>
+
+          <div class="sec-endpoint-hint" data-testid="scenario-endpoint">
+            <span class="sec-method sec-method-get" data-testid="scenario-method">GET</span>
+            <code>/api/security/sqli/search?q=…</code>
+          </div>
+
+          <div class="sec-dynamic-fields" data-testid="dynamic-fields"></div>
+
+          <div class="sec-control-actions">
+            <button type="button" class="btn btn-primary" data-testid="run-btn">Run probe</button>
+            <button type="button" class="btn btn-secondary" data-testid="reset-btn">Reset stats</button>
+          </div>
+          <p class="sec-run-status" data-testid="run-status" role="status">Ready</p>
+        </div>
+
+        <div class="sec-finding-panel" data-testid="finding-panel">
+          <h3>Expected finding</h3>
+          <p data-testid="finding-text">Unsanitized query echoed in SQL-like response — test input validation and parameterized queries.</p>
+        </div>
+      </aside>
+
+      <section class="sec-response-panel" aria-label="Probe response" data-testid="response-panel">
+        <div class="sec-response-head">
+          <h2>Response</h2>
+          <span class="sec-response-meta" data-testid="response-meta">Select a scenario and run.</span>
+        </div>
+        <pre class="sec-output" data-testid="result-output">Run a probe to inspect the vulnerable API response.</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="landing-footer sec-playground-footer" data-testid="security-playground-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">SEC</span> TestFlow Security</div>
+      <p class="landing-footer-meta">Playground: <code>/security/playground.html</code> · Meta: <code>GET /api/security/meta</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/security/">Security portal</a>
+        <a href="/oauth/">OAuth portal</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/security/js/playground.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>i18n Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/i18n/css/landing.css" />
+  <link rel="stylesheet" href="/i18n/css/lab.css" />
+</head>
+<body data-page="lab" class="landing-page i18n-portal i18n-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+  <header class="landing-header" data-testid="i18n-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/i18n/" class="portal-back-link" data-testid="nav-back" aria-label="Back to i18n portal">←</a>
+        <a href="/i18n/" class="logo" data-testid="i18n-logo">
+          <span class="logo-mark" aria-hidden="true">i18n</span>
+          TestFlow i18n
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow i18n lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Locale lab</span>
+        <a href="/api/i18n/messages?locale=en" data-testid="nav-api">API messages</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="i18n-lab-main" data-testid="i18n-lab-main">
+    <div class="i18n-locale-bar" data-testid="locale-bar">
+      <label for="locale-select">Language</label>
+      <select id="locale-select" class="i18n-locale-select" data-testid="locale-select" aria-label="Select language"></select>
+      <span class="i18n-locale-badge" data-testid="locale-badge">en</span>
+      <span class="i18n-locale-badge" data-testid="dir-badge">LTR</span>
+    </div>
+    <div class="i18n-lab-content">
+      <section class="i18n-section" data-testid="section-headings">
+        <h2 data-i18n="lab.title">Welcome to TestFlow</h2>
+        <p class="desc" data-i18n="lab.subtitle">Internationalization training lab</p>
+        <p class="i18n-demo-value" data-i18n="lab.greeting" data-testid="greeting-text">Hello, Demo User!</p>
+        <button type="button" class="btn btn-primary" data-i18n="lab.cta" data-testid="cta-button">Get started</button>
+      </section>
+      <section class="i18n-section" data-testid="section-plural">
+        <h2>Pluralization</h2>
+        <p class="desc">Rules differ per locale (zero / one / other).</p>
+        <div class="i18n-plural-controls">
+          <button type="button" data-testid="plural-minus" aria-label="Decrease count">−</button>
+          <span class="i18n-plural-count" data-testid="plural-count">2</span>
+          <button type="button" data-testid="plural-plus" aria-label="Increase count">+</button>
+        </div>
+        <p class="i18n-demo-value" data-testid="plural-text">2 items in cart</p>
+      </section>
+      <section class="i18n-section" data-testid="section-formats">
+        <h2>Locale formats</h2>
+        <p class="desc">Date, currency, and number formatting via Intl API.</p>
+        <p><span data-i18n="lab.date.label">Today's date</span>: <strong data-testid="formatted-date">—</strong></p>
+        <p><span data-i18n="lab.currency.label">Product price</span>: <strong data-testid="formatted-currency">—</strong></p>
+        <p><span data-i18n="lab.number.label">Downloads</span>: <strong data-testid="formatted-number">—</strong></p>
+      </section>
+      <section class="i18n-section" data-testid="section-form">
+        <h2>Form labels</h2>
+        <p class="desc">Labels and buttons update with locale.</p>
+        <form data-testid="i18n-form" novalidate>
+          <div class="field-group">
+            <label for="i18n-name" data-i18n="lab.form.name">Full name</label>
+            <input type="text" id="i18n-name" data-testid="i18n-name-input"
+                   data-i18n-placeholder="lab.form.name" placeholder="Full name" />
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="lab.form.submit" data-testid="i18n-form-submit">Save</button>
+        </form>
+        <p role="status" data-testid="form-status" hidden style="margin-top:0.75rem;color:#86efac;font-size:0.85rem;"></p>
+      </section>
+      <section class="i18n-section" data-testid="section-nav">
+        <h2>Navigation strings</h2>
+        <p class="desc">Simulated nav items — assert text per locale.</p>
+        <nav aria-label="Demo navigation" style="display:flex;gap:1rem;">
+          <a href="#" data-i18n="lab.nav.home" data-testid="nav-home">Home</a>
+          <a href="#" data-i18n="lab.nav.settings" data-testid="nav-settings">Settings</a>
+        </nav>
+      </section>
+      <section class="i18n-section" data-testid="section-missing">
+        <h2>Missing translation</h2>
+        <p class="desc">Key exists in EN but not in other locales — fallback behavior.</p>
+        <p class="i18n-missing-key" data-testid="missing-key-text" data-i18n="lab.missing">__MISSING_KEY__</p>
+      </section>
+      <section class="i18n-section" data-testid="section-api">
+        <h2>API i18n endpoint</h2>
+        <p class="desc">Fetch messages from <code>GET /api/i18n/messages?locale=</code></p>
+        <button type="button" class="btn btn-secondary" data-testid="fetch-api-btn">Fetch API messages</button>
+        <pre class="i18n-api-result" data-testid="api-i18n-result">Click to fetch…</pre>
+      </section>
+    </div>
+  </main>
+  <footer class="landing-footer" data-testid="i18n-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">i18n</span> TestFlow i18n</div>
+      <p class="landing-footer-meta">Storage: <code>sandbox-i18n-locale</code> · API: <code>/api/i18n/messages?locale=</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/i18n/">i18n portal</a>
+        <a href="/api/i18n/messages?locale=en">API messages (en)</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="module" src="/i18n/js/i18n-lab.js"></script>
+</body>
+</html>

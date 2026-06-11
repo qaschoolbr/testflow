@@ -1,0 +1,47 @@
+# TestFlow Sandbox — GraphQL Schema
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: String!
+  active: Boolean!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  price: Float!
+  category: String!
+}
+
+type Order {
+  id: ID!
+  productId: ID!
+  quantity: Int!
+  total: Float!
+  status: String!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type Query {
+  health: String!
+  users(role: String, active: Boolean): [User!]!
+  user(id: ID!): User
+  products: [Product!]!
+  product(id: ID!): Product
+  me: User
+  slowMessage: String!
+}
+
+type Mutation {
+  login(email: String!, password: String!): AuthPayload!
+  createUser(name: String!, email: String!, role: String): User!
+  updateUser(id: ID!, name: String, email: String, role: String, active: Boolean): User
+  deleteUser(id: ID!): Boolean!
+  createOrder(productId: ID!, quantity: Int): Order!
+}

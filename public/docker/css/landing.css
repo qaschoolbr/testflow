@@ -1,0 +1,1075 @@
+.landing-page.docker-portal .logo-mark,
+.landing-page.docker-portal .logo-mark--sm {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.landing-page.docker-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #93c5fd, #3b82f6 50%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.docker-portal .hero-eyebrow {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+}
+
+.landing-page.docker-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+}
+
+.landing-page.docker-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+}
+
+.landing-page.docker-portal .section-eyebrow {
+  color: #60a5fa;
+}
+
+.landing-page.docker-portal .stat-item strong {
+  background: linear-gradient(135deg, #e8edf4, #93c5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.docker-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(29, 78, 216, 0.08) 100%);
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+.landing-page.docker-portal .cta-banner-actions {
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.landing-page.docker-portal .cta-banner-actions .btn {
+  white-space: nowrap;
+}
+
+.landing-page.docker-portal .pages-note a,
+.landing-page.docker-portal .section-subtitle a,
+.landing-page.docker-portal .cta-banner p a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.landing-page.docker-portal .pages-note a:hover,
+.landing-page.docker-portal .section-subtitle a:hover,
+.landing-page.docker-portal .cta-banner p a:hover {
+  text-decoration: underline;
+}
+
+.docker-formats-note {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.docker-formats-note--center {
+  margin-top: 1.25rem;
+}
+
+.features--compact {
+  padding-top: 0;
+}
+
+.features--compact .section-inner {
+  padding-top: 0;
+}
+
+/* App map */
+
+.docker-pages-map-inner {
+  text-align: center;
+}
+
+.docker-pages-row {
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.docker-pages-row .feature-card {
+  flex: 0 1 340px;
+  width: 340px;
+  max-width: 100%;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.docker-pages-row .feature-card--link:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.docker-page-tag {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #60a5fa;
+  font-family: ui-monospace, monospace;
+}
+
+.docker-pages-note {
+  max-width: 720px;
+  margin: 1.25rem auto 0;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .docker-pages-row {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .docker-pages-row .feature-card {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+/* Workflow panel */
+
+.docker-workflow-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.docker-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.docker-flow-card {
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid var(--border);
+}
+
+.docker-flow-card:last-child {
+  border-right: none;
+}
+
+.docker-flow-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.docker-flow-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.docker-flow-card p {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.docker-flow-card code {
+  font-size: 0.72rem;
+  color: #60a5fa;
+}
+
+.docker-flow-response {
+  font-size: 0.74rem !important;
+  color: var(--text-muted) !important;
+}
+
+.docker-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid var(--border);
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.docker-chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.docker-chip:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.docker-chip strong {
+  color: #60a5fa;
+  font-family: ui-monospace, monospace;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.docker-chip span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .docker-flow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .docker-flow-card {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .docker-flow-card:last-child {
+    border-bottom: none;
+  }
+
+  .docker-chip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .docker-chip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* RUN vs COMPOSE compare */
+
+.docker-mode-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.docker-mode-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.docker-mode-card--run {
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.docker-mode-card--compose {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.docker-mode-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.docker-mode-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+}
+
+.docker-mode-badge--compose {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.docker-mode-endpoint {
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: #60a5fa;
+}
+
+.docker-mode-card pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #bfdbfe;
+  background: #0a1628;
+  white-space: pre-wrap;
+}
+
+.docker-mode-card--compose pre {
+  color: #bbf7d0;
+  background: #052e16;
+}
+
+.docker-mode-desc {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.docker-mode-vs {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+@media (max-width: 720px) {
+  .docker-mode-compare {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .docker-mode-vs {
+    transform: rotate(90deg);
+  }
+}
+
+.hero-preview-badge--docker-1 {
+  border-color: rgba(37, 99, 235, 0.45);
+  color: #93c5fd;
+}
+
+.hero-preview-badge--docker-2 {
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #60a5fa;
+}
+
+[data-theme="light"] .landing-page.docker-portal .section-eyebrow {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.docker-portal .stat-item strong {
+  background: linear-gradient(135deg, #0f172a, #1d4ed8);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-theme="light"] .landing-page.docker-portal .hero-preview-badge--docker-1 {
+  color: #1e3a8a;
+  border-color: rgba(30, 58, 138, 0.4);
+}
+
+[data-theme="light"] .landing-page.docker-portal .hero-preview-badge--docker-2 {
+  color: #1d4ed8;
+  border-color: rgba(29, 78, 216, 0.4);
+}
+
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .command-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .command-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.command-card {
+  padding: 1.1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.command-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: #93c5fd;
+}
+
+[data-theme="light"] .landing-page.docker-portal .command-card h3 {
+  color: #1e40af;
+}
+
+.command-card-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.command-pill {
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  color: #60a5fa;
+}
+
+[data-theme="light"] .landing-page.docker-portal .command-pill {
+  color: #1e40af;
+}
+
+.command-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 700px) {
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stack-card {
+  padding: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.stack-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.stack-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #93c5fd;
+}
+
+[data-theme="light"] .landing-page.docker-portal .stack-card h3 {
+  color: #1e40af;
+}
+
+.stack-card-count {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+[data-theme="light"] .stack-card-count {
+  color: #15803d;
+}
+
+.stack-services {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.stack-service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.stack-service-name {
+  font-weight: 600;
+  color: #bfdbfe;
+}
+
+[data-theme="light"] .stack-service-name {
+  color: #1e40af;
+}
+
+.stack-service-image {
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.stack-service-ports {
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: #60a5fa;
+}
+
+.image-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .image-catalog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .image-catalog {
+    grid-template-columns: 1fr;
+  }
+}
+
+.image-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.05rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.image-card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .image-card:hover {
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
+}
+
+.image-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.image-card-icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+.image-card--nginx .image-card-icon { background: linear-gradient(135deg, #009639, #006b2d); }
+.image-card--redis .image-card-icon { background: linear-gradient(135deg, #dc2626, #991b1b); }
+.image-card--node .image-card-icon { background: linear-gradient(135deg, #16a34a, #15803d); }
+.image-card--mongo .image-card-icon { background: linear-gradient(135deg, #13aa52, #00684a); color: #001e2b; }
+.image-card--ryuk .image-card-icon { background: linear-gradient(135deg, #334155, #04aa51); }
+.image-card--sandbox .image-card-icon { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+
+.image-card-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.image-card-repo {
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #93c5fd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="light"] .image-card-repo {
+  color: #1d4ed8;
+}
+
+.image-card-tag {
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.image-card-tag::before {
+  content: ':';
+  margin-right: 0.1rem;
+  color: #60a5fa;
+}
+
+.image-card-badge {
+  flex-shrink: 0;
+  font-size: 0.6rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.image-card-badge--seed {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.image-card-badge--tc {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+}
+
+.image-card-badge--app {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="light"] .image-card-badge--seed { color: #15803d; }
+[data-theme="light"] .image-card-badge--tc { color: #4338ca; }
+[data-theme="light"] .image-card-badge--app { color: #1d4ed8; }
+
+.image-card-stats {
+  display: flex;
+  gap: 1rem;
+}
+
+.image-card-stat {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.image-card-stat strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #bfdbfe;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="light"] .image-card-stat strong {
+  color: #1e40af;
+}
+
+.image-card-size {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  overflow: hidden;
+}
+
+.image-card-size-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.image-card[data-size-mb="43"] .image-card-size-fill { width: 5.8%; }
+.image-card[data-size-mb="117"] .image-card-size-fill { width: 15.9%; }
+.image-card[data-size-mb="134"] .image-card-size-fill { width: 18.2%; }
+.image-card[data-size-mb="738"] .image-card-size-fill { width: 100%; }
+.image-card[data-size-mb="15"] .image-card-size-fill { width: 2%; }
+.image-card[data-size-mb="89"] .image-card-size-fill { width: 12.1%; }
+
+.image-card-layers {
+  height: 1.35rem;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(59, 130, 246, 0.55) 0,
+      rgba(59, 130, 246, 0.55) calc((100% / var(--layers)) - 2px),
+      transparent calc((100% / var(--layers)) - 2px),
+      transparent calc(100% / var(--layers))
+    );
+  opacity: 0.85;
+}
+
+[data-theme="light"] .image-card-layers {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(37, 99, 235, 0.45) 0,
+      rgba(37, 99, 235, 0.45) calc((100% / var(--layers)) - 2px),
+      transparent calc((100% / var(--layers)) - 2px),
+      transparent calc(100% / var(--layers))
+    );
+}
+
+.image-card-role {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.image-card-role code {
+  font-size: 0.68rem;
+  color: #60a5fa;
+}
+
+.docker-endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.docker-endpoint-grid .endpoint-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.docker-endpoint-grid .endpoint-card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--shadow, rgba(0, 0, 0, 0.2));
+}
+
+.docker-endpoint-grid .endpoint-method {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-right: 0.35rem;
+  font-family: ui-monospace, monospace;
+}
+
+.docker-endpoint-grid .method-get {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.docker-endpoint-grid .method-post {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+[data-theme="light"] .docker-endpoint-grid .method-get {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.15);
+}
+
+[data-theme="light"] .docker-endpoint-grid .method-post {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.15);
+}
+
+.docker-endpoint-grid .endpoint-path {
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.docker-endpoint-grid .endpoint-card p {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.docker-endpoint-grid .endpoint-card code {
+  font-size: 0.75rem;
+  color: var(--code-accent, #93c5fd);
+}
+
+@media (max-width: 900px) {
+  .docker-endpoint-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .docker-endpoint-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docker-snippet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .docker-snippet-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.snippet-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.snippet-card-header {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #60a5fa;
+}
+
+[data-theme="light"] .snippet-card-header {
+  color: #1d4ed8;
+}
+
+.snippet-card pre {
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #bfdbfe;
+  background: #050a12;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+[data-theme="light"] .snippet-card pre {
+  color: #1e3a8a;
+  background: #f8fafc;
+}
+
+.docker-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .docker-journey-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .docker-journey-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docker-journey-steps .journey-step {
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.docker-journey-steps .journey-step:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+  transform: translateY(-2px);
+}
+
+.docker-journey-steps .journey-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.15);
+  color: #60a5fa;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.docker-journey-steps .journey-step h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.docker-journey-steps .journey-step h4 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.docker-journey-steps .journey-step h4 a:hover {
+  color: #60a5fa;
+}
+
+.docker-journey-steps .journey-step p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.docker-journey-steps .journey-step code {
+  font-size: 0.72rem;
+  color: #60a5fa;
+}
+
+.docker-formats-note strong {
+  color: var(--text);
+}
+
+.docker-formats-note a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.docker-formats-note a:hover {
+  text-decoration: underline;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-journey-steps .journey-step-num {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.docker-portal .snippet-card-header {
+  color: #1e40af;
+}
+
+[data-theme="light"] .landing-page.docker-portal .image-card-role code {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.docker-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #1e40af 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-theme="light"] .landing-page.docker-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+}
+
+[data-theme="light"] .landing-page.docker-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+}
+
+[data-theme="light"] .landing-page.docker-portal .hero-preview-badge--docker-1 {
+  color: #1e3a8a;
+  border-color: rgba(30, 58, 138, 0.4);
+  background: #eff6ff;
+}
+
+[data-theme="light"] .landing-page.docker-portal .hero-preview-badge--docker-2 {
+  color: #1d4ed8;
+  border-color: rgba(29, 78, 216, 0.4);
+  background: #dbeafe;
+}
+
+[data-theme="light"] .landing-page.docker-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(239, 246, 255, 0.95) 100%);
+  border-color: rgba(29, 78, 216, 0.3);
+}
+
+[data-theme="light"] .landing-page.docker-portal .pages-note a,
+[data-theme="light"] .landing-page.docker-portal .section-subtitle a,
+[data-theme="light"] .landing-page.docker-portal .cta-banner p a {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-page-tag {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.docker-portal .page-path {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-workflow-panel {
+  background: #ffffff;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-chip-grid {
+  background: #eff6ff;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-chip strong,
+[data-theme="light"] .landing-page.docker-portal .docker-flow-card code {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-flow-step {
+  color: #1e40af;
+  background: rgba(37, 99, 235, 0.15);
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-mode-badge {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-mode-badge--compose {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-mode-endpoint {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-mode-card pre {
+  color: #1e3a8a;
+  background: #eff6ff;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-mode-card--compose pre {
+  color: #065f46;
+  background: #ecfdf5;
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-journey-steps .journey-step h4 a:hover,
+[data-theme="light"] .landing-page.docker-portal .docker-journey-steps .journey-step code {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .docker-pages-row .feature-card--link:hover {
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
+}
+
+[data-theme="light"] .landing-page.docker-portal .docker-formats-note a {
+  color: #1d4ed8;
+}

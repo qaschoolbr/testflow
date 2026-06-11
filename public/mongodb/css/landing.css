@@ -1,0 +1,782 @@
+/* MongoDB portal — theme overrides on shared landing layout */
+
+.landing-page.mongodb-portal .logo-mark,
+.landing-page.mongodb-portal .logo-mark--sm {
+  background: linear-gradient(135deg, #13aa52, #00ed64);
+  color: #001e2b;
+}
+
+.landing-page.mongodb-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #00ed64 0%, #13aa52 50%, #b1ff05 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.mongodb-portal .hero-eyebrow {
+  background: rgba(19, 170, 82, 0.12);
+  border-color: rgba(0, 237, 100, 0.3);
+  color: #86efac;
+}
+
+.landing-page.mongodb-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, #13aa52 0%, transparent 70%);
+}
+
+.landing-page.mongodb-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, #00ed64 0%, transparent 70%);
+}
+
+.landing-page.mongodb-portal .section-eyebrow {
+  color: #4ade80;
+}
+
+.landing-page.mongodb-portal .stat-item strong {
+  background: linear-gradient(135deg, #e8edf4, #86efac);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.mongodb-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(19, 170, 82, 0.12) 0%, rgba(0, 237, 100, 0.06) 100%);
+  border-color: rgba(19, 170, 82, 0.3);
+}
+
+.landing-page.mongodb-portal .cta-banner-actions {
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.landing-page.mongodb-portal .cta-banner-actions .btn {
+  white-space: nowrap;
+}
+
+.landing-page.mongodb-portal .pages-note a,
+.landing-page.mongodb-portal .section-subtitle a,
+.landing-page.mongodb-portal .cta-banner p a,
+.landing-page.mongodb-portal .mongodb-formats-note a {
+  color: #4ade80;
+  text-decoration: none;
+}
+
+.landing-page.mongodb-portal .pages-note a:hover,
+.landing-page.mongodb-portal .section-subtitle a:hover,
+.landing-page.mongodb-portal .cta-banner p a:hover,
+.landing-page.mongodb-portal .mongodb-formats-note a:hover {
+  text-decoration: underline;
+}
+
+.hero-preview-badge--mongo-1 {
+  border-color: rgba(0, 237, 100, 0.4);
+  color: #86efac;
+}
+
+.hero-preview-badge--mongo-2 {
+  border-color: rgba(19, 170, 82, 0.4);
+  color: #4ade80;
+}
+
+.mongodb-formats-note {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.mongodb-formats-note--center {
+  margin-top: 1.25rem;
+}
+
+.mongodb-formats-note code {
+  color: #4ade80;
+  font-size: 0.78rem;
+}
+
+.features--compact {
+  padding-top: 0;
+}
+
+.features--compact .section-inner {
+  padding-top: 0;
+}
+
+/* App map */
+
+.mongodb-pages-map-inner {
+  text-align: center;
+}
+
+.mongodb-pages-row {
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mongodb-pages-row .feature-card {
+  flex: 0 1 340px;
+  width: 340px;
+  max-width: 100%;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.mongodb-pages-row .feature-card--link:hover {
+  border-color: rgba(19, 170, 82, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.mongodb-page-tag {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4ade80;
+  font-family: ui-monospace, monospace;
+}
+
+.mongodb-pages-note {
+  max-width: 720px;
+  margin: 1.25rem auto 0;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .mongodb-pages-row {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .mongodb-pages-row .feature-card {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+/* Workflow panel */
+
+.mongodb-workflow-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.mongodb-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.mongodb-flow-card {
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid var(--border);
+}
+
+.mongodb-flow-card:last-child {
+  border-right: none;
+}
+
+.mongodb-flow-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(19, 170, 82, 0.18);
+  color: #86efac;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.mongodb-flow-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.mongodb-flow-card p {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.mongodb-flow-card code {
+  font-size: 0.72rem;
+  color: #4ade80;
+}
+
+.mongodb-flow-response {
+  font-size: 0.74rem !important;
+  color: var(--text-muted) !important;
+}
+
+.mongodb-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid var(--border);
+  background: rgba(19, 170, 82, 0.04);
+}
+
+.mongodb-chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.mongodb-chip:hover {
+  border-color: rgba(19, 170, 82, 0.35);
+  transform: translateY(-1px);
+}
+
+.mongodb-chip strong {
+  color: #4ade80;
+  font-family: ui-monospace, monospace;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.mongodb-chip span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .mongodb-flow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mongodb-flow-card {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mongodb-flow-card:last-child {
+    border-bottom: none;
+  }
+
+  .mongodb-chip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .mongodb-chip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Query compare */
+
+.mongo-query-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.mongo-query-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mongo-query-card--find {
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.mongo-query-card--aggregate {
+  border-color: rgba(19, 170, 82, 0.35);
+}
+
+.mongo-query-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mongo-query-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+}
+
+.mongo-query-badge--aggregate {
+  background: rgba(19, 170, 82, 0.18);
+  color: #86efac;
+}
+
+.mongo-query-endpoint {
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: #4ade80;
+}
+
+.mongo-query-card pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #86efac;
+  background: #001e2b;
+  white-space: pre-wrap;
+}
+
+.mongo-query-desc {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.mongo-query-vs {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+@media (max-width: 720px) {
+  .mongo-query-compare {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .mongo-query-vs {
+    transform: rotate(90deg);
+  }
+}
+
+/* Collections & operations */
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.collection-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  min-width: 0;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.collection-chip:hover {
+  border-color: rgba(19, 170, 82, 0.35);
+  transform: translateY(-1px);
+}
+
+.collection-chip strong {
+  color: #4ade80;
+  font-family: ui-monospace, monospace;
+}
+
+.collection-chip span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}
+
+.mongo-op-group-label {
+  margin-top: 2rem;
+}
+
+.mongo-op-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.mongo-op-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.mongo-op-card:hover {
+  border-color: rgba(19, 170, 82, 0.35);
+  transform: translateY(-1px);
+}
+
+.mongo-op-card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #4ade80;
+}
+
+.mongo-op-card pre {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 720px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* API endpoints */
+
+.mongodb-endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.mongodb-endpoint-grid .endpoint-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.mongodb-endpoint-grid .endpoint-card:hover {
+  border-color: rgba(19, 170, 82, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--shadow, rgba(0, 0, 0, 0.2));
+}
+
+.mongodb-endpoint-grid .endpoint-method {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-right: 0.35rem;
+  font-family: ui-monospace, monospace;
+}
+
+.mongodb-endpoint-grid .method-get {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.mongodb-endpoint-grid .method-post {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+.mongodb-endpoint-grid .endpoint-path {
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.mongodb-endpoint-grid .endpoint-card p {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.mongodb-endpoint-grid .endpoint-card code {
+  font-size: 0.72rem;
+  color: #4ade80;
+}
+
+@media (max-width: 900px) {
+  .mongodb-endpoint-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Journey */
+
+.mongodb-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.mongodb-journey-steps .journey-step {
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.mongodb-journey-steps .journey-step:hover {
+  border-color: rgba(19, 170, 82, 0.4);
+  transform: translateY(-2px);
+}
+
+.mongodb-journey-steps .journey-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(19, 170, 82, 0.15);
+  color: #4ade80;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.mongodb-journey-steps .journey-step h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.mongodb-journey-steps .journey-step h4 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.mongodb-journey-steps .journey-step h4 a:hover {
+  color: #4ade80;
+}
+
+.mongodb-journey-steps .journey-step p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.mongodb-journey-steps .journey-step code {
+  font-size: 0.72rem;
+  color: #4ade80;
+}
+
+@media (max-width: 900px) {
+  .mongodb-journey-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .mongodb-journey-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Snippets */
+
+.mongodb-snippet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.mongodb-snippet-grid .snippet-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mongodb-snippet-grid .snippet-card-header {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4ade80;
+}
+
+.mongodb-snippet-grid .snippet-card pre {
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #86efac;
+  background: #001e2b;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 960px) {
+  .mongodb-snippet-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Light theme */
+
+[data-theme="light"] .landing-page.mongodb-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #15803d 0%, #13aa52 50%, #166534 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, rgba(19, 170, 82, 0.2) 0%, transparent 70%);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, rgba(0, 237, 100, 0.12) 0%, transparent 70%);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .section-eyebrow {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .stat-item strong {
+  background: linear-gradient(135deg, #0f172a, #15803d);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .hero-preview-badge--mongo-1 {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.4);
+  background: #f0fdf4;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .hero-preview-badge--mongo-2 {
+  color: #166534;
+  border-color: rgba(19, 170, 82, 0.4);
+  background: #ecfdf5;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(19, 170, 82, 0.12) 0%, rgba(240, 253, 244, 0.95) 100%);
+  border-color: rgba(19, 170, 82, 0.3);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .pages-note a,
+[data-theme="light"] .landing-page.mongodb-portal .section-subtitle a,
+[data-theme="light"] .landing-page.mongodb-portal .cta-banner p a,
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-formats-note a {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-page-tag {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .page-path {
+  color: #15803d;
+  background: rgba(19, 170, 82, 0.1);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-formats-note code {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-workflow-panel {
+  background: #ffffff;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-chip-grid {
+  background: #f0fdf4;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-chip strong,
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-flow-card code {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-flow-step {
+  color: #166534;
+  background: rgba(19, 170, 82, 0.15);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongo-query-badge {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongo-query-badge--aggregate {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongo-query-endpoint {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongo-query-card pre {
+  color: #166534;
+  background: #f0fdf4;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .collection-chip strong,
+[data-theme="light"] .landing-page.mongodb-portal .mongo-op-card h4 {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-endpoint-grid .endpoint-card code {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-endpoint-grid .endpoint-card:hover {
+  box-shadow: 0 8px 24px rgba(19, 170, 82, 0.08);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-endpoint-grid .method-get {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.15);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-endpoint-grid .method-post {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.15);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-journey-steps .journey-step-num {
+  color: #15803d;
+  background: rgba(19, 170, 82, 0.15);
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-journey-steps .journey-step h4 a:hover,
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-journey-steps .journey-step code {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-snippet-grid .snippet-card-header {
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.mongodb-portal .mongodb-snippet-grid .snippet-card pre {
+  color: #166534;
+  background: #f0fdf4;
+}

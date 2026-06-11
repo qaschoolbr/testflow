@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow A11y — Accessibility Training</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/a11y/css/landing.css" />
+</head>
+<body data-page="a11y-landing" class="landing-page a11y-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="a11y-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/a11y/" class="logo" data-testid="a11y-logo">
+          <span class="logo-mark" aria-hidden="true">A11y</span>
+          TestFlow A11y
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow A11y navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#issues" data-testid="nav-issues">Issues</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/a11y/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-open-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="a11y-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="a11y-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Accessibility training portal · <code>/a11y/</code>
+          </p>
+          <h1>Find real WCAG issues,<br /><span class="hero-gradient-text">then fix them</span></h1>
+          <p class="hero-lead">
+            A controlled lab with intentional accessibility violations — practice with axe-core,
+            Lighthouse, Pa11y, and automated checks in Cypress and Playwright.
+          </p>
+          <div class="hero-actions">
+            <a href="/a11y/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Issues lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="a11y-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/a11y/img/hero-a11y.svg"
+              data-hero-dark="/a11y/img/hero-a11y.svg"
+              data-hero-light="/a11y/img/hero-a11y-light.svg"
+              alt="Illustration of axe scan results with WCAG violations and passes"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--axe">10 sections</div>
+            <div class="hero-preview-badge hero-preview-badge--wcag">WCAG 2.1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow A11y highlights" data-testid="a11y-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-sections">
+          <strong>10</strong>
+          <span>Lab sections</span>
+        </div>
+        <div class="stat-item" data-testid="stat-pages">
+          <strong>2</strong>
+          <span>Lab pages</span>
+        </div>
+        <div class="stat-item" data-testid="stat-wcag">
+          <strong>2.1 AA</strong>
+          <span>WCAG target</span>
+        </div>
+        <div class="stat-item" data-testid="stat-axe">
+          <strong>axe</strong>
+          <span>Live scan built-in</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="a11y-tools-heading" data-testid="a11y-tools-section">
+      <div class="section-inner">
+        <p id="a11y-tools-heading" class="section-eyebrow">Automate a11y checks with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-axe">axe-core</span>
+          <span class="framework-badge" data-testid="fw-cypress-axe">cypress-axe</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright + axe</span>
+          <span class="framework-badge" data-testid="fw-lighthouse">Lighthouse</span>
+          <span class="framework-badge" data-testid="fw-pa11y">Pa11y</span>
+          <span class="framework-badge" data-testid="fw-eslint">eslint-plugin-jsx-a11y</span>
+        </div>
+        <p class="a11y-formats-note">
+          Both lab pages load <strong>axe-core 4.x</strong> via CDN — run
+          <code>Run axe scan</code> in the browser, then assert
+          <code>violations.length === 0</code> on the Fixed page in CI.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features a11y-pages-map" aria-labelledby="pages-heading" data-testid="a11y-pages-section">
+      <div class="section-inner a11y-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All pages in TestFlow A11y</h2>
+          <p class="section-subtitle">
+            Every route lives under <code>/a11y/</code>. The Issues lab breaks on purpose; the Fixed version shows corrected patterns side by side.
+          </p>
+        </div>
+
+        <div class="a11y-pages-row" data-testid="a11y-pages-row">
+          <a href="/a11y/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="a11y-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>A11y home</h3>
+            <p>Issue catalog, training path, automation snippets, and lab entry points.</p>
+            <code class="page-path">/a11y/</code>
+          </a>
+          <a href="/a11y/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="a11y-page-tag" data-testid="pages-group-lab">Issues lab</span>
+            <div class="feature-icon feature-icon--advanced" aria-hidden="true">⚠️</div>
+            <h3>Issues lab</h3>
+            <p>10 intentional WCAG violations, live axe scan panel, section anchors for targeted tests.</p>
+            <code class="page-path">/a11y/lab.html</code>
+          </a>
+          <a href="/a11y/fixed.html" class="feature-card feature-card--link" data-testid="page-fixed">
+            <span class="a11y-page-tag">Fixed</span>
+            <div class="feature-icon feature-icon--forms" aria-hidden="true">✓</div>
+            <h3>Fixed version</h3>
+            <p>Corrected patterns — skip link, <code>&lt;main&gt;</code>, labels, focus trap modal, table headers.</p>
+            <code class="page-path">/a11y/fixed.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note a11y-pages-note" data-testid="pages-note">
+          Deep-link a section: <code>/a11y/lab.html#contrast</code> — transfer skills to
+          <a href="/web/">TestFlow Web</a> for real app navigation flows.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="a11y-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">A11y workflow</p>
+          <h2 id="workflow-heading">Scan → walk → automate</h2>
+          <p class="section-subtitle">
+            Run axe manually first, explore each violation section, then codify a zero-violation gate on the Fixed page.
+          </p>
+        </div>
+
+        <div class="a11y-workflow-panel" data-testid="workflow-panel">
+          <div class="a11y-flow-grid">
+            <article class="a11y-flow-card" data-testid="flow-step-1">
+              <span class="a11y-flow-step">1</span>
+              <h3>Scan</h3>
+              <p>Open the Issues lab and click <strong>Run axe scan</strong> — note violation count and rule IDs.</p>
+              <p class="a11y-flow-response">Expect failures on <code>/a11y/lab.html</code>.</p>
+            </article>
+            <article class="a11y-flow-card" data-testid="flow-step-2">
+              <span class="a11y-flow-step">2</span>
+              <h3>Walk sections</h3>
+              <p>Images → Forms → Contrast → … → Landmarks — map each axe rule to the WCAG criterion.</p>
+              <p class="a11y-flow-response">Use hash anchors like <code>#keyboard</code> for targeted tests.</p>
+            </article>
+            <article class="a11y-flow-card" data-testid="flow-step-3">
+              <span class="a11y-flow-step">3</span>
+              <h3>Automate CI</h3>
+              <p>Assert <code>violations.length === 0</code> on the Fixed page with cypress-axe or Playwright.</p>
+              <p class="a11y-flow-response">Gate merges on zero violations — lab stays intentionally broken.</p>
+            </article>
+          </div>
+          <div class="a11y-chip-grid">
+            <div class="a11y-chip" data-testid="chip-lab"><strong>Issues lab</strong><span>/a11y/lab.html</span></div>
+            <div class="a11y-chip" data-testid="chip-fixed"><strong>Fixed</strong><span>/a11y/fixed.html</span></div>
+            <div class="a11y-chip" data-testid="chip-axe"><strong>axe scan</strong><span>Built-in panel</span></div>
+            <div class="a11y-chip" data-testid="chip-wcag"><strong>WCAG 2.1</strong><span>wcag2aa tags</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="strategies" class="features features--compact" aria-labelledby="strategies-heading" data-testid="a11y-strategies-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Scan strategies</p>
+          <h2 id="strategies-heading">Issues lab vs fixed baseline</h2>
+          <p class="section-subtitle">
+            Compare intentional violations against corrected patterns — then automate the zero-violation assertion.
+          </p>
+        </div>
+
+        <div class="a11y-scan-compare" data-testid="scan-compare">
+          <article class="a11y-step-card a11y-step-card--lab" data-testid="scan-step-lab">
+            <div class="a11y-step-card-head">
+              <span class="a11y-step-badge">Issues lab</span>
+              <code class="a11y-step-endpoint">/a11y/lab.html</code>
+            </div>
+            <pre>axe.run(document, { runOnly: ['wcag2aa'] })
+// violations: 7+
+// image-alt · label · color-contrast
+// button-name · heading-order · …</pre>
+            <p class="a11y-step-desc">Intentional WCAG breaks — practice finding and classifying violations.</p>
+          </article>
+          <span class="a11y-step-vs" aria-hidden="true">→</span>
+          <article class="a11y-step-card a11y-step-card--fixed" data-testid="scan-step-fixed">
+            <div class="a11y-step-card-head">
+              <span class="a11y-step-badge a11y-step-badge--fixed">Fixed</span>
+              <code class="a11y-step-endpoint">violations.length === 0</code>
+            </div>
+            <pre>const results = await new AxeBuilder({ page })
+  .withTags(['wcag2aa']).analyze()
+expect(results.violations).toEqual([])
+// Zero violations — CI gate baseline</pre>
+            <p class="a11y-step-desc">Corrected patterns — assert zero violations in your pipeline.</p>
+          </article>
+        </div>
+
+        <div class="a11y-strategy-grid">
+          <article class="a11y-strategy-card" data-testid="strategy-scan">
+            <span class="a11y-strategy-icon" aria-hidden="true">◎</span>
+            <h3>axe rule IDs</h3>
+            <p>Use built-in scan output — each section maps to a real rule like <code>image-alt</code> or <code>label</code>.</p>
+          </article>
+          <article class="a11y-strategy-card" data-testid="strategy-wcag">
+            <span class="a11y-strategy-icon" aria-hidden="true">◷</span>
+            <h3>WCAG criteria</h3>
+            <p>Link violations to success criteria — badges show level A vs AA for each lab section.</p>
+          </article>
+          <article class="a11y-strategy-card" data-testid="strategy-ci">
+            <span class="a11y-strategy-icon" aria-hidden="true">↻</span>
+            <h3>CI gate</h3>
+            <p>Run axe in Cypress or Playwright — fail the build when violations appear on the Fixed page.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="issues" class="features features--compact" aria-labelledby="issues-heading" data-testid="a11y-issues-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Issue catalog</p>
+          <h2 id="issues-heading">Sections in the Issues lab</h2>
+          <p class="section-subtitle">Each section maps to real axe rule IDs — click to jump directly into the lab.</p>
+        </div>
+        <div class="issue-catalog">
+          <a href="/a11y/lab.html#images" class="issue-card issue-card--link" data-testid="issue-images">
+            <h4>Images <span class="wcag-badge wcag-a">1.1.1</span></h4>
+            <p><code>image-alt</code> — missing alt, redundant alt on decorative images</p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#forms" class="issue-card issue-card--link" data-testid="issue-forms">
+            <h4>Forms <span class="wcag-badge wcag-a">1.3.1</span></h4>
+            <p><code>label</code> — placeholder-only inputs, unlinked errors</p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#contrast" class="issue-card issue-card--link" data-testid="issue-contrast">
+            <h4>Contrast <span class="wcag-badge wcag-aa">1.4.3</span></h4>
+            <p><code>color-contrast</code> — low contrast text, color-only status</p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#keyboard" class="issue-card issue-card--link" data-testid="issue-keyboard">
+            <h4>Keyboard <span class="wcag-badge wcag-a">2.1.1</span></h4>
+            <p><code>button-name</code> · fake buttons, positive tabindex, icon-only controls</p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#headings" class="issue-card issue-card--link" data-testid="issue-headings">
+            <h4>Headings <span class="wcag-badge wcag-aa">1.3.1</span></h4>
+            <p><code>heading-order</code> — skipped levels break document outline</p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#links" class="issue-card issue-card--link" data-testid="issue-links">
+            <h4>Links <span class="wcag-badge wcag-a">2.4.4</span></h4>
+            <p><code>link-name</code> — "click here", empty links</p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#aria" class="issue-card issue-card--link" data-testid="issue-aria">
+            <h4>ARIA <span class="wcag-badge wcag-a">4.1.2</span></h4>
+            <p><code>aria-hidden-focus</code> — hidden focusable content</p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#tables" class="issue-card issue-card--link" data-testid="issue-tables">
+            <h4>Tables <span class="wcag-badge wcag-a">1.3.1</span></h4>
+            <p><code>th-has-data-cells</code> — data tables without <code>&lt;th&gt;</code></p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#modal" class="issue-card issue-card--link" data-testid="issue-modal">
+            <h4>Modals <span class="wcag-badge wcag-aa">2.4.3</span></h4>
+            <p><code>aria-dialog-name</code> — no focus trap, missing ARIA</p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+          <a href="/a11y/lab.html#document" class="issue-card issue-card--link" data-testid="issue-landmarks">
+            <h4>Landmarks <span class="wcag-badge wcag-aa">1.3.1</span></h4>
+            <p><code>landmark-one-main</code> — no skip link, no <code>&lt;main&gt;</code></p>
+            <span class="issue-link">Open in lab →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="a11y-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Resources</p>
+          <h2 id="api-heading">A11y portal endpoints</h2>
+          <p class="section-subtitle">
+            Lab pages with built-in axe scan — interactive UI at
+            <a href="/a11y/lab.html">/a11y/lab.html</a>.
+          </p>
+        </div>
+        <div class="a11y-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/a11y/lab.html</span>
+            </div>
+            <p>Issues lab — 10 intentional WCAG violations with live axe scan and section anchors.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-fixed">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/a11y/fixed.html</span>
+            </div>
+            <p>Fixed version — corrected patterns; assert <code>violations.length === 0</code> in CI.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-axe">
+            <div>
+              <span class="endpoint-method method-static">CDN</span>
+              <span class="endpoint-path">axe-core 4.x</span>
+            </div>
+            <p>Loaded on both lab pages via CDN — click <strong>Run axe scan</strong> in the browser panel.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-web">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/web/</span>
+            </div>
+            <p>Transfer skills — real app navigation with stable selectors after lab practice.</p>
+          </article>
+        </div>
+        <p class="a11y-formats-note a11y-formats-note--center">
+          Lab UI: <strong><a href="/a11y/lab.html">/a11y/lab.html</a></strong> —
+          run axe scan manually before writing automation.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="a11y-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From scan to CI gate</h2>
+          <p class="section-subtitle">Run tools manually first, then codify the Fixed page as a zero-violation assertion in your pipeline.</p>
+        </div>
+        <div class="a11y-journey-steps" data-testid="a11y-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/a11y/lab.html">Issues lab</a></h4>
+            <p>Run built-in axe scan · note violation count and rule IDs.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Walk sections</h4>
+            <p>Images → Forms → … → Landmarks — explore each intentional break.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Map WCAG</h4>
+            <p>Link each axe rule ID to its WCAG success criterion.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/a11y/fixed.html">Fixed version</a></h4>
+            <p>Compare corrected patterns · re-run axe for zero violations.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-5">
+            <span class="journey-step-num">5</span>
+            <h4>Automate</h4>
+            <p>Assert zero violations on the Fixed page in CI with cypress-axe or Playwright.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/a11y/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Start in the lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="a11y-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Automation snippets</p>
+          <h2 id="snippets-heading">Example test code</h2>
+          <p class="section-subtitle">Expect failures on the Issues lab; assert <code>violations.length === 0</code> on the Fixed page.</p>
+        </div>
+        <div class="a11y-snippet-grid">
+          <article class="snippet-card" data-testid="example-cypress">
+            <div class="snippet-card-header">Cypress + cypress-axe</div>
+            <pre>cy.visit('/a11y/lab.html')
+cy.injectAxe()
+cy.checkA11y(null, {
+  runOnly: { type: 'tag', values: ['wcag2aa'] }
+})
+// Lab: expect violations
+// Fixed: cy.visit('/a11y/fixed.html') → zero</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright + @axe-core/playwright</div>
+            <pre>import AxeBuilder from '@axe-core/playwright'
+
+test('fixed page has no violations', async ({ page }) => {
+  await page.goto('/a11y/fixed.html')
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2aa']).analyze()
+  expect(results.violations).toEqual([])
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pa11y">
+            <div class="snippet-card-header">Pa11y CLI</div>
+            <pre># BASE_URL = your sandbox origin
+pa11y $BASE_URL/a11y/lab.html
+pa11y --standard WCAG2AA \
+  $BASE_URL/a11y/fixed.html
+# Lab reports errors;
+# Fixed should pass</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="a11y-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Two versions, one learning path</h2>
+          <p>
+            The Issues lab breaks on purpose. The Fixed version shows how to do it right — compare them side by side in the
+            <a href="/a11y/lab.html">Issues lab</a>.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/a11y/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Issues lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="a11y-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">A11y</span>
+        TestFlow A11y
+      </div>
+      <p class="landing-footer-meta">
+        Scan target: WCAG 2.1 A/AA tags · axe-core loaded on both lab pages
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/a11y/lab.html">Issues lab</a>
+        <a href="/a11y/fixed.html">Fixed version</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

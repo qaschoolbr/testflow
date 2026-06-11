@@ -1,0 +1,1031 @@
+/* Playwright portal — theme overrides (cypress-portal pattern) */
+
+.landing-page.playwright-portal .logo-mark,
+.landing-page.playwright-portal .logo-mark--sm {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #eef2ff;
+}
+
+.landing-page.playwright-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #a5b4fc, #6366f1 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.playwright-portal .hero-eyebrow {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(129, 140, 248, 0.3);
+  color: #a5b4fc;
+}
+
+.landing-page.playwright-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+}
+
+.landing-page.playwright-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, #4f46e5 0%, transparent 70%);
+}
+
+.landing-page.playwright-portal .section-eyebrow {
+  color: #818cf8;
+}
+
+.landing-page.playwright-portal .stat-item strong {
+  background: linear-gradient(135deg, #e8edf4, #a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.playwright-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(79, 70, 229, 0.08) 100%);
+  border-color: rgba(129, 140, 248, 0.3);
+}
+
+.landing-page.playwright-portal .pages-note a,
+.landing-page.playwright-portal .section-subtitle a,
+.landing-page.playwright-portal .cta-banner p a {
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.landing-page.playwright-portal .pages-note a:hover,
+.landing-page.playwright-portal .section-subtitle a:hover,
+.landing-page.playwright-portal .cta-banner p a:hover {
+  text-decoration: underline;
+}
+
+.hero-preview-badge--pw-1 {
+  border-color: rgba(129, 140, 248, 0.4);
+  color: #a5b4fc;
+}
+
+.hero-preview-badge--pw-2 {
+  border-color: rgba(79, 70, 229, 0.45);
+  color: #818cf8;
+}
+
+.playwright-formats-note {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.playwright-formats-note code {
+  color: #818cf8;
+  font-size: 0.78rem;
+}
+
+.playwright-formats-note a {
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.playwright-formats-note a:hover {
+  text-decoration: underline;
+}
+
+/* Workflow */
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .chip-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .chip-grid { grid-template-columns: 1fr; }
+}
+
+.playwright-workflow-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.playwright-workflow-panel .playwright-flow-steps {
+  margin-bottom: 0;
+}
+
+.playwright-workflow-panel .chip-grid {
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid var(--border);
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.chip:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  transform: translateY(-1px);
+}
+
+.chip strong {
+  color: #818cf8;
+  font-family: ui-monospace, monospace;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.chip span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.playwright-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.playwright-workflow-panel .playwright-flow-step {
+  border-radius: 0;
+  border: none;
+  border-right: 1px solid var(--border);
+}
+
+.playwright-workflow-panel .playwright-flow-step:last-child {
+  border-right: none;
+}
+
+@media (max-width: 720px) {
+  .playwright-workflow-panel .playwright-flow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .playwright-workflow-panel .playwright-flow-step {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .playwright-workflow-panel .playwright-flow-step:last-child {
+    border-bottom: none;
+  }
+}
+
+.playwright-flow-step {
+  background: var(--surface);
+  padding: 1rem;
+  text-align: center;
+}
+
+.playwright-flow-step .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.playwright-flow-step h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.playwright-flow-step p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.playwright-flow-step code {
+  font-size: 0.72rem;
+  color: #a5b4fc;
+}
+
+/* Lesson cards (pact-card pattern) */
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (max-width: 800px) {
+  .lesson-grid { grid-template-columns: 1fr; }
+}
+
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.lesson-card:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.lesson-card-top {
+  padding: 1rem 1.1rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, transparent 100%);
+}
+
+.lesson-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.lesson-category {
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.lesson-difficulty {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+.lesson-difficulty--advanced {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fcd34d;
+}
+
+.lesson-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.lesson-command-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 1.1rem;
+  flex: 1;
+}
+
+.lesson-command {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.lesson-command:last-child {
+  border-bottom: none;
+}
+
+.lesson-cmd-tag {
+  flex-shrink: 0;
+  min-width: 2.6rem;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.03em;
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+.lesson-cmd-tag--query {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.lesson-cmd-tag--action {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+.lesson-cmd-tag--assert {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+}
+
+.lesson-command-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.lesson-cmd-code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: #a5b4fc;
+  word-break: break-all;
+}
+
+.lesson-cmd-desc {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.lesson-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.lesson-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+  color: #818cf8;
+}
+
+.lesson-status::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: #6366f1;
+  box-shadow: 0 0 6px rgba(99, 102, 241, 0.6);
+  vertical-align: middle;
+}
+
+.lesson-play-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.lesson-play-link:hover {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+
+/* Selector compare */
+
+.playwright-schema-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .playwright-schema-compare {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .schema-vs { transform: rotate(90deg); }
+}
+
+.schema-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.schema-card--bad {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.schema-card--good {
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.schema-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.schema-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+}
+
+.schema-badge--bad {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
+.schema-badge--good {
+  background: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+}
+
+.schema-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.schema-card pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #e0e7ff;
+  background: #0f0d1e;
+  white-space: pre-wrap;
+}
+
+.schema-vs {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.selector-note {
+  margin: 1.1rem 0 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.selector-note code {
+  color: #a5b4fc;
+  font-size: 0.74rem;
+}
+
+.selector-note a {
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.selector-note a:hover {
+  text-decoration: underline;
+}
+
+/* Command chips row */
+
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .command-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .command-grid { grid-template-columns: 1fr; }
+}
+
+.command-chip {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  font-family: ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: #a5b4fc;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.command-chip:hover {
+  border-color: rgba(99, 102, 241, 0.45);
+  transform: translateY(-1px);
+}
+
+/* API endpoints */
+
+.playwright-endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.playwright-endpoint-grid .endpoint-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.playwright-endpoint-grid .endpoint-card:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.playwright-endpoint-grid .endpoint-method {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  margin-right: 0.35rem;
+}
+
+.playwright-endpoint-grid .method-get {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.playwright-endpoint-grid .endpoint-path {
+  font-family: ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.playwright-endpoint-grid .endpoint-card p {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.playwright-endpoint-grid .endpoint-card code {
+  font-size: 0.72rem;
+  color: #a5b4fc;
+}
+
+@media (max-width: 1000px) {
+  .playwright-endpoint-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .playwright-endpoint-grid { grid-template-columns: 1fr; }
+}
+
+.playwright-formats-note--center {
+  margin-top: 1.25rem;
+}
+
+.playwright-formats-note--center a {
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.playwright-formats-note--center a:hover {
+  text-decoration: underline;
+}
+
+/* Snippets */
+
+.playwright-snippet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .playwright-snippet-grid { grid-template-columns: 1fr; }
+}
+
+.playwright-snippet-grid .snippet-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.playwright-snippet-grid .snippet-card-header {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #818cf8;
+}
+
+.playwright-snippet-grid .snippet-card pre {
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #e0e7ff;
+  background: #0f0d1e;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+/* Journey */
+
+.playwright-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.playwright-journey-steps .journey-step {
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.playwright-journey-steps .journey-step:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  transform: translateY(-2px);
+}
+
+.playwright-journey-steps .journey-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.playwright-journey-steps .journey-step h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.playwright-journey-steps .journey-step h4 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.playwright-journey-steps .journey-step h4 a:hover {
+  color: #818cf8;
+}
+
+.playwright-journey-steps .journey-step p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.playwright-journey-steps .journey-step code {
+  font-size: 0.72rem;
+  color: #a5b4fc;
+}
+
+@media (max-width: 900px) {
+  .playwright-journey-steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .playwright-journey-steps { grid-template-columns: 1fr; }
+}
+
+/* App map */
+
+.playwright-pages-map-inner {
+  text-align: center;
+}
+
+.playwright-pages-row {
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.playwright-pages-row .feature-card {
+  flex: 0 1 340px;
+  width: 340px;
+  max-width: 100%;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.playwright-pages-row .feature-card--link:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.playwright-page-tag {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #818cf8;
+  font-family: ui-monospace, monospace;
+}
+
+.playwright-pages-note {
+  max-width: 720px;
+  margin: 1.25rem auto 0;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .playwright-pages-row {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .playwright-pages-row .feature-card {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+.features--compact {
+  padding-top: 0;
+}
+
+.features--compact .section-inner {
+  padding-top: 0;
+}
+
+.landing-page.playwright-portal .hero-credentials {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: rgba(129, 140, 248, 0.22);
+}
+
+.landing-page.playwright-portal .hero-credentials-label {
+  color: #818cf8;
+}
+
+.landing-page.playwright-portal .hero-credentials code {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.14);
+}
+
+/* Light theme */
+
+[data-theme="light"] .landing-page.playwright-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #3730a3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, transparent 70%);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.14) 0%, transparent 70%);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .section-eyebrow {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .stat-item strong {
+  background: linear-gradient(135deg, #0f172a, #4f46e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14) 0%, rgba(240, 253, 250, 0.9) 100%);
+  border-color: rgba(79, 70, 229, 0.35);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .pages-note a,
+[data-theme="light"] .landing-page.playwright-portal .section-subtitle a,
+[data-theme="light"] .landing-page.playwright-portal .cta-banner p a {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .hero-preview-badge--pw-1 {
+  color: #3730a3;
+  background: #eef2ff;
+  border-color: rgba(79, 70, 229, 0.4);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .hero-preview-badge--pw-2 {
+  color: #4f46e5;
+  background: #ecfdf5;
+  border-color: rgba(79, 70, 229, 0.38);
+}
+
+[data-theme="light"] .playwright-formats-note code {
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.1);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .chip strong {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-card {
+  background: #ffffff;
+  border-color: rgba(79, 70, 229, 0.22);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-card:hover {
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.1);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-card-top {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-category {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(29, 78, 216, 0.25);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-difficulty {
+  background: rgba(99, 102, 241, 0.14);
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-cmd-tag {
+  background: rgba(99, 102, 241, 0.14);
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-cmd-tag--query {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-cmd-code {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-card-footer {
+  background: #eef2ff;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-status {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-status::before {
+  background: #6366f1;
+  box-shadow: none;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-play-link {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .lesson-play-link:hover {
+  color: #3730a3;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-workflow-panel {
+  background: #ffffff;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-workflow-panel .chip-grid {
+  background: #eef2ff;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .schema-card pre {
+  color: #312e81;
+  background: #eef2ff;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .schema-badge--bad {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .schema-badge--good {
+  background: rgba(99, 102, 241, 0.14);
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .command-chip {
+  color: #4f46e5;
+  background: #eef2ff;
+  border-color: rgba(79, 70, 229, 0.25);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-endpoint-grid .endpoint-card:hover {
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.08);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-endpoint-grid .endpoint-card code {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-endpoint-grid .method-get {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-snippet-grid .snippet-card-header {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-snippet-grid .snippet-card pre {
+  color: #312e81;
+  background: #f8fafc;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-flow-step .step-num {
+  background: rgba(99, 102, 241, 0.16);
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-flow-step code {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-journey-steps .journey-step-num {
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.14);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-journey-steps .journey-step h4 a:hover {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-journey-steps .journey-step code {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .playwright-page-tag {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .page-path {
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.1);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .hero-credentials-label,
+[data-theme="light"] .landing-page.playwright-portal .hero-credentials code {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .selector-note {
+  background: #eef2ff;
+  border-color: rgba(79, 70, 229, 0.2);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .selector-note code {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .feature-card--link:hover h3 {
+  color: #4f46e5;
+}

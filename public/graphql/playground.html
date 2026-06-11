@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphiQL — TestFlow GraphQL</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/graphql/css/graphql.css" />
+  <link rel="stylesheet" href="/graphql/css/lab.css" />
+  <link rel="stylesheet" href="https://unpkg.com/graphiql@3.7.0/graphiql.min.css" />
+</head>
+<body data-page="graphql-playground" class="landing-page graphql-portal graphql-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+  <header class="landing-header" data-testid="graphiql-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/graphql/" class="portal-back-link" data-testid="nav-back" aria-label="Back to GraphQL portal">←</a>
+        <a href="/graphql/" class="logo" data-testid="graphql-logo">
+          <span class="logo-mark" aria-hidden="true">GQL</span>
+          TestFlow GraphQL
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow GraphQL lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">GraphiQL</span>
+        <a href="/graphql/schema.graphql" data-testid="graphiql-schema-link">Schema SDL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="graphql-lab-main">
+    <div class="graphiql-wrap">
+      <div id="graphiql" data-testid="graphiql-container">Loading GraphiQL…</div>
+    </div>
+  </main>
+  <footer class="landing-footer" data-testid="graphql-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">GQL</span> TestFlow GraphQL</div>
+      <p class="landing-footer-meta">Endpoint: <code>POST /graphql/api</code> · Lab: <code>/graphql/playground.html</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/graphql/">GraphQL portal</a>
+        <a href="/graphql/schema.graphql">Schema SDL</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/graphiql@3.7.0/graphiql.min.js"></script>
+  <script>
+    const DEFAULT_QUERY = `# Demo credentials: demo@automation.io / Demo123!
+
+query Users {
+  users(role: "admin") {
+    id
+    name
+    email
+    role
+  }
+}
+
+# mutation Login {
+#   login(email: "demo@automation.io", password: "Demo123!") {
+#     token
+#     user { id name email }
+#   }
+# }`
+
+    const fetcher = async (graphQLParams, opts = {}) => {
+      const headers = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(opts.headers || {}),
+      }
+      const token = localStorage.getItem('graphql-auth-token')
+      if (token) headers.Authorization = `Bearer ${token}`
+      const res = await fetch('/graphql/api', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(graphQLParams),
+      })
+      const json = await res.json()
+      if (json.data?.login?.token) {
+        localStorage.setItem('graphql-auth-token', json.data.login.token)
+      }
+      return json
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('graphiql'))
+    root.render(React.createElement(GraphiQL, {
+      fetcher,
+      defaultQuery: DEFAULT_QUERY,
+      defaultHeaders: JSON.stringify({ Authorization: 'Bearer sandbox-jwt-token-demo' }, null, 2),
+    }))
+  </script>
+</body>
+</html>

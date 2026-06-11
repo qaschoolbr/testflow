@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow GraphQL — GraphQL Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/graphql/css/landing.css" />
+</head>
+<body data-page="graphql-landing" class="landing-page graphql-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="graphql-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/graphql/" class="logo" data-testid="graphql-logo">
+          <span class="logo-mark" aria-hidden="true">GQL</span>
+          TestFlow GraphQL
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow GraphQL navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#operations" data-testid="nav-operations">Operations</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="#snippets" data-testid="nav-snippets">Snippets</a>
+        <a href="/graphql/playground.html" class="btn btn-primary landing-nav-cta" data-testid="nav-graphiql">Open GraphiQL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="graphql-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="graphql-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            GraphQL training portal · <code>/graphql/</code>
+          </p>
+          <h1>Practice GraphQL automation,<br /><span class="hero-gradient-text">not just REST</span></h1>
+          <p class="hero-lead">
+            Queries, mutations, auth, slow fields, and error shapes — same in-memory data as TestFlow REST,
+            documented in SDL and explorable via GraphiQL.
+          </p>
+          <div class="hero-actions">
+            <a href="/graphql/playground.html" class="btn btn-primary btn-lg" data-testid="hero-graphiql-btn">Open GraphiQL</a>
+            <a href="/graphql/schema.graphql" class="btn btn-secondary btn-lg" data-testid="hero-schema-btn" download>Schema SDL</a>
+          </div>
+          <div class="hero-credentials" data-testid="graphql-credentials">
+            <span class="hero-credentials-label">Demo login mutation</span>
+            <code>demo@automation.io</code>
+            <span class="hero-credentials-sep">/</span>
+            <code>Demo123!</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="graphql-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/graphql/img/hero-graphql.svg"
+              data-hero-dark="/graphql/img/hero-graphql.svg"
+              data-hero-light="/graphql/img/hero-graphql-light.svg"
+              alt="Illustration of GraphQL query editor with queries and mutations"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--gql">12 operations</div>
+            <div class="hero-preview-badge hero-preview-badge--graphiql">GraphiQL</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow GraphQL highlights" data-testid="graphql-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-queries">
+          <strong>7</strong>
+          <span>Queries</span>
+        </div>
+        <div class="stat-item" data-testid="stat-mutations">
+          <strong>5</strong>
+          <span>Mutations</span>
+        </div>
+        <div class="stat-item" data-testid="stat-endpoint">
+          <strong>POST</strong>
+          <span>/graphql/api</span>
+        </div>
+        <div class="stat-item" data-testid="stat-types">
+          <strong>5</strong>
+          <span>Schema types</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="graphql-tools-heading" data-testid="graphql-tools-section">
+      <div class="section-inner">
+        <p id="graphql-tools-heading" class="section-eyebrow">Automate GraphQL with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright-gql">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest-gql">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+          <span class="framework-badge" data-testid="fw-apollo">Apollo Client</span>
+          <span class="framework-badge" data-testid="fw-postman-gql">Postman GraphQL</span>
+          <span class="framework-badge" data-testid="fw-insomnia">Insomnia</span>
+        </div>
+        <p class="gql-formats-note">
+          Schema SDL at <code>/graphql/schema.graphql</code> — execute operations via
+          <code>POST /graphql/api</code> with JSON body <code>{ query, variables }</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features gql-pages-map" aria-labelledby="pages-heading" data-testid="graphql-pages-section">
+      <div class="section-inner gql-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow GraphQL</h2>
+          <p class="section-subtitle">
+            Portal docs, interactive explorer, and schema file — all under <code>/graphql/</code>.
+            Execute operations against <code>POST /graphql/api</code>.
+          </p>
+        </div>
+
+        <div class="gql-pages-row" data-testid="gql-pages-row">
+          <a href="/graphql/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="gql-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>GraphQL home</h3>
+            <p>Operation catalog, training path, automation snippets, and GraphiQL entry.</p>
+            <code class="page-path">/graphql/</code>
+          </a>
+          <a href="/graphql/playground.html" class="feature-card feature-card--link" data-testid="page-graphiql">
+            <span class="gql-page-tag" data-testid="pages-group-tools">GraphiQL</span>
+            <div class="feature-icon feature-icon--async" aria-hidden="true">⌨️</div>
+            <h3>GraphiQL</h3>
+            <p>Interactive query editor with docs panel, variables, and default demo query.</p>
+            <code class="page-path">/graphql/playground.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note gql-pages-note" data-testid="pages-note">
+          Shares the same in-memory users/products/orders store as <a href="/api/">TestFlow REST</a> —
+          compare REST OpenAPI vs GraphQL SDL when training API automation patterns.
+        </p>
+        <a href="/graphql/schema.graphql" class="gql-pages-schema-link" data-testid="page-schema" download>Schema SDL — /graphql/schema.graphql</a>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="graphql-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Schema → query → automate</h2>
+          <p class="section-subtitle">
+            Read the SDL, explore in GraphiQL, then POST the same operations from your test runner.
+          </p>
+        </div>
+
+        <div class="gql-workflow-panel" data-testid="workflow-panel">
+          <div class="gql-flow-grid">
+            <article class="gql-flow-card" data-testid="flow-step-1">
+              <span class="gql-flow-step">1</span>
+              <h3>Read schema</h3>
+              <p>Inspect <code>/graphql/schema.graphql</code> — types, queries, and mutations.</p>
+              <p class="gql-flow-response">Compare field shapes with REST OpenAPI for contract tests.</p>
+            </article>
+            <article class="gql-flow-card" data-testid="flow-step-2">
+              <span class="gql-flow-step">2</span>
+              <h3>Explore in GraphiQL</h3>
+              <p>Run <code>query { health }</code> then <code>mutation login</code> in the playground.</p>
+              <p class="gql-flow-response">Capture token for authenticated <code>me</code> query.</p>
+            </article>
+            <article class="gql-flow-card" data-testid="flow-step-3">
+              <span class="gql-flow-step">3</span>
+              <h3>Automate via HTTP</h3>
+              <p><code>POST /graphql/api</code> with JSON <code>{ query, variables }</code>.</p>
+              <p class="gql-flow-response">Same endpoint from Playwright, pytest, or cURL.</p>
+            </article>
+          </div>
+          <div class="gql-chip-grid">
+            <div class="gql-chip" data-testid="chip-graphiql"><strong>GraphiQL</strong><span>/graphql/playground.html</span></div>
+            <div class="gql-chip" data-testid="chip-api"><strong>Endpoint</strong><span>POST /graphql/api</span></div>
+            <div class="gql-chip" data-testid="chip-schema"><strong>Schema</strong><span>/graphql/schema.graphql</span></div>
+            <div class="gql-chip" data-testid="chip-login"><strong>Login</strong><span>mutation login</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="features features--compact" aria-labelledby="compare-heading" data-testid="graphql-compare-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Compare patterns</p>
+          <h2 id="compare-heading">Query vs mutation</h2>
+          <p class="section-subtitle">Reads use queries with field selection; writes use mutations with input arguments.</p>
+        </div>
+
+        <div class="gql-op-compare" data-testid="gql-op-compare">
+          <article class="gql-op-compare-card gql-op-compare-card--query" data-testid="compare-query">
+            <div class="gql-op-compare-card-head">
+              <span class="gql-op-compare-badge">Query</span>
+              <code class="gql-op-compare-label">users</code>
+            </div>
+            <pre>query {
+  users(role: "admin", active: true) {
+    id name email role
+  }
+  products { id name price }
+}</pre>
+            <p class="gql-op-compare-desc">Read-only — select only the fields you need for assertions.</p>
+          </article>
+          <span class="gql-op-compare-vs" aria-hidden="true">vs</span>
+          <article class="gql-op-compare-card gql-op-compare-card--mutation" data-testid="compare-mutation">
+            <div class="gql-op-compare-card-head">
+              <span class="gql-op-compare-badge gql-op-compare-badge--mutation">Mutation</span>
+              <code class="gql-op-compare-label">createUser</code>
+            </div>
+            <pre>mutation {
+  createUser(name: "Test", email: "gql@test.io") {
+    id name email role
+  }
+  createOrder(productId: "p1", quantity: 2) {
+    id total status
+  }
+}</pre>
+            <p class="gql-op-compare-desc">Side effects — login, CRUD, and order creation change server state.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="operations" class="features features--compact" aria-labelledby="operations-heading" data-testid="graphql-operations-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Schema reference</p>
+          <h2 id="operations-heading">Queries &amp; mutations</h2>
+          <p class="section-subtitle">From <a href="/graphql/schema.graphql">schema.graphql</a> — try in <a href="/graphql/playground.html">GraphiQL</a>.</p>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="op-group-queries">Queries</h3>
+        <div class="gql-op-grid">
+          <article class="gql-op-card" data-testid="op-health">
+            <span class="gql-op-type query">Query</span>
+            <h4>health</h4>
+            <pre>query { health }</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-users">
+            <span class="gql-op-type query">Query</span>
+            <h4>users</h4>
+            <pre>users(role: "admin", active: true) {
+  id name email role active
+}</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-user">
+            <span class="gql-op-type query">Query</span>
+            <h4>user</h4>
+            <pre>user(id: "1") { id name email }</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-products">
+            <span class="gql-op-type query">Query</span>
+            <h4>products</h4>
+            <pre>products { id name price category }</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-product">
+            <span class="gql-op-type query">Query</span>
+            <h4>product</h4>
+            <pre>product(id: "p1") { id name price }</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-me">
+            <span class="gql-op-type query">Query</span>
+            <h4>me</h4>
+            <pre># Authorization: Bearer &lt;token&gt;
+me { id name email role }</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-slow">
+            <span class="gql-op-type query">Query</span>
+            <h4>slowMessage</h4>
+            <pre>slowMessage  # ~2s delay</pre>
+          </article>
+        </div>
+
+        <h3 class="pages-group-label gql-op-group-label" data-testid="op-group-mutations">Mutations</h3>
+        <div class="gql-op-grid">
+          <article class="gql-op-card" data-testid="op-login">
+            <span class="gql-op-type mutation">Mutation</span>
+            <h4>login</h4>
+            <pre>login(email: "...", password: "...") {
+  token user { id name email }
+}</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-create-user">
+            <span class="gql-op-type mutation">Mutation</span>
+            <h4>createUser</h4>
+            <pre>createUser(name: "...", email: "...") {
+  id name email role
+}</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-update-user">
+            <span class="gql-op-type mutation">Mutation</span>
+            <h4>updateUser</h4>
+            <pre>updateUser(id: "1", active: false) {
+  id name active
+}</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-delete-user">
+            <span class="gql-op-type mutation">Mutation</span>
+            <h4>deleteUser</h4>
+            <pre>deleteUser(id: "1")</pre>
+          </article>
+          <article class="gql-op-card" data-testid="op-create-order">
+            <span class="gql-op-type mutation">Mutation</span>
+            <h4>createOrder</h4>
+            <pre>createOrder(productId: "p1", quantity: 2) {
+  id total status
+}</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="graphql-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">GraphQL API</p>
+          <h2 id="api-heading">Portal entry points</h2>
+          <p class="section-subtitle">
+            Execute operations, browse schema, and open the interactive explorer.
+          </p>
+        </div>
+        <div class="gql-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-endpoint">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/graphql/api</span>
+            </div>
+            <p>GraphQL endpoint — JSON body with <code>query</code> and optional <code>variables</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-graphiql">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/graphql/playground.html</span>
+            </div>
+            <p>Interactive GraphiQL — docs panel, variables, and default demo query.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-schema">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/graphql/schema.graphql</span>
+            </div>
+            <p>SDL schema file — types, queries, mutations for contract tests.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-portal">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/graphql/</span>
+            </div>
+            <p>Portal home — operation catalog, workflow, and training path.</p>
+          </article>
+        </div>
+        <p class="gql-formats-note gql-formats-note--center">
+          Demo login: <strong><code>demo@automation.io</code> / <code>Demo123!</code></strong> via
+          <code>mutation login</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="graphql-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From health check to CRUD</h2>
+          <p class="section-subtitle">Build your suite in this order — each step adds auth, filters, or timing patterns.</p>
+        </div>
+        <div class="gql-journey-steps" data-testid="graphql-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4>Health</h4>
+            <p><code>query { health }</code> — smoke check</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4><a href="/graphql/playground.html">Login</a></h4>
+            <p><code>mutation login</code> → capture token</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Me</h4>
+            <p><code>query me</code> with Bearer header</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Users</h4>
+            <p><code>users(role: "admin")</code> — filters</p>
+          </article>
+          <article class="journey-step" data-testid="journey-5">
+            <span class="journey-step-num">5</span>
+            <h4>CRUD</h4>
+            <p><code>createUser</code> → <code>updateUser</code> → <code>deleteUser</code></p>
+          </article>
+          <article class="journey-step" data-testid="journey-6">
+            <span class="journey-step-num">6</span>
+            <h4>Catalog</h4>
+            <p><code>products</code> → <code>createOrder</code></p>
+          </article>
+          <article class="journey-step" data-testid="journey-7">
+            <span class="journey-step-num">7</span>
+            <h4>Slow</h4>
+            <p><code>slowMessage</code> — timeout handling</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/graphql/playground.html" class="btn btn-primary btn-lg" data-testid="journey-graphiql-btn">Try in GraphiQL →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="graphql-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Example test code</h2>
+          <p class="section-subtitle">POST JSON body with <code>query</code> and optional <code>variables</code> to <code>/graphql/api</code>.</p>
+        </div>
+
+        <div class="gql-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright</div>
+            <pre>const res = await request.post('/graphql/api', {
+  data: {
+    query: `query { users { id name } }`,
+  },
+})
+expect(res.ok()).toBeTruthy()
+const body = await res.json()
+expect(body.data.users.length).toBeGreaterThan(0)</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest">
+            <div class="snippet-card-header">pytest + httpx</div>
+            <pre>def test_graphql_login(client):
+    r = client.post("/graphql/api", json={
+        "query": '''
+          mutation($e: String!, $p: String!) {
+            login(email: $e, password: $p) {
+              token user { name }
+            }
+          }''',
+        "variables": {
+            "e": "demo@automation.io",
+            "p": "Demo123!",
+        },
+    })
+    assert r.json()["data"]["login"]["token"]</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-curl">
+            <div class="snippet-card-header">cURL</div>
+            <pre>curl -X POST $BASE_URL/graphql/api \
+  -H "Content-Type: application/json" \
+  -d '{"query":"{ health products { name } }"}'
+
+# Add header for me query:
+# -H "Authorization: Bearer &lt;token&gt;"</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="graphql-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>GraphQL vs REST — both in the sandbox</h2>
+          <p>Same data store. Compare <a href="/api/">TestFlow REST</a> (OpenAPI) with this portal (SDL + GraphiQL).</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/graphql/playground.html" class="btn btn-primary btn-lg" data-testid="cta-graphiql-btn">Open GraphiQL</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="graphql-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">GQL</span>
+        TestFlow GraphQL
+      </div>
+      <p class="landing-footer-meta">
+        Demo: <code>demo@automation.io</code> / <code>Demo123!</code> · Endpoint: <code>POST /graphql/api</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/graphql/playground.html">GraphiQL</a>
+        <a href="/graphql/schema.graphql">Schema SDL</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

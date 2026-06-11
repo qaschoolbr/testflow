@@ -1,0 +1,78 @@
+/* GraphQL portal — shared theme for lab/playground pages */
+
+.landing-page.graphql-portal .logo-mark,
+.landing-page.graphql-portal .logo-mark--sm {
+  background: linear-gradient(135deg, #e879f9, #ec4899);
+  color: #fdf4ff;
+}
+
+.landing-page.graphql-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #f472b6 0%, #e879f9 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.graphql-portal .hero-eyebrow {
+  background: rgba(236, 72, 153, 0.12);
+  border-color: rgba(232, 121, 249, 0.3);
+  color: #f9a8d4;
+}
+
+.landing-page.graphql-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+}
+
+.landing-page.graphql-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+}
+
+.landing-page.graphql-portal .section-eyebrow {
+  color: #e879f9;
+}
+
+.landing-page.graphql-portal .stat-item strong {
+  background: linear-gradient(135deg, #e8edf4, #f9a8d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.graphql-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.12) 0%, rgba(168, 85, 247, 0.08) 100%);
+  border-color: rgba(236, 72, 153, 0.3);
+}
+
+.landing-page.graphql-portal .pages-note a,
+.landing-page.graphql-portal .section-subtitle a,
+.landing-page.graphql-portal .cta-banner p a {
+  color: #e879f9;
+  text-decoration: none;
+}
+
+.landing-page.graphql-portal .pages-note a:hover,
+.landing-page.graphql-portal .section-subtitle a:hover,
+.landing-page.graphql-portal .cta-banner p a:hover {
+  text-decoration: underline;
+}
+
+.landing-page.graphql-portal .cta-banner-actions {
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.landing-page.graphql-portal .cta-banner-actions .btn {
+  white-space: nowrap;
+}
+
+.graphql-lab-page .landing-nav-current {
+  color: #f9a8d4;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(236, 72, 153, 0.12);
+  border: 1px solid rgba(232, 121, 249, 0.25);
+}
+
+.landing-page.graphql-lab-page .landing-header {
+  padding: 0;
+  background: rgba(15, 20, 25, 0.75);
+}

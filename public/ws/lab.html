@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebSocket Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/ws/css/landing.css" />
+  <link rel="stylesheet" href="/ws/css/lab.css" />
+</head>
+<body data-page="ws-lab" class="landing-page ws-portal ws-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+  <header class="landing-header" data-testid="ws-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/ws/" class="portal-back-link" data-testid="nav-back" aria-label="Back to WebSocket portal">←</a>
+        <a href="/ws/" class="logo" data-testid="ws-logo">
+          <span class="logo-mark" aria-hidden="true">WS</span>
+          TestFlow WebSocket
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow WebSocket lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">WebSocket lab</span>
+        <a href="/api/ws/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="ws-lab-main">
+    <div class="ws-status-bar" data-testid="meta-bar">Loading…</div>
+    <div class="ws-status-bar ws-status-bar--live">
+      <span data-testid="connection-status"><span class="ws-status-dot ws-status-dot--disconnected"></span>Disconnected</span>
+      <span>Client: <code data-testid="client-id">—</code></span>
+      <span>Messages: <strong data-testid="message-count">0</strong></span>
+      <span>Endpoint: <code data-testid="endpoint-display">/ws/api</code></span>
+    </div>
+    <div class="ws-body">
+      <aside class="ws-sidebar" data-testid="ws-sidebar">
+        <h3 class="ws-sidebar-title">Connection</h3>
+        <label>Auto-subscribe room (query param)<input data-testid="room-input" placeholder="orders" value="orders" /></label>
+        <label class="ws-checkbox-label">
+          <input type="checkbox" data-testid="auto-reconnect" aria-label="Auto reconnect" />
+          Auto-reconnect on disconnect
+        </label>
+        <button type="button" class="btn btn-primary" data-testid="connect-btn">Connect</button>
+        <button type="button" class="btn btn-secondary" data-testid="disconnect-btn" disabled>Disconnect</button>
+        <h3 class="ws-sidebar-title">Presets</h3>
+        <div class="ws-presets" data-testid="preset-list"></div>
+        <label>Message (JSON)<textarea data-testid="message-input" aria-label="WebSocket message JSON">{
+  "type": "ping"
+}</textarea></label>
+        <button type="button" class="btn btn-primary" data-testid="send-btn" disabled>Send message</button>
+        <button type="button" class="btn btn-secondary" data-testid="clear-log-btn">Clear log</button>
+      </aside>
+      <section class="ws-log-panel" data-testid="ws-log-panel">
+        <div class="ws-log-header">
+          <span>Message log</span>
+          <span class="ws-log-hint">← incoming · → outgoing</span>
+        </div>
+        <div class="ws-log" data-testid="message-log" role="log" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="landing-footer" data-testid="ws-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">WS</span> TestFlow WebSocket</div>
+      <p class="landing-footer-meta">Endpoint: <code>/ws/api</code> · Lab: <code>/ws/lab.html</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/ws/">WebSocket portal</a>
+        <a href="/api/ws/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/ws/js/lab.js"></script>
+</body>
+</html>

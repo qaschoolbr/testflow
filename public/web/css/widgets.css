@@ -1,0 +1,263 @@
+/* Classic widgets page — ported from QA School Oficina patterns */
+
+.widget-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.widget-section h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.widget-section .hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.widget-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .widget-grid-2 { grid-template-columns: 1fr; }
+}
+
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  min-height: 38px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--text) !important;
+  line-height: 36px !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+
+.select2-dropdown {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  background: var(--primary) !important;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.select2-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.select2-row select { flex: 1; min-width: 180px; max-width: 100%; }
+
+.file-upload-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 360px;
+}
+
+.file-upload-label {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.file-upload-label:hover { border-color: var(--primary); }
+.file-upload-label.has-file { color: var(--text); border-style: solid; }
+
+.file-upload-wrap input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.hover-lang {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lang-item {
+  position: relative;
+  text-align: center;
+}
+
+.lang-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.5rem;
+}
+
+.lang-item .lang-caption {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+.lang-item:hover .lang-caption {
+  display: block;
+}
+
+.drag-swap-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.drag-box {
+  width: 140px;
+  height: 100px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  cursor: move;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  user-select: none;
+}
+
+.drag-box.over {
+  border-color: var(--success);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.drag-box img {
+  width: 70%;
+  max-height: 70%;
+  object-fit: contain;
+}
+
+.list-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 420px;
+}
+
+.list-group-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.875rem;
+  border: 1px solid var(--border);
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.list-group-item:hover {
+  transform: translateX(4px);
+  border-color: var(--primary);
+}
+
+.list-group-item.primary { background: rgba(59, 130, 246, 0.12); }
+.list-group-item.success { background: rgba(34, 197, 94, 0.1); }
+.list-group-item.warning { background: rgba(245, 158, 11, 0.1); }
+
+.list-badge {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.jobs-table-wrap { overflow-x: auto; }
+
+.btn-sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.iframe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .iframe-grid { grid-template-columns: 1fr; }
+}
+
+.iframe-label {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.iframe-label.easy { color: var(--success); }
+.iframe-label.hard { color: var(--danger); }
+
+.iframe-grid iframe {
+  width: 100%;
+  height: 200px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.cadastro-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.cadastro-row input {
+  flex: 1;
+  min-width: 120px;
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.cadastro-row button {
+  flex-shrink: 0;
+}

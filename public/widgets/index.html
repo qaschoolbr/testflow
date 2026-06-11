@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget Catalog — Automation Sandbox</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/widgets/css/landing.css" />
+  <link rel="stylesheet" href="/widgets/css/catalog.css" />
+</head>
+<body class="landing-page widgets-portal" data-page="widgets-catalog">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" role="banner" data-testid="widgets-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link widgets-back" data-testid="widgets-back-link" aria-label="Back to QA hub">←</a>
+        <a href="/widgets/" class="logo" data-testid="widgets-logo">
+          <span class="logo-mark" aria-hidden="true">UI</span>
+          Widget Catalog
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="Widget catalog navigation">
+        <a href="#sections" data-testid="nav-sections">Sections</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#snippets" data-testid="nav-snippets">Snippets</a>
+        <a href="#catalog-lab" data-testid="nav-lab">Open lab</a>
+        <a href="#login" class="btn btn-primary landing-nav-cta" data-testid="nav-login-section">Try login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" role="main" data-testid="widgets-main">
+    <section class="hero" data-testid="widgets-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="widgets-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Classic UI practice surface · <code>/widgets/</code>
+          </p>
+          <h1 id="page-title">Master selectors on<br /><span class="hero-gradient-text">real interactive widgets</span></h1>
+          <p class="hero-lead">
+            A single-page lab with login, forms, modals, tabs, tables, async content,
+            API triggers, shadow DOM, and iframes — every element tagged with <code>data-testid</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog-lab" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Jump to lab</a>
+            <a href="#login" class="btn btn-secondary btn-lg" data-testid="hero-login-btn">Start with login</a>
+          </div>
+          <div class="hero-credentials" data-testid="widgets-credentials">
+            <span class="hero-credentials-label">Demo login</span>
+            <code>demo@automation.io</code>
+            <span class="hero-credentials-sep">/</span>
+            <code>Demo123!</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="widgets-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/widgets/img/hero-widgets.svg"
+              data-hero-dark="/widgets/img/hero-widgets.svg"
+              data-hero-light="/widgets/img/hero-widgets-light.svg"
+              alt="Illustration of widget catalog with login form, modal dialog, and data table"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--widgets-sections">9 sections</div>
+            <div class="hero-preview-badge hero-preview-badge--widgets-testid">data-testid</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Widget catalog highlights" data-testid="widgets-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-sections">
+          <strong>9</strong>
+          <span>Lab sections</span>
+        </div>
+        <div class="stat-item" data-testid="stat-testids">
+          <strong>80+</strong>
+          <span>data-testid hooks</span>
+        </div>
+        <div class="stat-item" data-testid="stat-api">
+          <strong>API</strong>
+          <span>UI + REST triggers</span>
+        </div>
+        <div class="stat-item" data-testid="stat-advanced">
+          <strong>Shadow</strong>
+          <span>+ iframe</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="widgets-frameworks-heading" data-testid="widgets-frameworks-section">
+      <div class="section-inner">
+        <p id="widgets-frameworks-heading" class="section-eyebrow">Automate this page with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-selenium">Selenium 4</span>
+          <span class="framework-badge" data-testid="fw-webdriverio">WebdriverIO</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + Selenium</span>
+          <span class="framework-badge" data-testid="fw-rest-assured">REST Assured</span>
+        </div>
+        <p class="widgets-formats-note" data-testid="widgets-formats-note">
+          Prefer <strong><code>data-testid</code></strong> selectors — also practice <code>role</code>, CSS, and XPath fallbacks.
+          Same widgets are mirrored inside <a href="/web/widgets.html">TestFlow Web</a> app shell.
+        </p>
+      </div>
+    </section>
+
+    <section id="sections" class="features" aria-labelledby="sections-heading" data-testid="widgets-sections-map">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Section map</p>
+          <h2 id="sections-heading">Every widget group on this page</h2>
+          <p class="section-subtitle">Jump directly to the scenario you want to automate — all sections live on one scrollable page.</p>
+        </div>
+        <div class="features-grid widgets-sections-grid">
+          <a href="#login" class="feature-card feature-card--link" data-testid="map-login">
+            <span class="widgets-section-tag">E2E</span>
+            <h3>Login</h3>
+            <p>Email/password form, API toggle, remember me, session result.</p>
+          </a>
+          <a href="#forms" class="feature-card feature-card--link" data-testid="map-forms">
+            <span class="widgets-section-tag">Forms</span>
+            <h3>Forms &amp; inputs</h3>
+            <p>Registration, radio, checkbox, switch, range, file upload.</p>
+          </a>
+          <a href="#buttons" class="feature-card feature-card--link" data-testid="map-buttons">
+            <span class="widgets-section-tag">Actions</span>
+            <h3>Buttons &amp; dialogs</h3>
+            <p>Primary/secondary, loading, alert, confirm, toast.</p>
+          </a>
+          <a href="#modal" class="feature-card feature-card--link" data-testid="map-modal">
+            <span class="widgets-section-tag">Overlay</span>
+            <h3>Modal dialog</h3>
+            <p>Custom overlay with confirm, cancel, and close controls.</p>
+          </a>
+          <a href="#tabs" class="feature-card feature-card--link" data-testid="map-tabs">
+            <span class="widgets-section-tag">Navigation</span>
+            <h3>Tabs &amp; accordion</h3>
+            <p>Tab panels plus expandable accordion items.</p>
+          </a>
+          <a href="#table" class="feature-card feature-card--link" data-testid="map-table">
+            <span class="widgets-section-tag">Data</span>
+            <h3>Table &amp; pagination</h3>
+            <p>Search, sort, paginate rows; filter a list.</p>
+          </a>
+          <a href="#dynamic" class="feature-card feature-card--link" data-testid="map-dynamic">
+            <span class="widgets-section-tag">Async</span>
+            <h3>Dynamic content</h3>
+            <p>Counter, delayed load, progress bar, drag-drop zone.</p>
+          </a>
+          <a href="#api" class="feature-card feature-card--link" data-testid="map-api">
+            <span class="widgets-section-tag">API</span>
+            <h3>API integration</h3>
+            <p>Trigger GET requests from the UI; endpoint reference.</p>
+          </a>
+          <a href="#advanced" class="feature-card feature-card--link" data-testid="map-advanced">
+            <span class="widgets-section-tag">Hard</span>
+            <h3>Advanced scenarios</h3>
+            <p>Shadow DOM host and same-origin iframe.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="widgets-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Recommended flow</p>
+          <h2 id="workflow-heading">How to practice on this catalog</h2>
+        </div>
+        <div class="widgets-workflow-panel" data-testid="workflow-panel">
+          <div class="widgets-flow-grid">
+            <article class="widgets-flow-card" data-testid="flow-step-pick">
+              <span class="widgets-flow-step">1</span>
+              <h3>Pick a section</h3>
+              <p>Start with login or forms — each block is isolated with its own <code>data-testid</code> root.</p>
+            </article>
+            <article class="widgets-flow-card" data-testid="flow-step-select">
+              <span class="widgets-flow-step">2</span>
+              <h3>Write selectors</h3>
+              <p>Use <code>getByTestId</code> first, then fall back to role/CSS/XPath when practicing locator strategies.</p>
+            </article>
+            <article class="widgets-flow-card" data-testid="flow-step-assert">
+              <span class="widgets-flow-step">3</span>
+              <h3>Assert behavior</h3>
+              <p>Verify UI state, waits on async widgets, and API responses triggered from buttons.</p>
+            </article>
+          </div>
+          <div class="widgets-chip-grid">
+            <div class="widgets-chip" data-testid="chip-login"><strong>#login</strong><span>Session + API mode</span></div>
+            <div class="widgets-chip" data-testid="chip-table"><strong>#table</strong><span>Sort + pagination</span></div>
+            <div class="widgets-chip" data-testid="chip-modal"><strong>#modal</strong><span>Overlay focus trap</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="widgets-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Starter snippets</p>
+          <h2 id="snippets-heading">Locator patterns for this page</h2>
+        </div>
+        <div class="widgets-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-cypress">
+            <div class="snippet-card-header">Cypress</div>
+            <pre><code>cy.get('[data-testid=login-email]')
+  .type('demo@automation.io')
+cy.get('[data-testid=login-submit]').click()
+cy.get('[data-testid=login-result]')
+  .should('contain', 'Welcome')</code></pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-playwright">
+            <div class="snippet-card-header">Playwright</div>
+            <pre><code>await page.getByTestId('login-email')
+  .fill('demo@automation.io')
+await page.getByTestId('login-submit').click()
+await expect(page.getByTestId('login-result'))
+  .toContainText('Welcome')</code></pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-selenium">
+            <div class="snippet-card-header">Selenium 4</div>
+            <pre><code>driver.findElement(
+  By.cssSelector('[data-testid=login-email]')
+).sendKeys('demo@automation.io')
+driver.findElement(
+  By.cssSelector('[data-testid=login-submit]')
+).click()</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div id="catalog-lab" class="widgets-lab-divider" data-testid="catalog-lab-divider">
+      <div class="widgets-lab-divider-inner">
+        <h2>Interactive lab</h2>
+        <p>All widgets below are live — interact with them directly or drive them from your test runner.</p>
+      </div>
+    </div>
+
+    <div class="widgets-catalog" data-testid="widgets-catalog">
+<section id="login" aria-labelledby="login-heading" data-testid="section-login">
+  <h2 id="login-heading">Login <span class="badge">E2E</span></h2>
+  <p class="hint">Credentials: <code>demo@automation.io</code> / <code>Demo123!</code> — Toggle API mode to hit <code>POST /api/auth/login</code>.</p>
+  <form id="login-form" data-testid="login-form" novalidate>
+    <div class="field-group">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" name="email" data-testid="login-email"
+             placeholder="demo@automation.io" autocomplete="username" required />
+    </div>
+    <div class="field-group">
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" name="password" data-testid="login-password"
+             placeholder="Demo123!" autocomplete="current-password" required />
+    </div>
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" id="login-use-api" data-testid="login-use-api" />
+        Use real API endpoint
+      </label>
+      <label>
+        <input type="checkbox" id="login-remember" data-testid="login-remember" />
+        Remember me
+      </label>
+    </div>
+    <button type="submit" class="btn btn-primary" data-testid="login-submit">Sign in</button>
+  </form>
+  <div id="login-result" role="status" aria-live="polite" data-testid="login-result"></div>
+</section>
+
+<section id="forms" aria-labelledby="forms-heading" data-testid="section-forms">
+  <h2 id="forms-heading">Forms &amp; Inputs <span class="badge">Forms</span></h2>
+  <p class="hint">Text, select, checkbox, radio, date, search, textarea, file upload, range, switch.</p>
+  <form id="registration-form" data-testid="registration-form">
+    <div class="field-row">
+      <div class="field-group">
+        <label for="reg-name">Full name</label>
+        <input type="text" id="reg-name" name="name" data-testid="reg-name" placeholder="Jane Doe" required />
+      </div>
+      <div class="field-group">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" name="email" data-testid="reg-email" placeholder="jane@example.com" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-group">
+        <label for="reg-role">Role</label>
+        <select id="reg-role" name="role" data-testid="reg-role">
+          <option value="">Select a role</option>
+          <option value="qa">QA Engineer</option>
+          <option value="sdet">SDET</option>
+          <option value="dev">Developer</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="reg-date">Start date</label>
+        <input type="date" id="reg-date" name="startDate" data-testid="reg-date" />
+      </div>
+    </div>
+    <div class="field-group">
+      <label for="reg-bio">Bio</label>
+      <textarea id="reg-bio" name="bio" data-testid="reg-bio" placeholder="Tell us about yourself…"></textarea>
+    </div>
+    <fieldset class="radio-group" data-testid="reg-framework-fieldset">
+      <legend class="widgets-fieldset-legend">Preferred framework</legend>
+      <label><input type="radio" name="framework" value="cypress" data-testid="framework-cypress" /> Cypress</label>
+      <label><input type="radio" name="framework" value="playwright" data-testid="framework-playwright" /> Playwright</label>
+      <label><input type="radio" name="framework" value="pytest" data-testid="framework-pytest" /> pytest</label>
+      <label><input type="radio" name="framework" value="rest-assured" data-testid="framework-rest-assured" /> REST Assured</label>
+    </fieldset>
+    <div class="checkbox-group">
+      <label><input type="checkbox" id="reg-newsletter" data-testid="reg-newsletter" /> Subscribe to newsletter</label>
+      <label><input type="checkbox" id="reg-terms" data-testid="reg-terms" required /> I accept the terms</label>
+    </div>
+    <button type="submit" class="btn btn-primary" data-testid="reg-submit">Register</button>
+  </form>
+  <div id="form-result" role="status" data-testid="form-result"></div>
+  <hr class="widgets-divider" />
+  <div class="switch-row">
+    <button type="button" id="notifications-switch" class="switch" role="switch"
+            aria-checked="false" aria-label="Enable notifications" data-testid="notifications-switch">
+      <span class="switch-thumb"></span>
+    </button>
+    <span>Notifications: <strong id="switch-status" data-testid="switch-status">Off</strong></span>
+  </div>
+  <label for="volume-slider">Volume</label>
+  <input type="range" id="volume-slider" min="0" max="100" value="50" data-testid="volume-slider" />
+  <p class="range-value">Value: <span id="volume-value" data-testid="volume-value">50</span></p>
+  <label for="file-upload">File upload</label>
+  <input type="file" id="file-upload" data-testid="file-upload" accept=".txt,.json,.csv" />
+  <div id="upload-result" data-testid="upload-result"></div>
+</section>
+
+<section id="buttons" aria-labelledby="buttons-heading" data-testid="section-buttons">
+  <h2 id="buttons-heading">Buttons &amp; Dialogs <span class="badge">Actions</span></h2>
+  <p class="hint">Primary, secondary, disabled, loading state, native alert/confirm, toast notifications.</p>
+  <div class="btn-group">
+    <button type="button" class="btn btn-primary" id="primary-action" data-testid="btn-primary">Primary Action</button>
+    <button type="button" class="btn btn-secondary" data-testid="btn-secondary">Secondary</button>
+    <button type="button" class="btn btn-success" data-testid="btn-success">Success</button>
+    <button type="button" class="btn btn-danger" data-testid="btn-danger">Danger</button>
+    <button type="button" class="btn btn-secondary" disabled data-testid="btn-disabled">Disabled</button>
+    <button type="button" class="btn btn-primary" id="loading-btn" data-testid="btn-loading">Simulate Loading</button>
+  </div>
+  <div class="btn-group widgets-spaced">
+    <button type="button" class="btn btn-secondary" id="alert-btn" data-testid="btn-alert">Native Alert</button>
+    <button type="button" class="btn btn-secondary" id="confirm-btn" data-testid="btn-confirm">Native Confirm</button>
+    <button type="button" class="btn btn-secondary" id="toast-btn" data-testid="btn-toast"
+            onclick="document.getElementById('toast-trigger')?.click()">Show Toast</button>
+  </div>
+  <button type="button" id="toast-trigger" hidden data-testid="toast-trigger"
+          onclick="(function(){const c=document.getElementById('toast-container');const t=document.createElement('div');t.className='toast toast-success';t.setAttribute('data-testid','toast-message');t.textContent='Toast from button!';c.appendChild(t);setTimeout(()=>t.remove(),3500)})()">
+  </button>
+  <div id="dialog-result" class="widgets-spaced" data-testid="dialog-result"></div>
+  <p class="widgets-external-link">
+    <a href="https://example.com" target="_blank" rel="noopener" data-testid="external-link">External link (new tab)</a>
+  </p>
+</section>
+
+<section id="modal" aria-labelledby="modal-heading" data-testid="section-modal">
+  <h2 id="modal-heading">Modal Dialog <span class="badge">Overlay</span></h2>
+  <p class="hint">Custom modal with focus trap pattern. Close via button, overlay click, or Escape.</p>
+  <button type="button" class="btn btn-primary" id="open-modal-btn" data-testid="open-modal-btn">Open Modal</button>
+</section>
+
+<section id="tabs" aria-labelledby="tabs-heading" data-testid="section-tabs">
+  <h2 id="tabs-heading">Tabs &amp; Accordion <span class="badge">Navigation</span></h2>
+  <div class="tabs" data-testid="tabs-widget">
+    <div class="tab-list" role="tablist">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true"
+              data-tab="tab-panel-1" data-testid="tab-overview">Overview</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false"
+              data-tab="tab-panel-2" data-testid="tab-cypress">Cypress</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false"
+              data-tab="tab-panel-3" data-testid="tab-playwright">Playwright</button>
+    </div>
+    <div id="tab-panel-1" class="tab-panel active" role="tabpanel" data-testid="tab-panel-overview">
+      <p>This sandbox provides elements for practicing selectors: <code>data-testid</code>, <code>id</code>, <code>role</code>, CSS, and XPath.</p>
+    </div>
+    <div id="tab-panel-2" class="tab-panel" role="tabpanel" data-testid="tab-panel-cypress">
+      <p>Cypress: use <code>cy.get('[data-testid=login-email]')</code> or <code>cy.findByTestId()</code> with Testing Library.</p>
+    </div>
+    <div id="tab-panel-3" class="tab-panel" role="tabpanel" data-testid="tab-panel-playwright">
+      <p>Playwright: use <code>page.getByTestId('login-email')</code> or <code>page.locator('[data-testid=login-email]')</code>.</p>
+    </div>
+  </div>
+  <div class="widgets-accordion-wrap" data-testid="accordion-widget">
+    <div class="accordion-item">
+      <button type="button" class="accordion-trigger" aria-expanded="false" data-testid="accordion-trigger-1">
+        What is pytest used for here? <span>+</span>
+      </button>
+      <div class="accordion-panel" data-testid="accordion-panel-1">
+        pytest tests the REST API endpoints (e.g. <code>GET /api/users</code>, <code>POST /api/auth/login</code>) — not this HTML directly.
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button type="button" class="accordion-trigger" aria-expanded="false" data-testid="accordion-trigger-2">
+        REST Assured examples? <span>+</span>
+      </button>
+      <div class="accordion-panel" data-testid="accordion-panel-2">
+        Point REST Assured at <code>/api/users</code> and assert JSON responses.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="table" aria-labelledby="table-heading" data-testid="section-table">
+  <h2 id="table-heading">Table, Search &amp; Pagination <span class="badge">Data</span></h2>
+  <p class="hint">Filter rows, sort by name, paginate — good for waiting, assertions, and row counts.</p>
+  <div class="table-toolbar">
+    <input type="search" id="table-search" placeholder="Search users…"
+           data-testid="table-search" aria-label="Search users" />
+    <button type="button" class="btn btn-secondary" id="sort-name" data-testid="table-sort-name">Sort by Name</button>
+    <span id="table-row-count" class="table-row-count" data-testid="table-row-count"></span>
+  </div>
+  <table id="users-table" data-testid="users-table">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Name</th>
+        <th scope="col">Role</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div class="pagination" data-testid="pagination">
+    <button type="button" id="prev-page" data-testid="prev-page">← Prev</button>
+    <span id="page-info" data-testid="page-info">Page 1 of 1</span>
+    <button type="button" id="next-page" data-testid="next-page">Next →</button>
+  </div>
+  <hr class="widgets-divider" />
+  <label for="item-search">Filter frameworks list</label>
+  <input type="search" id="item-search" placeholder="Type to filter…" data-testid="item-search" />
+  <ul id="item-list" class="widgets-item-list" data-testid="item-list"></ul>
+</section>
+
+<section id="dynamic" aria-labelledby="dynamic-heading" data-testid="section-dynamic">
+  <h2 id="dynamic-heading">Dynamic Content &amp; Loading <span class="badge">Async</span></h2>
+  <p class="hint">Counter, delayed content, progress bar, slow API — practice waits and retries.</p>
+  <p>Counter: <span id="counter-value" class="counter-display" data-testid="counter-value" data-count="0">0</span></p>
+  <div class="btn-group">
+    <button type="button" class="btn btn-secondary" id="counter-decrement" data-testid="counter-decrement">−</button>
+    <button type="button" class="btn btn-primary" id="counter-increment" data-testid="counter-increment">+</button>
+    <button type="button" class="btn btn-secondary" id="counter-reset" data-testid="counter-reset">Reset</button>
+  </div>
+  <div class="widgets-spaced-lg">
+    <button type="button" class="btn btn-primary" id="load-dynamic-btn" data-testid="load-dynamic-btn">Load Dynamic Content</button>
+    <div id="dynamic-content" class="widgets-spaced" data-testid="dynamic-content">Click the button to load content (1.5s delay).</div>
+  </div>
+  <div class="widgets-spaced-lg" id="loading-section">
+    <label for="download-progress">Download progress</label>
+    <progress id="download-progress" value="0" max="100" data-testid="download-progress"></progress>
+    <div class="btn-group">
+      <button type="button" class="btn btn-secondary" id="progress-start" data-testid="progress-start">Start Download</button>
+    </div>
+  </div>
+  <div class="widgets-spaced-lg">
+    <p class="widgets-muted-note">Drag a file here:</p>
+    <div id="drop-zone" class="drop-zone" data-testid="drop-zone">Drop file here</div>
+  </div>
+</section>
+
+<section id="api" aria-labelledby="api-heading" data-testid="section-api">
+  <h2 id="api-heading">API Integration (UI trigger) <span class="badge">API</span></h2>
+  <p class="hint">Buttons call the mock API. Use the same endpoints from pytest, Playwright request, REST Assured, Supertest, etc.</p>
+  <div class="btn-group">
+    <button type="button" class="btn btn-primary" id="fetch-users-btn" data-testid="fetch-users-btn">GET /api/users</button>
+    <button type="button" class="btn btn-secondary" id="fetch-slow-btn" data-testid="fetch-slow-btn">GET /api/slow (2s)</button>
+  </div>
+  <div id="api-result" role="status" data-testid="api-result"></div>
+  <details class="widgets-api-docs widgets-spaced-lg" data-testid="api-docs">
+    <summary>Available API endpoints</summary>
+    <pre><code>GET    /health
+GET    /api/meta
+POST   /api/auth/login       { email, password }
+GET    /api/auth/me          Authorization: Bearer &lt;token&gt;
+GET    /api/users            ?role=admin&amp;active=true
+POST   /graphql/api          GraphQL queries
+GET    /api/ws/meta          WebSocket info
+POST   /api/kafka/produce    { topic, key, value }
+POST   /api/redis/run        { command, args }
+GET    /api/slow             (2s delay)</code></pre>
+  </details>
+</section>
+
+<section id="advanced" aria-labelledby="advanced-heading" data-testid="section-advanced">
+  <h2 id="advanced-heading">Advanced Scenarios <span class="badge">Hard</span></h2>
+  <p class="hint">Shadow DOM, iframe — elements that require special handling in some frameworks.</p>
+  <h3 class="widgets-subheading">Shadow DOM</h3>
+  <div id="shadow-host" data-testid="shadow-host"></div>
+  <h3 class="widgets-subheading">iframe</h3>
+  <iframe
+    id="demo-iframe"
+    title="Demo iframe"
+    data-testid="demo-iframe"
+    src="/iframe.html"
+    class="widgets-iframe"
+  ></iframe>
+  <div id="iframe-result" class="widgets-iframe-result" data-testid="iframe-result"></div>
+</section>
+    </div>
+
+    <section class="cta-banner" data-testid="widgets-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to automate the catalog?</h2>
+          <p>Point your runner at <code>/widgets/</code> or explore the same widgets inside the <a href="/web/widgets.html">TestFlow Web</a> app shell.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="#login" class="btn btn-primary btn-lg" data-testid="cta-login-btn">Try login widget</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-hub-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true"
+     aria-labelledby="modal-title" aria-hidden="true" data-testid="modal-overlay">
+  <div class="modal" data-testid="modal-content">
+    <h3 id="modal-title">Confirm Action</h3>
+    <p>Are you sure you want to proceed? This modal is useful for testing overlay interactions.</p>
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary" id="modal-confirm-btn" data-testid="modal-confirm-btn">Confirm</button>
+      <button type="button" class="btn btn-secondary" id="modal-cancel-btn" data-testid="modal-cancel-btn">Cancel</button>
+      <button type="button" class="btn btn-secondary" id="close-modal-btn" data-testid="modal-close-btn" aria-label="Close">✕</button>
+    </div>
+  </div>
+</div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="landing-footer" data-testid="widgets-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">UI</span>
+        <span>Widget Catalog · <code>/widgets/</code></span>
+      </div>
+      <p class="landing-footer-meta">
+        Demo: <code>demo@automation.io</code> / <code>Demo123!</code> · Selector practice with <code>data-testid</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="#catalog-lab">Interactive lab</a>
+        <a href="/web/widgets.html">TestFlow Web widgets</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/js/app.js" type="module"></script>
+</body>
+</html>

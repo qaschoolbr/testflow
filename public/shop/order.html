@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmation — TestFlow Shop</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/shop/css/shop.css" />
+</head>
+<body data-page="shop-order" class="shop-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <header class="shop-header" data-testid="shop-header">
+    <div class="shop-header-inner">
+      <a href="/shop/" class="shop-brand" data-testid="shop-logo">
+        <span class="shop-brand-mark">SH</span>
+        TestFlow Shop
+      </a>
+      <nav class="shop-nav" aria-label="Shop navigation">
+        <a href="/shop/catalog.html" data-testid="nav-catalog">Catalog</a>
+        <a href="/shop/cart.html" class="shop-cart-link" data-testid="nav-cart">
+          Cart
+          <span class="shop-cart-badge" data-testid="cart-badge" hidden>0</span>
+        </a>
+        <a href="/shop/" data-testid="nav-portal">Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shop-main" data-testid="shop-order-main">
+    <div id="order-details" data-testid="order-details">
+      <p class="shop-loading" data-testid="order-loading">Loading order…</p>
+    </div>
+    <p class="shop-footer-note">API: <code>GET /api/shop/orders/:id</code></p>
+  </main>
+
+  <script type="module" src="/shop/js/order.js"></script>
+</body>
+</html>

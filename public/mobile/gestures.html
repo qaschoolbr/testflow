@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="manifest" href="/mobile/manifest.json" />
+  <title>Gestures — TestFlow Mobile</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/mobile/css/mobile.css" />
+</head>
+<body data-page="gestures" class="mobile-shell-page">
+  <div class="mobile-app" data-testid="mobile-app">
+    <header class="mobile-app-bar">
+      <button type="button" class="mobile-icon-btn" data-testid="menu-btn" aria-label="Open menu">☰</button>
+      <h1 data-testid="page-title">Gestures</h1>
+    </header>
+
+    <main class="mobile-content" data-testid="page-gestures">
+      <div class="mobile-card" data-testid="swipe-section">
+        <h3>Swipe carousel</h3>
+        <p>Slide <span data-testid="carousel-index">1</span> of 3 — swipe horizontally.</p>
+      </div>
+
+      <div class="swipe-carousel" data-testid="swipe-carousel" aria-label="Swipe carousel">
+        <div class="swipe-slide" data-testid="swipe-slide-1" aria-label="Slide 1">
+          <h4>Slide 1</h4>
+          <p>Swipe left to see the next card. Appium: use mobile: scrollGesture or touchAction.</p>
+        </div>
+        <div class="swipe-slide" data-testid="swipe-slide-2" aria-label="Slide 2">
+          <h4>Slide 2</h4>
+          <p>Test scroll-snap and dot indicator updates.</p>
+        </div>
+        <div class="swipe-slide" data-testid="swipe-slide-3" aria-label="Slide 3">
+          <h4>Slide 3</h4>
+          <p>Last slide — swipe back to return.</p>
+        </div>
+      </div>
+
+      <div class="swipe-dots" data-testid="swipe-dots" aria-label="Carousel indicators">
+        <button type="button" class="swipe-dot active" data-testid="swipe-dot" aria-label="Dot 1"></button>
+        <button type="button" class="swipe-dot" data-testid="swipe-dot" aria-label="Dot 2"></button>
+        <button type="button" class="swipe-dot" data-testid="swipe-dot" aria-label="Dot 3"></button>
+      </div>
+
+      <div class="mobile-card" data-testid="long-press-section" style="margin-top:1.5rem;">
+        <h3>Long press</h3>
+        <p>Hold the button for 800ms.</p>
+        <button type="button" class="btn btn-secondary mobile-gesture-btn" data-testid="long-press-btn" aria-label="Long press button">Press &amp; hold me</button>
+        <div class="mobile-result" data-testid="long-press-result" role="status"></div>
+      </div>
+
+      <div class="mobile-card" data-testid="double-tap-section">
+        <h3>Double tap</h3>
+        <p>Tap twice quickly. Count: <strong data-testid="double-tap-count">0</strong></p>
+        <button type="button" class="btn btn-primary mobile-gesture-btn" data-testid="double-tap-btn" aria-label="Double tap button">Double tap me</button>
+      </div>
+    </main>
+
+    <nav class="mobile-tab-bar" aria-label="Bottom navigation" data-testid="tab-bar">
+      <a href="/mobile/home.html" data-tab="home" data-testid="tab-home" aria-label="Home tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Home
+      </a>
+      <a href="/mobile/feed.html" data-tab="feed" data-testid="tab-feed" aria-label="Feed tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Feed
+      </a>
+      <a href="/mobile/gestures.html" data-tab="gestures" data-testid="tab-gestures" aria-label="Gestures tab" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 11V7a5 5 0 0110 0v4M5 11h14v10H5z"/></svg>
+        Gestures
+      </a>
+      <a href="/mobile/profile.html" data-tab="profile" data-testid="tab-profile" aria-label="Profile tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+
+  <div class="mobile-drawer-overlay" data-testid="drawer-overlay" aria-hidden="true"></div>
+  <aside class="mobile-drawer" data-testid="drawer" aria-hidden="true" aria-label="Navigation drawer">
+    <div class="mobile-drawer-header">
+      <strong data-testid="drawer-user-name">User</strong>
+      <span>TestFlow Mobile</span>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="/mobile/home.html" data-testid="drawer-home">Home</a>
+      <a href="/mobile/feed.html" data-testid="drawer-feed">Feed</a>
+      <a href="/mobile/gestures.html" data-testid="drawer-gestures">Gestures</a>
+      <a href="/mobile/profile.html" data-testid="drawer-profile">Profile</a>
+      <a href="#" id="drawer-logout" data-testid="drawer-logout">Log out</a>
+    </nav>
+    <button type="button" class="mobile-icon-btn" data-testid="drawer-close" aria-label="Close menu" style="margin:1rem;">✕ Close</button>
+  </aside>
+
+  <script type="module" src="/mobile/js/mobile-pages.js"></script>
+</body>
+</html>

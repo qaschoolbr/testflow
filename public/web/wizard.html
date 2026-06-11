@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wizard — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="wizard">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="site-sidebar" data-testid="site-sidebar">
+      <div class="site-sidebar-brand">
+        <a href="/web/dashboard.html" data-testid="sidebar-logo">TestFlow</a>
+        <span>Automation practice app</span>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <span class="site-nav-section">Main</span>
+        <a href="/web/dashboard.html" data-nav="dashboard" data-testid="nav-dashboard">Dashboard</a>
+        <a href="/web/team.html" data-nav="team" data-testid="nav-team">Team</a>
+        <a href="/web/settings.html" data-nav="settings" data-testid="nav-settings">Settings</a>
+        <span class="site-nav-section">Lab</span>
+        <a href="/web/widgets.html" data-nav="widgets" data-testid="nav-widgets">Classic Widgets</a>
+        <a href="/web/components.html" data-nav="components" data-testid="nav-components">Components</a>
+        <a href="/web/activity.html" data-nav="activity" data-testid="nav-activity">Activity</a>
+        <a href="/web/advanced.html" data-nav="advanced" data-testid="nav-advanced">Advanced</a>
+        <a href="/web/wizard.html" data-nav="wizard" data-testid="nav-wizard">Wizard</a>
+        <a href="/web/states.html" data-nav="states" data-testid="nav-states">UI States</a>
+      </nav>
+      <div class="site-sidebar-foot">
+        <a href="/web/" class="site-sidebar-back" data-testid="nav-web-home">← Web home</a>
+        <a href="/" class="site-sidebar-back" data-testid="nav-catalog">← QA hub</a>
+      </div>
+    </aside>
+    <div class="site-main">
+      <header class="site-topbar" data-testid="site-topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-testid="breadcrumb">
+          <a href="/web/dashboard.html">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Wizard</span>
+        </nav>
+        <div class="topbar-actions">
+          <div class="notif-wrap" id="notif-wrap">
+            <button type="button" class="notif-bell" id="notif-bell" data-testid="notif-bell"
+                    aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notif-badge" data-testid="notif-badge" aria-hidden="true"></span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown" data-testid="notif-dropdown" hidden>
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="notif-clear-btn" id="notif-mark-all" data-testid="notif-mark-all">Mark all read</button>
+              </div>
+              <ul class="notif-list" id="notif-list" data-testid="notif-list" role="list"></ul>
+            </div>
+          </div>
+          <div class="site-topbar-user">
+            Signed in as <strong data-testid="topbar-user-name">User</strong>
+            · <a href="#" id="nav-logout" data-testid="nav-logout">Log out</a>
+          </div>
+        </div>
+      </header>
+      <main id="main-content" class="site-content" data-testid="page-wizard">
+        <div class="page-header-block">
+          <h1>Multi-step wizard</h1>
+          <p>Practice form state, step navigation, per-step validation, and review patterns.</p>
+        </div>
+
+        <div class="flow-hint" data-testid="wizard-hint">
+          Use <code>data-testid</code> to target each step panel, input, and nav button independently. Assert step indicator states before and after advancing.
+        </div>
+
+        <!-- Progress -->
+        <div class="wizard-progress" data-testid="wizard-progress" aria-label="Wizard progress">
+          <div class="wizard-step active" data-step="1" data-testid="wizard-step-1" aria-current="step">
+            <span class="wizard-step-num">1</span>
+            <span class="wizard-step-label">Personal info</span>
+          </div>
+          <div class="wizard-step-connector" id="connector-1-2"></div>
+          <div class="wizard-step" data-step="2" data-testid="wizard-step-2">
+            <span class="wizard-step-num">2</span>
+            <span class="wizard-step-label">Preferences</span>
+          </div>
+          <div class="wizard-step-connector" id="connector-2-3"></div>
+          <div class="wizard-step" data-step="3" data-testid="wizard-step-3">
+            <span class="wizard-step-num">3</span>
+            <span class="wizard-step-label">Review</span>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="wizard-panel active" id="wizard-panel-1" data-testid="wizard-panel-1" role="group" aria-labelledby="wz-h1">
+          <h2 id="wz-h1" style="font-size:1rem;margin:0 0 1rem;">Personal information</h2>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="wizard-name">Full name <span style="color:var(--danger)" aria-hidden="true">*</span></label>
+              <input type="text" id="wizard-name" data-testid="wizard-name" placeholder="Jane Doe" required autocomplete="name" />
+            </div>
+            <div class="field-group">
+              <label for="wizard-email">Email <span style="color:var(--danger)" aria-hidden="true">*</span></label>
+              <input type="email" id="wizard-email" data-testid="wizard-email" placeholder="jane@example.com" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="wizard-dob">Date of birth <span style="color:var(--danger)" aria-hidden="true">*</span></label>
+              <input type="date" id="wizard-dob" data-testid="wizard-dob" required />
+            </div>
+            <div class="field-group">
+              <label for="wizard-country">Country <span style="color:var(--danger)" aria-hidden="true">*</span></label>
+              <select id="wizard-country" data-testid="wizard-country" required>
+                <option value="">Select a country</option>
+                <option value="br">Brazil</option>
+                <option value="ca">Canada</option>
+                <option value="us">United States</option>
+                <option value="gb">United Kingdom</option>
+                <option value="pt">Portugal</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div id="step1-error" data-testid="wizard-step1-error" class="wizard-step-error" hidden></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="wizard-panel" id="wizard-panel-2" data-testid="wizard-panel-2" role="group" aria-labelledby="wz-h2">
+          <h2 id="wz-h2" style="font-size:1rem;margin:0 0 1rem;">Preferences</h2>
+          <fieldset class="radio-group" data-testid="wizard-role-fieldset" style="border:none;padding:0;margin-bottom:1rem;">
+            <legend style="color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem;">Role <span style="color:var(--danger)" aria-hidden="true">*</span></legend>
+            <label><input type="radio" name="wizard-role" value="qa" data-testid="wizard-role-qa" /> QA Engineer</label>
+            <label><input type="radio" name="wizard-role" value="sdet" data-testid="wizard-role-sdet" /> SDET</label>
+            <label><input type="radio" name="wizard-role" value="dev" data-testid="wizard-role-dev" /> Developer</label>
+            <label><input type="radio" name="wizard-role" value="manager" data-testid="wizard-role-manager" /> Manager</label>
+          </fieldset>
+          <fieldset class="radio-group" data-testid="wizard-framework-fieldset" style="border:none;padding:0;margin-bottom:1rem;">
+            <legend style="color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem;">Primary framework <span style="color:var(--danger)" aria-hidden="true">*</span></legend>
+            <label><input type="radio" name="wizard-framework" value="cypress" data-testid="wizard-fw-cypress" /> Cypress</label>
+            <label><input type="radio" name="wizard-framework" value="playwright" data-testid="wizard-fw-playwright" /> Playwright</label>
+            <label><input type="radio" name="wizard-framework" value="pytest" data-testid="wizard-fw-pytest" /> pytest</label>
+            <label><input type="radio" name="wizard-framework" value="rest-assured" data-testid="wizard-fw-rest-assured" /> REST Assured</label>
+          </fieldset>
+          <div class="field-group">
+            <label for="wizard-experience">Years of experience: <strong id="experience-display" data-testid="wizard-experience-display">3</strong></label>
+            <input type="range" id="wizard-experience" data-testid="wizard-experience" min="0" max="15" value="3" style="max-width:360px;" />
+          </div>
+          <div class="checkbox-group" style="margin-top:0.75rem;">
+            <label><input type="checkbox" id="wizard-newsletter" data-testid="wizard-newsletter" /> Subscribe to newsletter</label>
+            <label><input type="checkbox" id="wizard-terms" data-testid="wizard-terms" /> I accept the terms <span style="color:var(--danger)" aria-hidden="true">*</span></label>
+          </div>
+          <div id="step2-error" data-testid="wizard-step2-error" class="wizard-step-error" hidden></div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div class="wizard-panel" id="wizard-panel-3" data-testid="wizard-panel-3" role="group" aria-labelledby="wz-h3">
+          <h2 id="wz-h3" style="font-size:1rem;margin:0 0 0.35rem;">Review &amp; submit</h2>
+          <p style="color:var(--muted);font-size:0.875rem;margin:0 0 1rem;">Confirm your details before submitting.</p>
+          <table class="wizard-review-table" data-testid="wizard-review" aria-label="Review summary">
+            <tbody>
+              <tr><td>Full name</td><td id="review-name" data-testid="review-name">—</td></tr>
+              <tr><td>Email</td><td id="review-email" data-testid="review-email">—</td></tr>
+              <tr><td>Date of birth</td><td id="review-dob" data-testid="review-dob">—</td></tr>
+              <tr><td>Country</td><td id="review-country" data-testid="review-country">—</td></tr>
+              <tr><td>Role</td><td id="review-role" data-testid="review-role">—</td></tr>
+              <tr><td>Framework</td><td id="review-framework" data-testid="review-framework">—</td></tr>
+              <tr><td>Experience</td><td id="review-experience" data-testid="review-experience">—</td></tr>
+              <tr><td>Newsletter</td><td id="review-newsletter" data-testid="review-newsletter">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Success (hidden until submit) -->
+        <div id="wizard-success" data-testid="wizard-success" class="wizard-success" hidden>
+          <span class="wizard-success-icon" aria-hidden="true">✓</span>
+          <h2 style="margin:0.75rem 0 0.35rem;">Submission complete!</h2>
+          <p id="wizard-success-message" data-testid="wizard-success-message" style="color:var(--muted);font-size:0.9rem;margin:0 0 1.25rem;"></p>
+          <button type="button" class="btn btn-secondary" id="wizard-restart" data-testid="wizard-restart">Start over</button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="wizard-nav" data-testid="wizard-nav" id="wizard-nav">
+          <button type="button" class="btn btn-secondary" id="wizard-back" data-testid="wizard-back" disabled>← Back</button>
+          <span id="wizard-step-count" data-testid="wizard-step-count" aria-live="polite">Step 1 of 3</span>
+          <button type="button" class="btn btn-primary" id="wizard-next" data-testid="wizard-next">Next →</button>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

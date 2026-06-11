@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="manifest" href="/mobile/manifest.json" />
+  <title>Feed — TestFlow Mobile</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/mobile/css/mobile.css" />
+</head>
+<body data-page="feed" class="mobile-shell-page">
+  <div class="mobile-app" data-testid="mobile-app">
+    <header class="mobile-app-bar">
+      <button type="button" class="mobile-icon-btn" data-testid="menu-btn" aria-label="Open menu">☰</button>
+      <h1 data-testid="page-title">Feed</h1>
+    </header>
+
+    <main class="mobile-content pull-refresh-zone" data-testid="page-feed">
+      <div class="pull-refresh-indicator" data-testid="pull-refresh-indicator">Pull to refresh</div>
+
+      <div class="mobile-card" data-testid="feed-hint-card">
+        <h3>Pull down to refresh</h3>
+        <p>Scroll to the bottom to load more items automatically.</p>
+      </div>
+
+      <ul class="mobile-list" data-testid="feed-list" style="max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+          <li class="mobile-list-item" data-testid="feed-item-1" aria-label="Feed item Alice">
+            <div class="mobile-avatar" aria-hidden="true">A</div>
+            <div class="mobile-list-item-body">
+              <strong>Alice QA</strong>
+              <span>Passed 24 E2E tests · 5 min ago</span>
+            </div>
+          </li>
+          <li class="mobile-list-item" data-testid="feed-item-2" aria-label="Feed item Bob">
+            <div class="mobile-avatar" aria-hidden="true">B</div>
+            <div class="mobile-list-item-body">
+              <strong>Bob Tester</strong>
+              <span>Updated test plan · 12 min ago</span>
+            </div>
+          </li>
+          <li class="mobile-list-item" data-testid="feed-item-3" aria-label="Feed item Carol">
+            <div class="mobile-avatar" aria-hidden="true">C</div>
+            <div class="mobile-list-item-body">
+              <strong>Carol SDET</strong>
+              <span>Appium run on Pixel 7 · 1 hr ago</span>
+            </div>
+          </li>
+          <li class="mobile-list-item" data-testid="feed-item-4" aria-label="Feed item Deploy">
+            <div class="mobile-avatar" aria-hidden="true">D</div>
+            <div class="mobile-list-item-body">
+              <strong>Deploy #142</strong>
+              <span>Staging · all checks green</span>
+            </div>
+          </li>
+          <li class="mobile-list-item" data-testid="feed-item-5" aria-label="Feed item Review">
+            <div class="mobile-avatar" aria-hidden="true">R</div>
+            <div class="mobile-list-item-body">
+              <strong>PR Review</strong>
+              <span>3 tests need update · 2 hrs ago</span>
+            </div>
+          </li>
+        <li data-testid="feed-sentinel" style="text-align:center;padding:1rem;color:var(--muted);font-size:0.8rem;list-style:none;border:none;"></li>
+      </ul>
+    </main>
+
+    <nav class="mobile-tab-bar" aria-label="Bottom navigation" data-testid="tab-bar">
+      <a href="/mobile/home.html" data-tab="home" data-testid="tab-home" aria-label="Home tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Home
+      </a>
+      <a href="/mobile/feed.html" data-tab="feed" data-testid="tab-feed" aria-label="Feed tab" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Feed
+      </a>
+      <a href="/mobile/gestures.html" data-tab="gestures" data-testid="tab-gestures" aria-label="Gestures tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 11V7a5 5 0 0110 0v4M5 11h14v10H5z"/></svg>
+        Gestures
+      </a>
+      <a href="/mobile/profile.html" data-tab="profile" data-testid="tab-profile" aria-label="Profile tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+
+  <div class="mobile-drawer-overlay" data-testid="drawer-overlay" aria-hidden="true"></div>
+  <aside class="mobile-drawer" data-testid="drawer" aria-hidden="true" aria-label="Navigation drawer">
+    <div class="mobile-drawer-header">
+      <strong data-testid="drawer-user-name">User</strong>
+      <span>TestFlow Mobile</span>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="/mobile/home.html" data-testid="drawer-home">Home</a>
+      <a href="/mobile/feed.html" data-testid="drawer-feed">Feed</a>
+      <a href="/mobile/gestures.html" data-testid="drawer-gestures">Gestures</a>
+      <a href="/mobile/profile.html" data-testid="drawer-profile">Profile</a>
+      <a href="#" id="drawer-logout" data-testid="drawer-logout">Log out</a>
+    </nav>
+    <button type="button" class="mobile-icon-btn" data-testid="drawer-close" aria-label="Close menu" style="margin:1rem;">✕ Close</button>
+  </aside>
+
+  <script type="module" src="/mobile/js/mobile-pages.js"></script>
+</body>
+</html>

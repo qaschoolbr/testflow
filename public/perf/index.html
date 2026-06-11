@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Perf — Performance Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/perf/css/landing.css" />
+</head>
+<body data-page="perf-landing" class="landing-page perf-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="perf-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/perf/" class="logo" data-testid="perf-logo">
+          <span class="logo-mark" aria-hidden="true">PF</span>
+          TestFlow Perf
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Perf navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#scenarios" data-testid="nav-scenarios">Scenarios</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/perf/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="perf-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="perf-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Performance training portal · <code>/perf/</code>
+          </p>
+          <h1>Load &amp; latency scenarios,<br /><span class="hero-gradient-text">ready for k6 &amp; Artillery</span></h1>
+          <p class="hero-lead">
+            Configurable delay, payload size, latency spikes, pagination, chunked streams,
+            and concurrent load — practice throughput and p95 assertions via REST or the interactive lab.
+          </p>
+          <div class="hero-actions">
+            <a href="/perf/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="perf-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/perf/img/hero-perf.svg"
+              data-hero-dark="/perf/img/hero-perf.svg"
+              data-hero-light="/perf/img/hero-perf-light.svg"
+              alt="Illustration of a load test dashboard with VUs, throughput, and p95 latency metrics"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--perf-1" data-testid="perf-hero-badge-scenarios">6 scenarios</div>
+            <div class="hero-preview-badge hero-preview-badge--perf-2" data-testid="perf-hero-badge-metrics">p95 · throughput</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Perf highlights" data-testid="perf-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-scenarios"><strong>6</strong><span>Scenarios</span></div>
+        <div class="stat-item" data-testid="stat-endpoints"><strong>8</strong><span>API routes</span></div>
+        <div class="stat-item" data-testid="stat-metrics"><strong>p95/p99</strong><span>Latency SLAs</span></div>
+        <div class="stat-item" data-testid="stat-tools"><strong>k6</strong><span>Artillery · JMeter</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="perf-tools-heading" data-testid="perf-tools-section">
+      <div class="section-inner">
+        <p id="perf-tools-heading" class="section-eyebrow">Load test with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-k6">k6</span>
+          <span class="framework-badge" data-testid="fw-artillery">Artillery</span>
+          <span class="framework-badge" data-testid="fw-jmeter">JMeter</span>
+          <span class="framework-badge" data-testid="fw-locust">Locust</span>
+          <span class="framework-badge" data-testid="fw-gatling">Gatling</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+        </div>
+        <p class="perf-formats-note">
+          Scenario metadata via <code>GET /api/perf/meta</code> — reset aggregate stats with
+          <code>POST /api/perf/reset</code> between k6 stages.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features perf-pages-map" aria-labelledby="pages-heading" data-testid="perf-pages-section">
+      <div class="section-inner perf-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Perf</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive lab under <code>/perf/</code> —
+            hit scenario endpoints at <code>/api/perf/*</code> from k6, Artillery, or your test runner.
+          </p>
+        </div>
+
+        <div class="perf-pages-row" data-testid="perf-pages-row">
+          <a href="/perf/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="perf-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Perf home</h3>
+            <p>Scenario catalog, API reference, training path, and k6 snippets.</p>
+            <code class="page-path">/perf/</code>
+          </a>
+          <a href="/perf/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="perf-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--widgets" aria-hidden="true">📊</div>
+            <h3>Lab</h3>
+            <p>Run any scenario from the UI — live response, client timing, request stats.</p>
+            <code class="page-path">/perf/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note perf-pages-note" data-testid="pages-note">
+          Scenarios are stateless except for aggregate stats — reset with <code>POST /api/perf/reset</code> between test runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="perf-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Performance workflow</p>
+          <h2 id="workflow-heading">Baseline → ramp → assert</h2>
+          <p class="section-subtitle">
+            Start with a single-user delay baseline, ramp virtual users, then assert p95 latency thresholds
+            against the same <code>/api/perf/*</code> endpoints.
+          </p>
+        </div>
+
+        <div class="perf-workflow-panel" data-testid="workflow-panel">
+          <div class="perf-flow-grid">
+            <article class="perf-flow-card" data-testid="flow-step-1">
+              <span class="perf-flow-step">1</span>
+              <h3>Baseline delay</h3>
+              <p>Hit <code>GET /api/perf/delay?ms=200</code> from the lab — measure p50 client timing.</p>
+              <p class="perf-flow-response">Establish a single-user latency floor before adding load.</p>
+            </article>
+            <article class="perf-flow-card" data-testid="flow-step-2">
+              <span class="perf-flow-step">2</span>
+              <h3>Ramp load</h3>
+              <p>Scale VUs in k6 or Artillery — 10 users · 30s is a good smoke profile.</p>
+              <p class="perf-flow-response">Watch throughput and error rate as concurrency increases.</p>
+            </article>
+            <article class="perf-flow-card" data-testid="flow-step-3">
+              <span class="perf-flow-step">3</span>
+              <h3>Assert p95</h3>
+              <p>Set thresholds like <code>p95 &lt; 800ms</code> and <code>http_req_failed == 0</code>.</p>
+              <p class="perf-flow-response">Reset stats with <code>POST /api/perf/reset</code> between stages.</p>
+            </article>
+          </div>
+          <div class="perf-chip-grid">
+            <div class="perf-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/perf/meta</span></div>
+            <div class="perf-chip" data-testid="chip-delay"><strong>Delay</strong><span>GET /api/perf/delay</span></div>
+            <div class="perf-chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/perf/reset</span></div>
+            <div class="perf-chip" data-testid="chip-lab"><strong>Lab</strong><span>/perf/lab.html</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenarios" class="features features--compact" aria-labelledby="scenarios-heading" data-testid="perf-scenarios-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Load scenarios</p>
+          <h2 id="scenarios-heading">6 configurable endpoints</h2>
+          <p class="section-subtitle">Each scenario accepts query params or a JSON body — tune for latency, payload, or concurrency tests.</p>
+        </div>
+
+        <div class="perf-latency-compare" data-testid="latency-compare">
+          <article class="perf-latency-card perf-latency-card--fast" data-testid="latency-fast">
+            <div class="perf-latency-card-head">
+              <span class="perf-latency-badge">Fast</span>
+              <code class="perf-latency-endpoint">?ms=200</code>
+            </div>
+            <pre>GET /api/perf/delay?ms=200
+→ ~200ms response
+→ p95 baseline for smoke tests</pre>
+            <p class="perf-latency-desc">Use for happy-path latency thresholds and k6 smoke profiles.</p>
+          </article>
+          <span class="perf-latency-vs" aria-hidden="true">→</span>
+          <article class="perf-latency-card perf-latency-card--slow" data-testid="latency-slow">
+            <div class="perf-latency-card-head">
+              <span class="perf-latency-badge perf-latency-badge--slow">Slow</span>
+              <code class="perf-latency-endpoint">?ms=2000</code>
+            </div>
+            <pre>GET /api/perf/delay?ms=2000
+→ ~2s response
+→ stress p95 / timeout handling</pre>
+            <p class="perf-latency-desc">Practice timeout thresholds, SLA breaches, and degraded-mode assertions.</p>
+          </article>
+        </div>
+
+        <div class="perf-scenario-grid" data-testid="scenario-grid">
+          <a href="/perf/lab.html" class="perf-scenario-card" data-testid="scenario-delay">
+            <span class="perf-method method-get">GET</span>
+            <h4>delay</h4>
+            <p>Configurable response delay — assert p95 latency thresholds.</p>
+            <code>/api/perf/delay?ms=500</code>
+            <span class="scenario-link">Open in lab →</span>
+          </a>
+          <a href="/perf/lab.html" class="perf-scenario-card" data-testid="scenario-payload">
+            <span class="perf-method method-get">GET</span>
+            <h4>payload</h4>
+            <p>Variable JSON payload size — test download throughput.</p>
+            <code>/api/perf/payload?size=2048</code>
+            <span class="scenario-link">Open in lab →</span>
+          </a>
+          <a href="/perf/lab.html" class="perf-scenario-card" data-testid="scenario-spike">
+            <span class="perf-method method-get">GET</span>
+            <h4>spike</h4>
+            <p>Random 2–5s latency spikes — error-rate and timeout drills.</p>
+            <code>/api/perf/spike?probability=0.3</code>
+            <span class="scenario-link">Open in lab →</span>
+          </a>
+          <a href="/perf/lab.html" class="perf-scenario-card" data-testid="scenario-paged">
+            <span class="perf-method method-get">GET</span>
+            <h4>paged</h4>
+            <p>Paginated list of 250 items — iterate pages under load.</p>
+            <code>/api/perf/paged?page=1&amp;pageSize=20</code>
+            <span class="scenario-link">Open in lab →</span>
+          </a>
+          <a href="/perf/lab.html" class="perf-scenario-card" data-testid="scenario-concurrent">
+            <span class="perf-method method-post">POST</span>
+            <h4>concurrent</h4>
+            <p>Simulated workers + iterations — backend concurrency stress.</p>
+            <code>/api/perf/concurrent</code>
+            <span class="scenario-link">Open in lab →</span>
+          </a>
+          <a href="/perf/lab.html" class="perf-scenario-card" data-testid="scenario-chunked">
+            <span class="perf-method method-get">GET</span>
+            <h4>chunked</h4>
+            <p>Chunked transfer encoding stream — TTFB vs full body timing.</p>
+            <code>/api/perf/chunked?chunks=5</code>
+            <span class="scenario-link">Open in lab →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="perf-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Perf portal endpoints</h2>
+          <p class="section-subtitle">
+            Scoped to this portal — scenario metadata, delay baseline, stats reset, and the interactive
+            <a href="/perf/lab.html">lab</a>.
+          </p>
+        </div>
+        <div class="perf-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/perf/meta</span>
+            </div>
+            <p>Scenario definitions, live request stats, bytes sent, and recommended tools.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-scenarios">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/perf/delay</span>
+            </div>
+            <p>Configurable delay — <code>?ms=200</code> for baseline, <code>?ms=2000</code> for stress.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/perf/reset</span>
+            </div>
+            <p>Clear aggregate stats — use in test teardown or between k6 stages.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/perf/lab.html</span>
+            </div>
+            <p>Interactive lab — run any scenario with live timing and request stats.</p>
+          </article>
+        </div>
+        <p class="perf-formats-note perf-formats-note--center">
+          All scenarios: <strong><code>GET /api/perf/{scenario}</code></strong> —
+          delay · payload · spike · paged · concurrent · chunked.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="perf-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From baseline latency to load test</h2>
+          <p class="section-subtitle">Run each step in the lab or wire into k6 / Artillery scripts.</p>
+        </div>
+        <div class="perf-journey-steps" data-testid="perf-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/perf/lab.html">Delay baseline</a></h4>
+            <p><code>GET /api/perf/delay?ms=200</code> — measure p50 client timing in the lab.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Ramp load</h4>
+            <p>Run k6 smoke — 10 VUs · 30s against delay and payload scenarios.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Scenario drills</h4>
+            <p>Spike tolerance, pagination loops, and concurrent POST under VUs.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Assert p95 &amp; reset</h4>
+            <p>Assert <code>p95 &lt; 800ms</code> — teardown with <code>POST /api/perf/reset</code>.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/perf/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="perf-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Example test code</h2>
+          <p class="section-subtitle">Point k6 or Playwright at this sandbox — reset stats between runs.</p>
+        </div>
+        <div class="perf-snippet-grid">
+          <article class="snippet-card" data-testid="example-k6">
+            <div class="snippet-card-header">k6 smoke</div>
+            <pre>import http from 'k6/http'
+import { check } from 'k6'
+
+export const options = { vus: 10, duration: '30s' }
+
+export default function () {
+  const res = http.get(`${__ENV.BASE_URL}/api/perf/delay?ms=200`)
+  check(res, { 'status 200': (r) => r.status === 200 })
+  check(res, { 'p95 ok': (r) => r.timings.duration &lt; 800 })
+}</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-artillery">
+            <div class="snippet-card-header">Artillery</div>
+            <pre>config:
+  target: "${BASE_URL}"
+  phases:
+    - duration: 30
+      arrivalRate: 5
+scenarios:
+  - flow:
+      - get:
+          url: "/api/perf/payload?size=4096"</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright API</div>
+            <pre>const res = await request.get('/api/perf/delay?ms=300')
+expect(res.ok()).toBeTruthy()
+const body = await res.json()
+expect(body.delayMs).toBe(300)
+
+await request.post('/api/perf/reset')</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="perf-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No external load generator required to start</h2>
+          <p>Use the lab for manual exploration, then scale up with k6 or Artillery against the same <code>/api/perf/*</code> endpoints.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/perf/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="perf-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">PF</span>
+        TestFlow Perf
+      </div>
+      <p class="landing-footer-meta">
+        Scenarios: <code>GET /api/perf/meta</code> · Lab: <code>/perf/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/perf/lab.html">Lab</a>
+        <a href="/api/perf/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

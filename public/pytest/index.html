@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Pytest — API Testing Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/pytest/css/landing.css" />
+</head>
+<body data-page="pytest-landing" class="landing-page pytest-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="pytest-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/pytest/" class="logo" data-testid="pytest-logo">
+          <span class="logo-mark" aria-hidden="true">PY</span>
+          TestFlow Pytest
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Pytest navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#lessons" data-testid="nav-lessons">Lessons</a>
+        <a href="#patterns" data-testid="nav-patterns">Patterns</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/pytest/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="pytest-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="pytest-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Pytest training portal · <code>/pytest/</code>
+          </p>
+          <h1>Learn pytest API testing,<br /><span class="hero-gradient-text">assertion by assertion</span></h1>
+          <p class="hero-lead">
+            Interactive playground with 13 guided lessons — practice <code>assert</code>, <code>client.get</code>,
+            fixtures, <code>@pytest.mark.parametrize</code>, and auth flows against live REST endpoints.
+            Then point your real pytest suite at this sandbox.
+          </p>
+          <div class="hero-actions">
+            <a href="/pytest/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open test playground</a>
+            <a href="/pyramid/" class="btn btn-secondary btn-lg" data-testid="hero-pyramid-btn">Explore test pyramid</a>
+          </div>
+          <div class="hero-credentials" data-testid="pytest-credentials">
+            <span class="hero-credentials-label">Real API target</span>
+            <code>base_url: http://localhost:5050</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="pytest-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/pytest/img/hero-pytest.svg"
+              data-hero-dark="/pytest/img/hero-pytest.svg"
+              data-hero-light="/pytest/img/hero-pytest-light.svg"
+              alt="Illustration of pytest tests calling REST API endpoints"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--py-1" data-testid="pytest-hero-badge-lessons">13 lessons</div>
+            <div class="hero-preview-badge hero-preview-badge--py-2" data-testid="pytest-hero-badge-playground">Live API</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Pytest highlights" data-testid="pytest-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-lessons"><strong>13</strong><span>Guided lessons</span></div>
+        <div class="stat-item" data-testid="stat-categories"><strong>6</strong><span>Topic categories</span></div>
+        <div class="stat-item" data-testid="stat-fixtures"><strong>Fixtures</strong><span>conftest patterns</span></div>
+        <div class="stat-item" data-testid="stat-httpx"><strong>httpx</strong><span>REST client</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="pytest-ecosystem-heading" data-testid="pytest-ecosystem-section">
+      <div class="section-inner">
+        <p id="pytest-ecosystem-heading" class="section-eyebrow">Practice pytest with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-httpx">httpx</span>
+          <span class="framework-badge" data-testid="fw-pytest-bdd">pytest-bdd</span>
+          <span class="framework-badge" data-testid="fw-mock">pytest-mock</span>
+          <span class="framework-badge" data-testid="fw-cov">pytest-cov</span>
+          <span class="framework-badge" data-testid="fw-xdist">pytest-xdist</span>
+          <span class="framework-badge" data-testid="fw-github">GitHub Actions</span>
+        </div>
+        <p class="pytest-formats-note">
+          Lessons served via <code>GET /api/pytest/lessons</code> — practice in the
+          <a href="/pytest/lab.html">playground</a>, then run against <a href="/api/">TestFlow REST API</a> or any sandbox portal.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features pytest-pages-map" aria-labelledby="pages-heading" data-testid="pytest-pages-section">
+      <div class="section-inner pytest-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Pytest</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/pytest/</code> —
+            lessons and metadata via <code>/api/pytest/*</code>.
+          </p>
+        </div>
+
+        <div class="pytest-pages-row" data-testid="pytest-pages-row">
+          <a href="/pytest/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="pytest-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Pytest home</h3>
+            <p>Test workflow, lesson catalog, fixture patterns, API reference, and training path.</p>
+            <code class="page-path">/pytest/</code>
+          </a>
+          <a href="/pytest/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="pytest-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">▶</div>
+            <h3>Test playground</h3>
+            <p>Edit pytest code, run against live REST endpoints, read the assertion log — 13 interactive lessons.</p>
+            <code class="page-path">/pytest/lab.html</code>
+          </a>
+          <a href="/pyramid/" class="feature-card feature-card--link" data-testid="page-pyramid">
+            <span class="pytest-page-tag" data-testid="pages-group-pyramid">Guide</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">△</div>
+            <h3>Test pyramid</h3>
+            <p>Framework-agnostic guide — unit and integration layers where pytest shines most.</p>
+            <code class="page-path">/pyramid/</code>
+          </a>
+        </div>
+
+        <p class="pages-note pytest-pages-note" data-testid="pages-note">
+          Deep-link a lesson: <code>/pytest/lab.html?lesson=auth-login</code> — pair with
+          <a href="/api/">REST API portal</a> for OpenAPI docs and
+          <a href="/contracts/">Contracts portal</a> for schema validation patterns.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="pytest-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Arrange → Act → Assert</h2>
+          <p class="section-subtitle">
+            Every pytest API test follows the same rhythm — setup fixtures, call endpoints, assert responses.
+          </p>
+        </div>
+
+        <div class="pytest-workflow-panel" data-testid="workflow-panel">
+          <div class="pytest-flow-steps" data-testid="workflow-steps">
+            <article class="pytest-flow-step" data-testid="flow-arrange">
+              <span class="step-num">1</span>
+              <h4>Arrange</h4>
+              <p>Set up with fixtures — <code>client</code>, <code>auth_headers</code>, test data in <code>conftest.py</code>.</p>
+            </article>
+            <article class="pytest-flow-step" data-testid="flow-act">
+              <span class="step-num">2</span>
+              <h4>Act</h4>
+              <p>Call REST endpoints — <code>client.get()</code>, <code>client.post(json=…)</code>.</p>
+            </article>
+            <article class="pytest-flow-step" data-testid="flow-assert">
+              <span class="step-num">3</span>
+              <h4>Assert</h4>
+              <p>Verify with plain <code>assert</code> — status codes, JSON keys, and field values.</p>
+            </article>
+          </div>
+          <div class="chip-grid">
+            <div class="chip" data-testid="chip-fixture"><strong>Fixture</strong><span>@pytest.fixture def client()</span></div>
+            <div class="chip" data-testid="chip-get"><strong>GET</strong><span>client.get("/api/users")</span></div>
+            <div class="chip" data-testid="chip-assert"><strong>Assert</strong><span>assert r.status_code == 200</span></div>
+            <div class="chip" data-testid="chip-param"><strong>Parametrize</strong><span>@pytest.mark.parametrize</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons" class="features features--compact" aria-labelledby="lessons-heading" data-testid="pytest-lessons-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Playground catalog</p>
+          <h2 id="lessons-heading">Interactive lessons by category</h2>
+          <p class="section-subtitle">
+            13 lessons across 6 categories — each hits live endpoints in the
+            <a href="/pytest/lab.html">playground</a>.
+          </p>
+        </div>
+
+        <div class="lesson-grid" data-testid="lesson-grid">
+          <article class="lesson-card" data-testid="lesson-cat-basics">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Basics &amp; Assertions</span>
+                <span class="lesson-difficulty">4 lessons</span>
+              </div>
+              <h3>Foundations and HTTP checks</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-basic-assert">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">assert calculate_discount(50.00) == 5.0</code>
+                  <span class="lesson-cmd-desc">Pure Python asserts — no HTTP</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-status-code">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">assert r.status_code == 200</code>
+                  <span class="lesson-cmd-desc">Verify HTTP status codes</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-json-keys">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">assert "users" in r.json()</code>
+                  <span class="lesson-cmd-desc">Validate JSON response shape</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-error-401">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">NEG</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">assert r.status_code == 401</code>
+                  <span class="lesson-cmd-desc">Negative tests — expect failures</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/pytest/lab.html?lesson=status-code" class="lesson-play-link" data-testid="basics-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-crud">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">CRUD</span>
+                <span class="lesson-difficulty">4 lessons</span>
+              </div>
+              <h3>REST resource lifecycle</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-get-users">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">GET</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">client.get("/api/users")</code>
+                  <span class="lesson-cmd-desc">List resources</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-post-user">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">POST</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">client.post("/api/users", json={…})</code>
+                  <span class="lesson-cmd-desc">Create with JSON body</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-query-params">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">QRY</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">client.get("/api/users", params={"role": "admin"})</code>
+                  <span class="lesson-cmd-desc">Filter with query params</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-delete-user">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">DEL</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">client.delete(f"/api/users/{id}")</code>
+                  <span class="lesson-cmd-desc">Remove and verify 404</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/pytest/lab.html?lesson=get-users" class="lesson-play-link" data-testid="crud-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-auth">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Auth &amp; Fixtures</span>
+                <span class="lesson-difficulty">3 lessons</span>
+              </div>
+              <h3>Authentication patterns</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-auth-login">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">AUTH</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">client.post("/api/auth/login", json={…})</code>
+                  <span class="lesson-cmd-desc">Capture JWT token</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-auth-bearer">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">AUTH</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">headers={"Authorization": f"Bearer {token}"}</code>
+                  <span class="lesson-cmd-desc">Protected routes</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-fixture-client">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">FIX</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">def auth_headers(client): …</code>
+                  <span class="lesson-cmd-desc">Shared conftest fixtures</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/pytest/lab.html?lesson=auth-login" class="lesson-play-link" data-testid="auth-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-advanced">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Advanced</span>
+                <span class="lesson-difficulty lesson-difficulty--advanced">2 lessons</span>
+              </div>
+              <h3>Parametrize and full flows</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-parametrize">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">PRM</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">@pytest.mark.parametrize("path,expected", …)</code>
+                  <span class="lesson-cmd-desc">Status code matrices</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-crud-flow">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">FLW</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">POST → GET → PUT in one test</code>
+                  <span class="lesson-cmd-desc">Full CRUD mini scenario</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/pytest/lab.html?lesson=crud-flow" class="lesson-play-link" data-testid="advanced-play-link">Open in playground →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="patterns" class="features features--compact" aria-labelledby="patterns-heading" data-testid="pytest-patterns-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Test patterns</p>
+          <h2 id="patterns-heading">Unit vs integration vs E2E</h2>
+          <p class="section-subtitle">
+            pytest spans the pyramid — fast unit tests at the base, httpx API tests in the middle, Playwright/Cypress at the top.
+          </p>
+        </div>
+
+        <div class="pytest-schema-compare" data-testid="pattern-compare">
+          <article class="schema-card schema-card--good" data-testid="pattern-unit">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">Unit</span>
+              <span class="schema-label">Pure logic</span>
+            </div>
+            <pre>def test_discount():
+    assert calculate_discount(50) == 5.0</pre>
+          </article>
+          <span class="schema-vs" aria-hidden="true">→</span>
+          <article class="schema-card schema-card--good" data-testid="pattern-api">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">Integration</span>
+              <span class="schema-label">REST API</span>
+            </div>
+            <pre>def test_users(client):
+    r = client.get("/api/users")
+    assert r.status_code == 200</pre>
+          </article>
+        </div>
+
+        <div class="command-grid" data-testid="command-grid">
+          <span class="command-chip" data-testid="cmd-assert">assert</span>
+          <span class="command-chip" data-testid="cmd-fixture">@pytest.fixture</span>
+          <span class="command-chip" data-testid="cmd-parametrize">@pytest.mark.parametrize</span>
+          <span class="command-chip" data-testid="cmd-get">client.get()</span>
+          <span class="command-chip" data-testid="cmd-post">client.post()</span>
+          <span class="command-chip" data-testid="cmd-put">client.put()</span>
+          <span class="command-chip" data-testid="cmd-delete">client.delete()</span>
+          <span class="command-chip" data-testid="cmd-conftest">conftest.py</span>
+          <span class="command-chip" data-testid="cmd-httpx">httpx.Client</span>
+          <span class="command-chip" data-testid="cmd-mark">@pytest.mark.skip</span>
+        </div>
+
+        <p class="selector-note" data-testid="pattern-note">
+          For browser E2E, use <a href="/cypress/">Cypress</a> or <a href="/playwright/">Playwright</a> portals —
+          pytest excels at unit and API layers in the <a href="/pyramid/">test pyramid</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="pytest-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Pytest portal endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/pytest</code>. Try them in the
+            <a href="/pytest/lab.html">playground</a> or fetch from your test suite.
+          </p>
+        </div>
+        <div class="pytest-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/pytest/meta</span>
+            </div>
+            <p>Portal metadata — categories, lesson list, command index, and lab URL.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lessons">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/pytest/lessons</span>
+            </div>
+            <p>All lessons with Python code samples and API target info for the playground.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lesson-id">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/pytest/lessons/:id</span>
+            </div>
+            <p>Single lesson — e.g. <code>auth-login</code>, <code>crud-flow</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/pytest/lab.html</span>
+            </div>
+            <p>Interactive playground — edit, run, and deep-link with <code>?lesson=</code>.</p>
+          </article>
+        </div>
+        <p class="pytest-formats-note pytest-formats-note--center">
+          Interactive UI: <strong><a href="/pytest/lab.html">/pytest/lab.html</a></strong> —
+          run tests against live REST endpoints without installing Python in the browser.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="pytest-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">Run each step in the playground or wire into your real pytest project.</p>
+        </div>
+        <div class="pytest-journey-steps" data-testid="pytest-journey-steps">
+          <article class="journey-step" data-testid="journey-0">
+            <span class="journey-step-num">0</span>
+            <h4><a href="/pyramid/">Test pyramid</a></h4>
+            <p>Understand where unit and API tests fit — fast tests at the base, E2E at the top.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/pytest/lab.html?lesson=basic-assert">Plain asserts</a></h4>
+            <p>Start with pure Python <code>assert</code> — then move to HTTP status checks.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4><a href="/pytest/lab.html?lesson=get-users">CRUD basics</a></h4>
+            <p>Practice <code>client.get</code>, <code>client.post</code>, and JSON assertions.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/pytest/lab.html?lesson=auth-login">Auth flow</a></h4>
+            <p>Login, capture token, call protected routes with Bearer header.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/api/">Real suite on TestFlow API</a></h4>
+            <p>Point <code>base_url</code> at <code>localhost:5050</code> — wire CI from the <a href="/cicd/">CI/CD portal</a>.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/pytest/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open test playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="automation" class="features features--compact" aria-labelledby="automation-heading" data-testid="pytest-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Run against this sandbox</h2>
+          <p class="section-subtitle">Copy these patterns into your pytest project — set <code>base_url</code> to this hub.</p>
+        </div>
+        <div class="pytest-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-conftest">
+            <div class="snippet-card-header">conftest.py</div>
+            <pre>import pytest
+import httpx
+
+BASE_URL = "http://localhost:5050"
+
+@pytest.fixture
+def client():
+    return httpx.Client(base_url=BASE_URL)
+
+@pytest.fixture
+def auth_headers(client):
+    r = client.post("/api/auth/login", json={
+        "email": "demo@automation.io",
+        "password": "Demo123!",
+    })
+    return {"Authorization": f"Bearer {r.json()['token']}"}</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-users">
+            <div class="snippet-card-header">test_users.py — CRUD</div>
+            <pre>def test_list_users(client):
+    r = client.get("/api/users")
+    assert r.status_code == 200
+    assert len(r.json()["users"]) >= 1
+
+def test_create_user(client):
+    r = client.post("/api/users", json={
+        "name": "Pytest User",
+        "email": "new@test.io",
+    })
+    assert r.status_code == 201</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-parametrize">
+            <div class="snippet-card-header">Parametrize — error codes</div>
+            <pre>@pytest.mark.parametrize("code", [404, 422, 500])
+def test_error_endpoints(client, code):
+    r = client.get(f"/api/errors/{code}")
+    assert r.status_code == code
+    assert r.json()["error"]["statusCode"] == code</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="pytest-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to practice pytest API tests?</h2>
+          <p>
+            13 interactive lessons with live REST endpoints — then point your pytest suite at
+            <code>http://localhost:5050</code> and run against <a href="/api/">TestFlow REST API</a>.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/pytest/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="pytest-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">PY</span>
+        TestFlow Pytest
+      </div>
+      <p class="landing-footer-meta">
+        Lessons: <code>GET /api/pytest/lessons</code> · Lab: <code>/pytest/lab.html</code> · Pyramid: <code>/pyramid/</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/pyramid/">Test pyramid</a>
+        <a href="/pytest/lab.html">Test playground</a>
+        <a href="/api/pytest/meta">API meta JSON</a>
+        <a href="https://docs.pytest.org/en/stable/" rel="noopener noreferrer">pytest docs</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

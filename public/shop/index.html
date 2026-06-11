@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Shop — Cart & Checkout E2E Lab</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/shop/css/landing.css" />
+</head>
+<body data-page="shop-landing" class="landing-page shop-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="shop-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/shop/" class="logo" data-testid="shop-logo">
+          <span class="logo-mark" aria-hidden="true">SH</span>
+          TestFlow Shop
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Shop navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#selectors" data-testid="nav-selectors">Selectors</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/shop/catalog.html" class="btn btn-primary landing-nav-cta" data-testid="nav-catalog">Start shopping</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="shop-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="shop-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            E2E checkout lab · <code>/shop/</code>
+          </p>
+          <h1>Practice cart &amp; checkout flows,<br /><span class="hero-gradient-text">with real REST APIs</span></h1>
+          <p class="hero-lead">
+            Full storefront — product catalog, add to cart, promo codes, tax, shipping, and mock payment.
+            Multi-page flow ideal for Cypress, Playwright, and API automation against
+            <code>/api/shop/*</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="/shop/catalog.html" class="btn btn-primary btn-lg" data-testid="hero-catalog-btn">Browse catalog</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="shop-credentials">
+            <span class="hero-credentials-label">Promo codes</span>
+            <code>SAVE10</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>QA2026</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>FREESHIP</code>
+            <span class="hero-credentials-sep">·</span>
+            <span class="hero-credentials-label">Test card</span>
+            <code>4111 1111 1111 1111</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="shop-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/shop/img/hero-shop.svg"
+              data-hero-dark="/shop/img/hero-shop.svg"
+              data-hero-light="/shop/img/hero-shop-light.svg"
+              alt="Illustration of a storefront catalog and checkout form"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--shop-1" data-testid="shop-hero-badge-products">8 products</div>
+            <div class="hero-preview-badge hero-preview-badge--shop-2" data-testid="shop-hero-badge-api">REST cart API</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Shop highlights" data-testid="shop-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-products"><strong>8</strong><span>Products</span></div>
+        <div class="stat-item" data-testid="stat-pages"><strong>4</strong><span>Store pages</span></div>
+        <div class="stat-item" data-testid="stat-api"><strong>REST</strong><span>Real cart API</span></div>
+        <div class="stat-item" data-testid="stat-testid"><strong>data-testid</strong><span>Every step</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="shop-tools-heading" data-testid="shop-tools-section">
+      <div class="section-inner">
+        <p id="shop-tools-heading" class="section-eyebrow">Automate checkout with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest</span>
+          <span class="framework-badge" data-testid="fw-rest">REST Assured</span>
+          <span class="framework-badge" data-testid="fw-postman">Postman</span>
+          <span class="framework-badge" data-testid="fw-k6">k6</span>
+        </div>
+        <p class="shop-formats-note">
+          Cart persisted via <code>X-Cart-Id</code> header — metadata at
+          <code>GET /api/shop/meta</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features shop-pages-map" aria-labelledby="pages-heading" data-testid="shop-pages-section">
+      <div class="section-inner shop-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Shop</h2>
+          <p class="section-subtitle">
+            Portal docs and storefront pages under <code>/shop/</code> —
+            cart and checkout via <code>/api/shop/*</code>.
+          </p>
+        </div>
+
+        <div class="shop-pages-row" data-testid="shop-pages-row">
+          <a href="/shop/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="shop-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Shop home</h3>
+            <p>Checkout workflow, API reference, selector strategy, snippets, and E2E training path.</p>
+            <code class="page-path">/shop/</code>
+          </a>
+          <a href="/shop/catalog.html" class="feature-card feature-card--link" data-testid="page-catalog">
+            <span class="shop-page-tag" data-testid="pages-group-catalog">Catalog</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">🛍</div>
+            <h3>Product catalog</h3>
+            <p>Filter by category, view prices and stock, add to cart with quantity.</p>
+            <code class="page-path">/shop/catalog.html</code>
+          </a>
+          <a href="/shop/cart.html" class="feature-card feature-card--link" data-testid="page-cart">
+            <span class="shop-page-tag" data-testid="pages-group-cart">Cart</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🛒</div>
+            <h3>Shopping cart</h3>
+            <p>Update quantities, remove items, apply promo codes, view tax and shipping totals.</p>
+            <code class="page-path">/shop/cart.html</code>
+          </a>
+          <a href="/shop/checkout.html" class="feature-card feature-card--link" data-testid="page-checkout">
+            <span class="shop-page-tag" data-testid="pages-group-checkout">Checkout</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">💳</div>
+            <h3>Checkout</h3>
+            <p>Shipping address, payment method (card or PayPal mock), place order.</p>
+            <code class="page-path">/shop/checkout.html</code>
+          </a>
+          <a href="/shop/order.html" class="feature-card feature-card--link" data-testid="page-order">
+            <span class="shop-page-tag" data-testid="pages-group-order">Confirm</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">✓</div>
+            <h3>Order confirmation</h3>
+            <p>Order ID, line items, totals — loaded via <code>GET /api/shop/orders/:id</code>.</p>
+            <code class="page-path">/shop/order.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note shop-pages-note" data-testid="pages-note">
+          Pair with <a href="/cypress/">Cypress</a> or <a href="/playwright/">Playwright</a> —
+          full checkout E2E at the top of the <a href="/pyramid/">test pyramid</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="shop-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Checkout workflow</p>
+          <h2 id="workflow-heading">Browse → Cart → Pay → Confirm</h2>
+          <p class="section-subtitle">
+            Each step is a separate page with real API calls — ideal for multi-page E2E specs and API contract tests.
+          </p>
+        </div>
+
+        <div class="shop-workflow-panel" data-testid="workflow-panel">
+          <div class="shop-flow-grid">
+            <article class="shop-flow-card" data-testid="flow-browse">
+              <span class="shop-flow-step">1</span>
+              <h3>Browse catalog</h3>
+              <p>Load products from <code>GET /api/shop/products</code> — filter by category.</p>
+              <p class="shop-flow-response">POST /api/shop/cart/items → cartId</p>
+            </article>
+            <article class="shop-flow-card" data-testid="flow-cart">
+              <span class="shop-flow-step">2</span>
+              <h3>Review cart</h3>
+              <p>Update qty, apply promo, verify subtotal, tax (8%), and shipping rules.</p>
+              <p class="shop-flow-response">Free shipping over $50 · SAVE10 = 10% off</p>
+            </article>
+            <article class="shop-flow-card" data-testid="flow-pay">
+              <span class="shop-flow-step">3</span>
+              <h3>Checkout &amp; confirm</h3>
+              <p>Submit shipping + mock payment — assert order on confirmation page.</p>
+              <p class="shop-flow-response">POST /api/shop/checkout → order.id</p>
+            </article>
+          </div>
+          <div class="shop-chip-grid">
+            <div class="shop-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/shop/meta</span></div>
+            <div class="shop-chip" data-testid="chip-cart"><strong>Cart</strong><span>X-Cart-Id header</span></div>
+            <div class="shop-chip" data-testid="chip-promo"><strong>Promo</strong><span>SAVE10 · QA2026</span></div>
+            <div class="shop-chip" data-testid="chip-order"><strong>Order</strong><span>GET /api/shop/orders/:id</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="selectors" class="features features--compact" aria-labelledby="selectors-heading" data-testid="shop-selectors-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Locator strategy</p>
+          <h2 id="selectors-heading">Stable <code>data-testid</code> anchors</h2>
+          <p class="section-subtitle">Every interactive element in the storefront exposes predictable test IDs.</p>
+        </div>
+        <div class="shop-selector-grid" data-testid="selector-grid">
+          <span class="shop-selector-chip" data-testid="sel-add-cart">add-to-cart-{productId}</span>
+          <span class="shop-selector-chip" data-testid="sel-cart-total">cart-total</span>
+          <span class="shop-selector-chip" data-testid="sel-promo">promo-input · promo-apply</span>
+          <span class="shop-selector-chip" data-testid="sel-checkout-btn">checkout-btn</span>
+          <span class="shop-selector-chip" data-testid="sel-checkout-email">checkout-email</span>
+          <span class="shop-selector-chip" data-testid="sel-place-order">place-order-btn</span>
+          <span class="shop-selector-chip" data-testid="sel-order-id">order-id</span>
+          <span class="shop-selector-chip" data-testid="sel-cart-badge">cart-badge</span>
+        </div>
+        <p class="selector-note" data-testid="selector-note">
+          Practice on the live storefront, then reuse patterns on
+          <a href="/web/">TestFlow Web</a> and the <a href="/widgets/">Widget catalog</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="shop-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Shop endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/shop</code>. Fetch from your test suite or exercise in
+            <a href="/api/lab.html">API request lab</a>.
+          </p>
+        </div>
+        <div class="shop-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/shop/meta</span>
+            </div>
+            <p>Portal metadata — tax rate, shipping rules, promo codes, endpoint index.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-products">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/shop/products</span>
+            </div>
+            <p>Product catalog — filter with <code>?category=tools</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-cart-add">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/shop/cart/items</span>
+            </div>
+            <p><code>{ productId, quantity }</code> — creates cart, returns <code>cartId</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-cart-get">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/shop/cart</span>
+            </div>
+            <p>Subtotal, tax, shipping, discount, and line items — requires <code>X-Cart-Id</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-promo">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/shop/cart/promo</span>
+            </div>
+            <p>Apply promo code — <code>{ code: "SAVE10" }</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-checkout">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/shop/checkout</span>
+            </div>
+            <p>Shipping address + mock payment → order confirmation with totals.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-cart-patch">
+            <div>
+              <span class="endpoint-method method-patch">PATCH</span>
+              <span class="endpoint-path">/api/shop/cart/items/:id</span>
+            </div>
+            <p>Update line item quantity.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-cart-delete">
+            <div>
+              <span class="endpoint-method method-delete">DELETE</span>
+              <span class="endpoint-path">/api/shop/cart/items/:id</span>
+            </div>
+            <p>Remove item from cart.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-order">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/shop/orders/:id</span>
+            </div>
+            <p>Fetch completed order for post-checkout assertions.</p>
+          </article>
+        </div>
+        <p class="shop-formats-note shop-formats-note--center">
+          Storefront: <strong><a href="/shop/catalog.html">/shop/catalog.html</a></strong> —
+          multi-page checkout with live API integration.
+        </p>
+      </div>
+    </section>
+
+    <section id="automation" class="features features--compact" aria-labelledby="automation-heading" data-testid="shop-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Automate checkout</h2>
+          <p class="section-subtitle">Copy these patterns — set <code>baseUrl</code> to <code>http://localhost:5050</code>.</p>
+        </div>
+        <div class="shop-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-cypress">
+            <div class="snippet-card-header">Cypress — full checkout</div>
+            <pre>it('completes shop checkout', () => {
+  cy.visit('/shop/catalog.html')
+  cy.get('[data-testid=add-to-cart-sku-001]').click()
+  cy.get('[data-testid=nav-cart]').click()
+  cy.get('[data-testid=checkout-btn]').click()
+  cy.get('[data-testid=checkout-email]').type('demo@automation.io')
+  cy.get('[data-testid=place-order-btn]').click()
+  cy.get('[data-testid=order-id]').should('be.visible')
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-playwright">
+            <div class="snippet-card-header">Playwright — cart API + UI</div>
+            <pre>test('checkout flow', async ({ page, request }) => {
+  const cart = await request.post('/api/shop/cart/items', {
+    data: { productId: 'sku-001', quantity: 2 },
+  }).then(r => r.json())
+  await page.goto('/shop/cart.html')
+  await page.getByTestId('checkout-btn').click()
+  // … fill checkout form …
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-pytest">
+            <div class="snippet-card-header">pytest — API-only cart</div>
+            <pre>def test_promo_and_checkout(client):
+    r = client.post('/api/shop/cart/items',
+        json={'productId': 'sku-001', 'quantity': 2})
+    cart_id = r.json()['cartId']
+    client.post('/api/shop/cart/promo',
+        headers={'X-Cart-Id': cart_id},
+        json={'code': 'SAVE10'})
+    # assert totals, then checkout…</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="shop-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">E2E path</p>
+          <h2 id="journey-heading">Suggested checkout flow</h2>
+          <p class="section-subtitle">Run each step in the browser or wire into your real test project.</p>
+        </div>
+        <div class="shop-journey-steps" data-testid="shop-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/shop/catalog.html">Add products</a></h4>
+            <p>Pick items, set quantity, click Add to cart — badge updates via API.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4><a href="/shop/cart.html">Review cart</a></h4>
+            <p>Apply <code>SAVE10</code>, verify subtotal, tax, and free-shipping threshold.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/shop/checkout.html">Checkout</a></h4>
+            <p>Fill address and mock card <code>4111…</code> — submit order.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Assert confirmation</h4>
+            <p>Verify <code>order-id</code>, email, and total — optionally fetch via API.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/shop/catalog.html" class="btn btn-primary btn-lg" data-testid="journey-catalog-btn">Start shopping →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="shop-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Automate the full checkout journey</h2>
+          <p>
+            Pair with <a href="/cypress/">Cypress</a> or <a href="/playwright/">Playwright</a> —
+            stable <code>data-testid</code> on every step. Wire CI from the <a href="/cicd/">CI/CD portal</a>.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/shop/catalog.html" class="btn btn-primary btn-lg" data-testid="cta-catalog-btn">Browse catalog</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-hub-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="shop-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">SH</span>
+        TestFlow Shop
+      </div>
+      <p class="landing-footer-meta">
+        API: <code>GET /api/shop/meta</code> · Catalog: <code>/shop/catalog.html</code> · Reset: <code>POST /api/shop/reset</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/shop/catalog.html">Catalog</a>
+        <a href="/shop/cart.html">Cart</a>
+        <a href="/shop/checkout.html">Checkout</a>
+        <a href="/api/shop/meta">API meta</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

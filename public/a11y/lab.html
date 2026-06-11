@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A11y Lab — Intentional Issues</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/a11y/css/landing.css" />
+  <link rel="stylesheet" href="/a11y/css/lab.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js"></script>
+</head>
+<body data-page="lab-issues" class="landing-page a11y-portal a11y-lab-page a11y-lab-issues">
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header a11y-lab-header" data-testid="a11y-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/a11y/" class="portal-back-link" data-testid="nav-back" aria-label="Back to A11y portal">←</a>
+        <a href="/a11y/" class="logo" data-testid="a11y-logo">
+          <span class="logo-mark" aria-hidden="true">A11y</span>
+          TestFlow A11y
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow A11y lab navigation">
+        <a href="/a11y/" data-testid="nav-portal">Portal</a>
+        <a href="/a11y/lab.html" class="active" aria-current="page" data-testid="nav-lab-issues">Issues lab</a>
+        <a href="/a11y/fixed.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab-fixed">Fixed version</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="a11y-lab-main">
+    <div class="a11y-lab-toolbar">
+      <div class="a11y-lab-toolbar-inner">
+        <div class="a11y-lab-intro">
+          <p class="a11y-lab-eyebrow" data-testid="lab-eyebrow">
+            <span class="a11y-lab-eyebrow-dot"></span>
+            WCAG training surface · <code>/a11y/lab.html</code>
+          </p>
+          <h1 class="a11y-lab-title" data-testid="lab-title">Issues lab</h1>
+          <p class="a11y-lab-lead" data-testid="lab-lead">
+            Ten sections with intentional accessibility violations — run axe, Lighthouse, or Pa11y, then compare with
+            <a href="/a11y/fixed.html">the fixed version</a>.
+          </p>
+        </div>
+        <div class="a11y-lab-stats" aria-label="Lab stats" data-testid="lab-stats">
+          <div class="a11y-lab-stat"><strong>10</strong><span>Sections</span></div>
+          <div class="a11y-lab-stat"><strong>WCAG</strong><span>2.1 AA</span></div>
+          <div class="a11y-lab-stat"><strong>axe</strong><span>Live scan</span></div>
+        </div>
+      </div>
+
+      <div class="a11y-lab-banner issues" data-testid="lab-banner" role="status">
+        <span class="a11y-lab-banner-icon" aria-hidden="true">⚠</span>
+        <span>This page contains <strong>intentional accessibility violations</strong> for training. Do not use as a production pattern.</span>
+      </div>
+
+      <nav class="a11y-section-nav" aria-label="Jump to lab section" data-testid="lab-section-nav">
+        <a href="#images" class="a11y-section-nav-link" data-section="images">Images</a>
+        <a href="#forms" class="a11y-section-nav-link" data-section="forms">Forms</a>
+        <a href="#contrast" class="a11y-section-nav-link" data-section="contrast">Contrast</a>
+        <a href="#keyboard" class="a11y-section-nav-link" data-section="keyboard">Keyboard</a>
+        <a href="#headings" class="a11y-section-nav-link" data-section="headings">Headings</a>
+        <a href="#links" class="a11y-section-nav-link" data-section="links">Links</a>
+        <a href="#aria" class="a11y-section-nav-link" data-section="aria">ARIA</a>
+        <a href="#tables" class="a11y-section-nav-link" data-section="tables">Tables</a>
+        <a href="#modal" class="a11y-section-nav-link" data-section="modal">Modal</a>
+        <a href="#document" class="a11y-section-nav-link" data-section="document">Landmarks</a>
+      </nav>
+    </div>
+
+    <div class="a11y-lab-shell">
+      <aside class="a11y-lab-sidebar" aria-label="Scan tools" data-testid="lab-sidebar">
+        <div class="axe-results-panel" data-testid="axe-panel">
+          <div class="axe-panel-head">
+            <h2>Live axe scan</h2>
+            <p>Detect WCAG violations on this page in one click.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" data-testid="run-axe-btn">Run axe scan</button>
+          <div class="axe-results-body" data-testid="axe-results">
+            <p class="axe-empty">Click “Run axe scan” to detect violations on this page.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="a11y-lab-content">
+        <section class="a11y-section" data-testid="section-images" id="images">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">01</span>
+            <div class="a11y-section-heading">
+              <h2>Images</h2>
+              <p>Missing and incorrect alternative text</p>
+            </div>
+            <span class="a11y-rule-tag">image-alt</span>
+          </div>
+          <div class="a11y-demo-well">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect fill='%23a855f7' width='120' height='80'/%3E%3C/svg%3E"
+                 width="120" height="80" data-testid="bad-img-no-alt" />
+            <p class="a11y-hint">Image with no <code>alt</code> attribute</p>
+            <div class="a11y-demo-row">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle fill='%23c084fc' cx='12' cy='12' r='10'/%3E%3C/svg%3E"
+                   alt="Decorative purple circle icon" width="24" height="24" data-testid="bad-img-redundant-alt" />
+              <p class="a11y-hint a11y-hint--inline">Decorative image with redundant alt text</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-forms" id="forms">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">02</span>
+            <div class="a11y-section-heading">
+              <h2>Forms</h2>
+              <p>Labels, errors, and required fields</p>
+            </div>
+            <span class="a11y-rule-tag">label</span>
+          </div>
+          <div class="a11y-demo-well">
+            <input type="text" placeholder="Your name" class="a11y-demo-input" data-testid="bad-input-no-label" />
+            <p class="a11y-hint">Placeholder only — no associated label</p>
+
+            <span class="a11y-unlinked-label">Email address</span>
+            <input type="email" id="bad-email-unlinked" class="a11y-demo-input" data-testid="bad-input-unlinked-label" />
+
+            <label for="bad-required-field">Required field</label>
+            <input type="text" id="bad-required-field" class="a11y-demo-input" data-testid="bad-required-no-indicator" aria-required="false" />
+            <div class="a11y-error-unlinked" data-testid="bad-error-unlinked">This field is required</div>
+            <p class="a11y-hint">Error not linked via <code>aria-describedby</code> / <code>aria-invalid</code></p>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-contrast" id="contrast">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">03</span>
+            <div class="a11y-section-heading">
+              <h2>Color &amp; contrast</h2>
+              <p>Low contrast and color-only information</p>
+            </div>
+            <span class="a11y-rule-tag">color-contrast</span>
+          </div>
+          <div class="a11y-demo-well">
+            <p class="a11y-bad-contrast" data-testid="bad-low-contrast">This text fails WCAG AA contrast (4.5:1).</p>
+            <p class="a11y-demo-label">Order status (color only):</p>
+            <div class="a11y-color-only-status" data-testid="bad-color-only">
+              <div class="a11y-color-dot red"></div>
+              <div class="a11y-color-dot green"></div>
+            </div>
+            <p class="a11y-hint">Status conveyed by color alone — no text label</p>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-keyboard" id="keyboard">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">04</span>
+            <div class="a11y-section-heading">
+              <h2>Keyboard</h2>
+              <p>Focus, tabindex, and interactive elements</p>
+            </div>
+            <span class="a11y-rule-tag">keyboard</span>
+          </div>
+          <div class="a11y-demo-well">
+            <div class="a11y-fake-btn" data-testid="bad-fake-button" role="presentation">Fake button (div + click)</div>
+            <p class="a11y-hint">Not keyboard accessible, no <code>role="button"</code></p>
+
+            <a href="#" tabindex="5" class="a11y-demo-link" data-testid="bad-tabindex">Link with tabindex="5"</a>
+            <p class="a11y-hint">Positive tabindex disrupts natural tab order</p>
+
+            <button type="button" class="a11y-icon-btn-bad" data-testid="bad-icon-button">⚙</button>
+            <p class="a11y-hint">Icon-only button with no accessible name</p>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-headings" id="headings">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">05</span>
+            <div class="a11y-section-heading">
+              <h2>Heading structure</h2>
+              <p>Skipped levels break screen reader outline</p>
+            </div>
+            <span class="a11y-rule-tag">heading-order</span>
+          </div>
+          <div class="a11y-demo-well a11y-heading-skip-demo">
+            <h4 data-testid="bad-heading-skip">This is an h4 after h2 (skipped h3)</h4>
+            <p class="a11y-hint">Heading level jumps from h2 to h4</p>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-links" id="links">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">06</span>
+            <div class="a11y-section-heading">
+              <h2>Links</h2>
+              <p>Non-descriptive link text</p>
+            </div>
+            <span class="a11y-rule-tag">link-name</span>
+          </div>
+          <div class="a11y-demo-well">
+            <p class="a11y-demo-text">For more details, <a href="#" data-testid="bad-link-text">click here</a>.</p>
+            <p class="a11y-demo-text"><a href="#" data-testid="bad-empty-link"></a> Empty link (no text)</p>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-aria" id="aria">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">07</span>
+            <div class="a11y-section-heading">
+              <h2>ARIA misuse</h2>
+              <p>Hidden focusable content and invalid patterns</p>
+            </div>
+            <span class="a11y-rule-tag">aria-hidden-focus</span>
+          </div>
+          <div class="a11y-demo-well">
+            <div aria-hidden="true" data-testid="bad-aria-hidden-focus">
+              <button type="button">Hidden but focusable button</button>
+            </div>
+            <p class="a11y-hint"><code>aria-hidden="true"</code> on element containing focusable child</p>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-tables" id="tables">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">08</span>
+            <div class="a11y-section-heading">
+              <h2>Tables</h2>
+              <p>Missing headers and structure</p>
+            </div>
+            <span class="a11y-rule-tag">th-has-data-cells</span>
+          </div>
+          <div class="a11y-demo-well">
+            <table class="a11y-table-bad" data-testid="bad-table">
+              <tr><td>Product</td><td>Price</td></tr>
+              <tr><td>Widget</td><td>$9.99</td></tr>
+              <tr><td>Gadget</td><td>$14.99</td></tr>
+            </table>
+            <p class="a11y-hint">Data table without <code>&lt;th&gt;</code> header cells</p>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-modal" id="modal">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">09</span>
+            <div class="a11y-section-heading">
+              <h2>Modal dialog</h2>
+              <p>Missing ARIA, focus trap, and Escape key</p>
+            </div>
+            <span class="a11y-rule-tag">aria-dialog-name</span>
+          </div>
+          <div class="a11y-demo-well">
+            <button type="button" class="btn btn-secondary" data-testid="bad-modal-open">Open bad modal</button>
+            <p class="a11y-hint">No <code>aria-modal</code>, focus trap, or <code>aria-labelledby</code></p>
+          </div>
+        </section>
+
+        <section class="a11y-section" data-testid="section-document" id="document">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num" aria-hidden="true">10</span>
+            <div class="a11y-section-heading">
+              <h2>Document &amp; landmarks</h2>
+              <p>This lab page intentionally has no skip link and no main landmark wrapper</p>
+            </div>
+            <span class="a11y-rule-tag">landmark-one-main</span>
+          </div>
+          <div class="a11y-demo-well">
+            <p class="a11y-demo-text a11y-demo-text--muted">Content is in generic divs — missing <code>&lt;main&gt;</code> landmark and skip link (by design on this page).</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer class="landing-footer a11y-lab-footer" data-testid="a11y-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">A11y</span> TestFlow A11y</div>
+      <p class="landing-footer-meta">Issues lab: <code>/a11y/lab.html</code> · Fixed: <code>/a11y/fixed.html</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/a11y/">A11y portal</a>
+        <a href="/a11y/fixed.html">Fixed version</a>
+        <a href="/roadmap/">QA roadmap</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="a11y-modal-backdrop" data-testid="bad-modal-backdrop" hidden>
+    <div data-testid="bad-modal">
+      <h2>Bad modal</h2>
+      <p>No aria-modal, no focus trap, no labelled-by.</p>
+      <button type="button" class="btn btn-primary" data-testid="bad-modal-close">Close</button>
+    </div>
+  </div>
+
+  <script src="/a11y/js/a11y-lab.js"></script>
+</body>
+</html>

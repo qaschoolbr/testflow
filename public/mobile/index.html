@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="manifest" href="/mobile/manifest.json" />
+  <title>TestFlow Mobile — Appium Training</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/mobile/css/landing.css" />
+</head>
+<body data-page="mobile-landing" class="landing-page mobile-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="mobile-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/mobile/" class="logo" data-testid="mobile-logo">
+          <span class="logo-mark" aria-hidden="true">M</span>
+          TestFlow Mobile
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Mobile navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#patterns" data-testid="nav-patterns">Patterns</a>
+        <a href="#journey" data-testid="nav-journey">Training path</a>
+        <a href="#appium" data-testid="nav-appium">Appium</a>
+        <a href="/mobile/login.html" class="btn btn-primary landing-nav-cta" data-testid="nav-open-app">Open app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="mobile-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="mobile-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Mobile automation portal · <code>/mobile/</code>
+          </p>
+          <h1>Practice mobile automation,<br /><span class="hero-gradient-text">touch-first flows</span></h1>
+          <p class="hero-lead">
+            A mobile web app with bottom tabs, drawer navigation, pull-to-refresh,
+            swipe gestures, and Appium-friendly locators — ready for emulators and real devices.
+          </p>
+          <div class="hero-actions">
+            <a href="/mobile/login.html" class="btn btn-primary btn-lg" data-testid="hero-open-app-btn">Open mobile app</a>
+            <a href="#appium" class="btn btn-secondary btn-lg" data-testid="hero-appium-btn">Appium setup</a>
+          </div>
+          <div class="hero-credentials" data-testid="mobile-credentials">
+            <span class="hero-credentials-label">Demo login</span>
+            <code>demo@automation.io</code>
+            <span class="hero-credentials-sep">/</span>
+            <code>Demo123!</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="mobile-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/mobile/img/hero-mobile.svg"
+              data-hero-dark="/mobile/img/hero-mobile.svg"
+              data-hero-light="/mobile/img/hero-mobile-light.svg"
+              alt="Illustration of TestFlow Mobile PWA with phone frame, bottom tabs, and Appium vs Playwright runners"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--appium">4 tab screens</div>
+            <div class="hero-preview-badge hero-preview-badge--touch">data-testid</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Mobile highlights" data-testid="mobile-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-routes">
+          <strong>5</strong>
+          <span>App routes</span>
+        </div>
+        <div class="stat-item" data-testid="stat-protected">
+          <strong>4</strong>
+          <span>Protected tabs</span>
+        </div>
+        <div class="stat-item" data-testid="stat-locators">
+          <strong>aria-label</strong>
+          <span>+ data-testid</span>
+        </div>
+        <div class="stat-item" data-testid="stat-pwa">
+          <strong>PWA</strong>
+          <span>manifest.json</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="mobile-frameworks-heading" data-testid="mobile-frameworks-section">
+      <div class="section-inner">
+        <p id="mobile-frameworks-heading" class="section-eyebrow">Automate this app with</p>
+        <p class="frameworks-lead">
+          TestFlow Mobile is a <strong>mobile web PWA</strong> — not a native binary. You can run tests on
+          real devices/emulators <em>or</em> emulate a phone viewport from your desktop runner.
+        </p>
+
+        <h3 class="pages-group-label frameworks-group-label" data-testid="fw-group-device">Real device / emulator</h3>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-appium" title="Chrome/Safari on Android/iOS via WebDriver">Appium</span>
+          <span class="framework-badge" data-testid="fw-maestro" title="YAML flows on mobile browser">Maestro</span>
+          <span class="framework-badge" data-testid="fw-webdriverio" title="Appium + mobile browser">WebdriverIO</span>
+        </div>
+
+        <h3 class="pages-group-label frameworks-group-label" data-testid="fw-group-emulation">Mobile viewport (desktop runner)</h3>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright" title="Device profiles + touch emulation">Playwright</span>
+          <span class="framework-badge" data-testid="fw-cypress" title="Viewport + touch for responsive flows">Cypress</span>
+          <span class="framework-badge" data-testid="fw-selenium" title="Chrome mobile emulation">Selenium 4</span>
+        </div>
+
+        <p class="pages-note frameworks-note" data-testid="fw-note">
+          Native-only stacks (Detox, Espresso, XCUITest) apply when the app is wrapped in a WebView inside a native shell —
+          not required for this PWA served directly in Chrome or Safari.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features mobile-pages-map" aria-labelledby="pages-heading" data-testid="mobile-pages-section">
+      <div class="section-inner mobile-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All screens in TestFlow Mobile</h2>
+          <p class="section-subtitle">
+            Every route lives under <code>/mobile/</code>. Tab screens require login — session is stored in
+            <code>sessionStorage</code> (<code>sandbox-mobile-auth</code>).
+          </p>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="pages-group-public">Public</h3>
+        <div class="mobile-pages-row" data-testid="mobile-pages-row">
+          <a href="/mobile/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="mobile-page-tag">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Mobile home</h3>
+            <p>App map, workflow, touch patterns, Appium setup, and training path.</p>
+            <code class="page-path">/mobile/</code>
+          </a>
+          <a href="/mobile/login.html" class="feature-card feature-card--link" data-testid="page-login">
+            <span class="mobile-page-tag">Start</span>
+            <div class="feature-icon feature-icon--auth" aria-hidden="true">🔐</div>
+            <h3>Sign in</h3>
+            <p>Email/password form, optional API auth toggle, redirect to Home after login.</p>
+            <code class="page-path">/mobile/login.html</code>
+          </a>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="pages-group-tabs">App — bottom tab bar</h3>
+        <div class="features-grid mobile-pages-grid">
+          <a href="/mobile/home.html" class="feature-card feature-card--link" data-testid="page-home">
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Home</h3>
+            <p>App bar, hamburger drawer, stat cards, quick links to Feed and Gestures.</p>
+            <code class="page-path">/mobile/home.html</code>
+          </a>
+          <a href="/mobile/feed.html" class="feature-card feature-card--link" data-testid="page-feed">
+            <div class="feature-icon feature-icon--feed" aria-hidden="true">📋</div>
+            <h3>Feed</h3>
+            <p>Pull-to-refresh list, infinite scroll via IntersectionObserver sentinel.</p>
+            <code class="page-path">/mobile/feed.html</code>
+          </a>
+          <a href="/mobile/gestures.html" class="feature-card feature-card--link" data-testid="page-gestures">
+            <div class="feature-icon feature-icon--gestures" aria-hidden="true">👆</div>
+            <h3>Gestures</h3>
+            <p>Horizontal swipe carousel, long press, double tap with live counters.</p>
+            <code class="page-path">/mobile/gestures.html</code>
+          </a>
+          <a href="/mobile/profile.html" class="feature-card feature-card--link" data-testid="page-profile">
+            <div class="feature-icon feature-icon--profile" aria-hidden="true">👤</div>
+            <h3>Profile</h3>
+            <p>Display name &amp; phone form, notifications toggle, save feedback, logout.</p>
+            <code class="page-path">/mobile/profile.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note mobile-pages-note" data-testid="pages-note">
+          Shared shell on every tab: app bar (<code>menu-btn</code>), drawer overlay, and
+          <code>tab-home</code> · <code>tab-feed</code> · <code>tab-gestures</code> · <code>tab-profile</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="mobile-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Mobile workflow</p>
+          <h2 id="workflow-heading">Login → tabs → gestures → logout</h2>
+          <p class="section-subtitle">
+            Sign in once, walk every bottom tab, exercise touch patterns, then logout from Profile or the drawer.
+          </p>
+        </div>
+
+        <div class="mobile-workflow-panel" data-testid="workflow-panel">
+          <div class="mobile-flow-grid">
+            <article class="mobile-flow-card" data-testid="flow-step-1">
+              <span class="mobile-flow-step">1</span>
+              <h3>Sign in</h3>
+              <p>Fill login at <code>/mobile/login.html</code> — optional API auth toggle.</p>
+              <p class="mobile-flow-response">Session stored as <code>sandbox-mobile-auth</code>.</p>
+            </article>
+            <article class="mobile-flow-card" data-testid="flow-step-2">
+              <span class="mobile-flow-step">2</span>
+              <h3>Tab navigation</h3>
+              <p>Tap Home, Feed, Gestures, Profile via bottom tab bar.</p>
+              <p class="mobile-flow-response">Assert active tab state and URL per screen.</p>
+            </article>
+            <article class="mobile-flow-card" data-testid="flow-step-3">
+              <span class="mobile-flow-step">3</span>
+              <h3>Touch &amp; logout</h3>
+              <p>Pull refresh on Feed, swipe carousel on Gestures, save Profile.</p>
+              <p class="mobile-flow-response">Logout via drawer or profile → back to login.</p>
+            </article>
+          </div>
+          <div class="mobile-chip-grid">
+            <div class="mobile-chip" data-testid="chip-login"><strong>Login</strong><span>/mobile/login.html</span></div>
+            <div class="mobile-chip" data-testid="chip-home"><strong>Home</strong><span>tab-home</span></div>
+            <div class="mobile-chip" data-testid="chip-feed"><strong>Feed</strong><span>pull-to-refresh</span></div>
+            <div class="mobile-chip" data-testid="chip-gestures"><strong>Gestures</strong><span>swipe carousel</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="runners" class="features features--compact" aria-labelledby="runners-heading" data-testid="mobile-runners-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Test runners</p>
+          <h2 id="runners-heading">Real device vs viewport emulation</h2>
+          <p class="section-subtitle">Same PWA — choose Appium on a device/emulator or Playwright/Cypress with a mobile profile.</p>
+        </div>
+
+        <div class="mobile-runner-compare" data-testid="runner-compare">
+          <article class="mobile-runner-card" data-testid="runner-device">
+            <div class="mobile-runner-card-head">
+              <span class="mobile-runner-badge mobile-runner-badge--device">Real device</span>
+            </div>
+            <pre>Appium · Maestro · WebdriverIO
+Chrome on Android / Safari on iOS
+Real touch: pull, swipe, scroll
+
+http://10.0.2.2:5050/mobile/
+(on Android emulator)</pre>
+          </article>
+          <span class="mobile-runner-vs" aria-hidden="true">→</span>
+          <article class="mobile-runner-card" data-testid="runner-emulation">
+            <div class="mobile-runner-card-head">
+              <span class="mobile-runner-badge mobile-runner-badge--emulation">Emulation</span>
+            </div>
+            <pre>Playwright · Cypress · Selenium 4
+devices['iPhone 13'] profile
+hasTouch: true · mobile viewport
+
+Same /mobile/ routes
+Desktop CI runner</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="patterns" class="features features--compact" aria-labelledby="patterns-heading" data-testid="mobile-patterns-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Mobile UX</p>
+          <h2 id="patterns-heading">Patterns you'll automate</h2>
+          <p class="section-subtitle">Real touch interactions — not a shrunk desktop layout.</p>
+        </div>
+        <div class="features-grid mobile-patterns-grid">
+          <article class="feature-card" data-testid="pattern-tabs">
+            <h3>Bottom tab bar</h3>
+            <p>Fixed 4-tab navigation with active state and SVG icons.</p>
+          </article>
+          <article class="feature-card" data-testid="pattern-drawer">
+            <h3>Drawer menu</h3>
+            <p>Hamburger opens overlay drawer — navigate, portal links, logout.</p>
+          </article>
+          <article class="feature-card" data-testid="pattern-pull">
+            <h3>Pull to refresh</h3>
+            <p>Touch drag on feed list when scrolled to top reloads content.</p>
+          </article>
+          <article class="feature-card" data-testid="pattern-scroll">
+            <h3>Infinite scroll</h3>
+            <p>Sentinel element triggers paginated list append on scroll.</p>
+          </article>
+          <article class="feature-card" data-testid="pattern-swipe">
+            <h3>Swipe carousel</h3>
+            <p>Horizontal scroll-snap slides with dot indicators.</p>
+          </article>
+          <article class="feature-card" data-testid="pattern-gestures">
+            <h3>Long press &amp; double tap</h3>
+            <p>Touch and mouse handlers for advanced gesture scenarios.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="mobile-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Suggested mobile path</p>
+          <h2 id="journey-heading">Full TestFlow Mobile journey</h2>
+          <p class="section-subtitle">
+            Login once, walk every tab via the bottom bar, exercise gestures, then logout from Profile or the drawer.
+          </p>
+        </div>
+        <div class="mobile-journey-steps" data-testid="mobile-journey-steps">
+          <article class="journey-step">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/mobile/login.html">Sign in</a></h4>
+            <p>Form auth · optional API toggle</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">2</span>
+            <h4><a href="/mobile/home.html">Home</a></h4>
+            <p>Open drawer · assert stats &amp; cards</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/mobile/feed.html">Feed</a></h4>
+            <p>Pull to refresh · scroll to load more</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/mobile/gestures.html">Gestures</a></h4>
+            <p>Swipe carousel · long press · double tap</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">5</span>
+            <h4><a href="/mobile/profile.html">Profile</a></h4>
+            <p>Edit form · toggle notifications · save</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">6</span>
+            <h4>Logout</h4>
+            <p>Drawer or profile button → back to portal</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/mobile/login.html" class="btn btn-primary btn-lg" data-testid="journey-start-btn">Start mobile journey →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="appium" class="journey journey--appium" aria-labelledby="appium-heading" data-testid="appium-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Device setup</p>
+          <h2 id="appium-heading">Appium &amp; real-device browsers</h2>
+          <p class="section-subtitle">
+            Use Appium (or Maestro / WebdriverIO on top of it) when you need Chrome on Android or Safari on iOS —
+            including pull-to-refresh, scroll, and real touch events.
+          </p>
+        </div>
+
+        <div class="appium-grid">
+          <article class="appium-card" data-testid="appium-android">
+            <h4>Android (UiAutomator2)</h4>
+            <pre>capabilities:
+  platformName: Android
+  browserName: Chrome
+  deviceName: emulator-5554
+  automationName: UiAutomator2
+
+# App URL from emulator:
+# http://10.0.2.2:5050/mobile/login.html</pre>
+          </article>
+          <article class="appium-card" data-testid="appium-ios">
+            <h4>iOS (XCUITest)</h4>
+            <pre>capabilities:
+  platformName: iOS
+  browserName: Safari
+  deviceName: iPhone 15
+  automationName: XCUITest
+
+# App URL on simulator (same origin as sandbox):
+# /mobile/login.html
+# Use host machine IP + path for physical device</pre>
+          </article>
+          <article class="appium-card" data-testid="playwright-mobile">
+            <h4>Playwright (device emulation)</h4>
+            <pre>// No Appium — desktop runner, mobile profile
+import { devices } from '@playwright/test'
+
+const iPhone = devices['iPhone 13']
+await page.goto('/mobile/login.html')
+// hasTouch: true, mobile viewport</pre>
+          </article>
+          <article class="appium-card" data-testid="maestro-mobile">
+            <h4>Maestro (mobile browser)</h4>
+            <pre># maestro/mobile-login.yaml
+appId: com.android.chrome
+---
+- launchApp
+- openLink: http://10.0.2.2:5050/mobile/login.html
+- tapOn: { id: "login-email" }</pre>
+          </article>
+        </div>
+
+        <div class="section-header section-header--spaced">
+          <h2 id="locators-heading">Locator strategy</h2>
+          <p class="section-subtitle">Interactive elements expose <code>data-testid</code> and <code>aria-label</code> for Appium.</p>
+        </div>
+        <table class="locator-table" data-testid="locator-table">
+          <thead>
+            <tr><th>Strategy</th><th>Example</th><th>When to use</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Accessibility ID</td>
+              <td><code>~tab-home</code></td>
+              <td>Preferred — maps to <code>aria-label</code></td>
+            </tr>
+            <tr>
+              <td>XPath (testid)</td>
+              <td><code>//*[@data-testid="login-email"]</code></td>
+              <td>Cross-platform fallback</td>
+            </tr>
+            <tr>
+              <td>CSS (web)</td>
+              <td><code>[data-testid="login-submit"]</code></td>
+              <td>Chrome WebView / mobile browser</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="mobile-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to automate TestFlow Mobile?</h2>
+          <p>Open the app, add to Home Screen via PWA manifest, and run your Appium suite against <code>/mobile/</code>.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/mobile/login.html" class="btn btn-primary btn-lg" data-testid="cta-open-app-btn">Open app</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="mobile-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">M</span>
+        <span>TestFlow Mobile · <code>/mobile/</code></span>
+      </div>
+      <p class="landing-footer-meta">
+        Demo: <code>demo@automation.io</code> / <code>Demo123!</code> · Session key: <code>sandbox-mobile-auth</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/mobile/login.html">Open app</a>
+        <a href="/mobile/manifest.json">PWA manifest</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

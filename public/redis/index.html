@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Redis — Cache Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/redis/css/landing.css" />
+</head>
+<body data-page="redis-landing" class="landing-page redis-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="redis-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/redis/" class="logo" data-testid="redis-logo">
+          <span class="logo-mark" aria-hidden="true">RD</span>
+          TestFlow Redis
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Redis navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#keys" data-testid="nav-keys">Keys</a>
+        <a href="#commands" data-testid="nav-commands">Commands</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="#snippets" data-testid="nav-snippets">Snippets</a>
+        <a href="/redis/playground.html" class="btn btn-primary landing-nav-cta" data-testid="nav-playground">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="redis-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="redis-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Redis training portal · <code>/redis/</code>
+          </p>
+          <h1>Practice cache automation,<br /><span class="hero-gradient-text">Redis commands in-memory</span></h1>
+          <p class="hero-lead">
+            In-memory Redis simulator with AUTH, strings, hashes, lists, and sets —
+            run commands in the playground or via <code>POST /api/redis/run</code>. No Docker required.
+          </p>
+          <div class="hero-actions">
+            <a href="/redis/playground.html" class="btn btn-primary btn-lg" data-testid="hero-playground-btn">Open playground</a>
+            <a href="#api" class="btn btn-secondary btn-lg" data-testid="hero-api-btn">API reference</a>
+          </div>
+          <div class="hero-credentials" data-testid="redis-credentials">
+            <span class="hero-credentials-label">AUTH password</span>
+            <code>sandbox-redis-demo</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="redis-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/redis/img/hero-redis.svg"
+              data-hero-dark="/redis/img/hero-redis.svg"
+              data-hero-light="/redis/img/hero-redis-light.svg"
+              alt="Illustration of Redis AUTH, string GET, and hash HGETALL commands"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--redis-1" data-testid="redis-hero-badge-cmds">26 commands</div>
+            <div class="hero-preview-badge hero-preview-badge--redis-2" data-testid="redis-hero-badge-auth">AUTH required</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Redis highlights" data-testid="redis-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-commands"><strong>26</strong><span>Commands</span></div>
+        <div class="stat-item" data-testid="stat-types"><strong>4</strong><span>Data types</span></div>
+        <div class="stat-item" data-testid="stat-keys"><strong>5</strong><span>Seed keys</span></div>
+        <div class="stat-item" data-testid="stat-api"><strong>3</strong><span>API routes</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="redis-tools-heading" data-testid="redis-tools-section">
+      <div class="section-inner">
+        <p id="redis-tools-heading" class="section-eyebrow">Automate Redis with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-ioredis">ioredis</span>
+          <span class="framework-badge" data-testid="fw-redis-py">redis-py</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+          <span class="framework-badge" data-testid="fw-postman">Postman</span>
+        </div>
+        <p class="redis-formats-note">
+          Command metadata via <code>GET /api/redis/meta</code> — reset seed keys with
+          <code>POST /api/redis/reset</code> between test runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features redis-pages-map" aria-labelledby="pages-heading" data-testid="redis-pages-section">
+      <div class="section-inner redis-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Redis</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/redis/</code> —
+            execute commands via <code>POST /api/redis/run</code> with optional <code>X-Redis-Auth</code> header.
+          </p>
+        </div>
+
+        <div class="redis-pages-row" data-testid="redis-pages-row">
+          <a href="/redis/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="redis-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Redis home</h3>
+            <p>Command catalog, seed keys, API reference, and training path.</p>
+            <code class="page-path">/redis/</code>
+          </a>
+          <a href="/redis/playground.html" class="feature-card feature-card--link" data-testid="page-playground">
+            <span class="redis-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">⌨️</div>
+            <h3>Playground</h3>
+            <p>Command picker, 8 presets, JSON args editor, live result panel, auth token display.</p>
+            <code class="page-path">/redis/playground.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note redis-pages-note" data-testid="pages-note">
+          In-memory simulator starts with <code>npm start</code> — no real Redis instance.
+          Use <code>POST /api/redis/reset</code> to restore seed data between test runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="redis-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">AUTH → run → reset</h2>
+          <p class="section-subtitle">
+            Authenticate once, pass the token on subsequent requests, then reset seed keys in teardown.
+          </p>
+        </div>
+
+        <div class="redis-workflow-panel" data-testid="workflow-panel">
+          <div class="redis-flow-grid">
+            <article class="redis-flow-card" data-testid="flow-step-1">
+              <span class="redis-flow-step">1</span>
+              <h3>AUTH</h3>
+              <p>Run <code>AUTH sandbox-redis-demo</code> via <code>POST /api/redis/run</code>.</p>
+              <p class="redis-flow-response">Save the returned token for subsequent requests.</p>
+            </article>
+            <article class="redis-flow-card" data-testid="flow-step-2">
+              <span class="redis-flow-step">2</span>
+              <h3>Run commands</h3>
+              <p>Pass <code>X-Redis-Auth</code> header — GET, HGETALL, LRANGE, SMEMBERS, etc.</p>
+              <p class="redis-flow-response">Assert string, hash, list, and set responses.</p>
+            </article>
+            <article class="redis-flow-card" data-testid="flow-step-3">
+              <span class="redis-flow-step">3</span>
+              <h3>Reset seed</h3>
+              <p>Call <code>POST /api/redis/reset</code> in teardown between isolated test runs.</p>
+              <p class="redis-flow-response">Restores all 5 seed keys to startup state.</p>
+            </article>
+          </div>
+          <div class="redis-wf-chip-grid">
+            <div class="redis-wf-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/redis/meta</span></div>
+            <div class="redis-wf-chip" data-testid="chip-run"><strong>Run</strong><span>POST /api/redis/run</span></div>
+            <div class="redis-wf-chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/redis/reset</span></div>
+            <div class="redis-wf-chip" data-testid="chip-playground"><strong>Playground</strong><span>/redis/playground.html</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keys" class="features features--compact" aria-labelledby="keys-heading" data-testid="redis-keys-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Seed data</p>
+          <h2 id="keys-heading">Keys &amp; data types</h2>
+          <p class="section-subtitle">Seeded on startup — restored when you call <code>/api/redis/reset</code>.</p>
+        </div>
+
+        <div class="redis-type-compare" data-testid="type-compare">
+          <article class="redis-type-card redis-type-card--string" data-testid="type-string">
+            <div class="redis-type-card-head">
+              <span class="redis-type-compare-badge redis-type-compare-badge--string">string</span>
+              <code class="redis-type-endpoint">session:demo-1</code>
+            </div>
+            <pre>GET session:demo-1
+→ {"userId":"demo-1","role":"admin"}
+→ JSON cache / session payloads</pre>
+            <p class="redis-type-desc">Use for session tokens, cached JSON blobs, and simple key-value assertions.</p>
+          </article>
+          <span class="redis-type-vs" aria-hidden="true">vs</span>
+          <article class="redis-type-card redis-type-card--hash" data-testid="type-hash">
+            <div class="redis-type-card-head">
+              <span class="redis-type-compare-badge redis-type-compare-badge--hash">hash</span>
+              <code class="redis-type-endpoint">user:1</code>
+            </div>
+            <pre>HGETALL user:1
+→ { name: "Alice QA", email: "...", role: "admin" }
+→ field-level assertions</pre>
+            <p class="redis-type-desc">Use for structured objects with named fields — HGET, HSET, HDEL.</p>
+          </article>
+        </div>
+
+        <div class="redis-key-grid">
+          <article class="redis-key-card" data-testid="key-session">
+            <span class="redis-type-badge redis-type-badge--string">string</span>
+            <h4>session:demo-1</h4>
+            <p>JSON session payload for demo user</p>
+          </article>
+          <article class="redis-key-card" data-testid="key-cache">
+            <span class="redis-type-badge redis-type-badge--string">string</span>
+            <h4>cache:products</h4>
+            <p>Cached product ID list</p>
+          </article>
+          <article class="redis-key-card" data-testid="key-user">
+            <span class="redis-type-badge redis-type-badge--hash">hash</span>
+            <h4>user:1</h4>
+            <p>name, email, role fields</p>
+          </article>
+          <article class="redis-key-card" data-testid="key-queue">
+            <span class="redis-type-badge redis-type-badge--list">list</span>
+            <h4>queue:jobs</h4>
+            <p>Job queue — run-e2e, run-api, run-perf</p>
+          </article>
+          <article class="redis-key-card" data-testid="key-tags">
+            <span class="redis-type-badge redis-type-badge--set">set</span>
+            <h4>tags:automation</h4>
+            <p>Framework tags — cypress, playwright, pytest</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands" class="features features--compact" aria-labelledby="commands-heading" data-testid="redis-commands-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Command catalog</p>
+          <h2 id="commands-heading">Supported operations</h2>
+          <p class="section-subtitle">All commands require AUTH except <code>PING</code>. Pass token via <code>X-Redis-Auth</code> header after AUTH.</p>
+        </div>
+        <div class="chip-grid">
+          <div class="chip" data-testid="chip-strings"><strong>Strings</strong><span>GET, SET, MGET, MSET, INCR, DECR</span></div>
+          <div class="chip" data-testid="chip-hashes"><strong>Hashes</strong><span>HGET, HSET, HGETALL, HDEL</span></div>
+          <div class="chip" data-testid="chip-lists"><strong>Lists</strong><span>LPUSH, RPUSH, LRANGE, LLEN</span></div>
+          <div class="chip" data-testid="chip-sets"><strong>Sets</strong><span>SADD, SMEMBERS, SCARD</span></div>
+          <div class="chip" data-testid="chip-keys"><strong>Keys</strong><span>KEYS, EXISTS, DEL, EXPIRE, TTL, DBSIZE</span></div>
+          <div class="chip" data-testid="chip-auth"><strong>Auth</strong><span>AUTH, PING, FLUSHDB</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="redis-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Redis portal endpoints</h2>
+          <p class="section-subtitle">Scoped to this portal — not part of the TestFlow REST catalog at <code>/api/</code>.</p>
+        </div>
+        <div class="redis-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/redis/meta</span>
+            </div>
+            <p>Simulator info, allowed commands list, live key counts by type.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-run">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/redis/run</span>
+            </div>
+            <p>Body: <code>command</code>, <code>args</code> array. Header: <code>X-Redis-Auth</code> after AUTH.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/redis/reset</span>
+            </div>
+            <p>Restore all keys to seed data — use in test teardown.</p>
+          </article>
+        </div>
+        <p class="redis-formats-note redis-formats-note--center">
+          Interactive UI: <strong><a href="/redis/playground.html">/redis/playground.html</a></strong> —
+          command picker with presets and live result panel.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="redis-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From AUTH to cache assertions</h2>
+          <p class="section-subtitle">Run each step in the playground or via <code>POST /api/redis/run</code>.</p>
+        </div>
+        <div class="redis-journey-steps" data-testid="redis-journey-steps">
+          <article class="journey-step">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/redis/playground.html">AUTH</a></h4>
+            <p><code>AUTH sandbox-redis-demo</code> — save token</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">2</span>
+            <h4>PING</h4>
+            <p>Assert <code>PONG</code> response</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">3</span>
+            <h4>GET string</h4>
+            <p><code>GET session:demo-1</code> — parse JSON</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">4</span>
+            <h4>Hash read</h4>
+            <p><code>HGETALL user:1</code> — assert fields</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">5</span>
+            <h4>List range</h4>
+            <p><code>LRANGE queue:jobs 0 -1</code></p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">6</span>
+            <h4>Set members</h4>
+            <p><code>SMEMBERS tags:automation</code></p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">7</span>
+            <h4>Write &amp; reset</h4>
+            <p><code>SET</code> test key → <code>POST /api/redis/reset</code></p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/redis/playground.html" class="btn btn-primary btn-lg" data-testid="journey-playground-btn">Open playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="automation-heading" data-testid="redis-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Example test code</h2>
+          <p class="section-subtitle">Authenticate once per test, then pass <code>X-Redis-Auth</code> — reset seed in teardown.</p>
+        </div>
+        <div class="redis-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright API</div>
+            <pre>const auth = await request.post('/api/redis/run', {
+  data: { command: 'AUTH', args: ['sandbox-redis-demo'] },
+})
+const token = (await auth.json()).result.token
+
+const res = await request.post('/api/redis/run', {
+  headers: { 'X-Redis-Auth': token },
+  data: { command: 'GET', args: ['session:demo-1'] },
+})
+expect(res.ok()).toBeTruthy()
+
+await request.post('/api/redis/reset')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest">
+            <div class="snippet-card-header">pytest + httpx</div>
+            <pre>def test_redis_get(client):
+    auth = client.post("/api/redis/run", json={
+        "command": "AUTH",
+        "args": ["sandbox-redis-demo"],
+    }).json()
+    token = auth["result"]["token"]
+
+    r = client.post("/api/redis/run",
+        headers={"X-Redis-Auth": token},
+        json={"command": "HGETALL", "args": ["user:1"]},
+    )
+    assert r.json()["result"]["name"] == "Alice QA"
+
+def test_teardown(client):
+    client.post("/api/redis/reset")</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-meta">
+            <div class="snippet-card-header">Meta + key stats</div>
+            <pre>meta = client.get("/api/redis/meta").json()
+assert meta["authRequired"] is True
+assert "GET" in meta["commands"]
+assert meta["stats"]["strings"] >= 2
+
+# Prefer POST /api/redis/run in CI over direct Redis client</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="redis-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No Docker required</h2>
+          <p>In-memory Redis simulator starts with <code>npm start</code> — practice AUTH flows and cache assertions from the playground or your test suite.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/redis/playground.html" class="btn btn-primary btn-lg" data-testid="cta-playground-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="redis-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">RD</span>
+        TestFlow Redis
+      </div>
+      <p class="landing-footer-meta">
+        AUTH: <code>sandbox-redis-demo</code> · Run: <code>POST /api/redis/run</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/redis/playground.html">Playground</a>
+        <a href="/api/redis/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

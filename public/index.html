@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation Sandbox — QA Training Hub</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/css/catalog.css" />
+</head>
+<body data-page="catalog-home" class="landing-page catalog-home">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" role="banner" data-testid="catalog-header">
+    <div class="landing-header-inner">
+      <a href="/" class="logo" data-testid="catalog-logo">
+        <span class="logo-mark" aria-hidden="true">QA</span>
+        Automation Sandbox
+      </a>
+      <nav class="landing-nav" aria-label="Catalog navigation">
+        <a href="#portals" data-testid="nav-portals">Portals</a>
+        <a href="#journey" data-testid="nav-journey">QA path</a>
+        <a href="#tools" data-testid="nav-tools">Tools</a>
+        <a href="/widgets/" data-testid="nav-widgets">Widgets</a>
+        <a href="/web/" class="btn btn-primary landing-nav-cta" data-testid="nav-testflow">Open TestFlow</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ── HERO ─────────────────────────────────────────────────────────── -->
+    <section class="hero" data-testid="catalog-hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="catalog-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            QA training hub · 28 portals · same-origin APIs
+          </p>
+          <h1 id="page-title">Everything you need to<br /><span class="hero-gradient-text">practice test automation</span></h1>
+          <p class="hero-lead">
+            E2E apps, REST &amp; GraphQL APIs, contract testing (Pact), MFA, flaky UI lab, mobile,
+            accessibility, i18n, visual regression, OAuth, Redis, Kafka, WebSockets, performance,
+            file uploads, CI/CD pipeline templates, and Gherkin BDD features.
+          </p>
+          <div class="catalog-hero-actions">
+            <a href="/web/" class="btn btn-primary btn-lg" data-testid="hero-testflow-btn">TestFlow Web app</a>
+            <a href="#portals" class="btn btn-secondary btn-lg" data-testid="hero-portals-btn">Browse portals</a>
+            <a href="/api/docs.html" class="btn btn-secondary btn-lg" data-testid="hero-swagger-btn">Swagger UI</a>
+          </div>
+          <p class="catalog-hero-meta" data-testid="catalog-credentials">
+            Demo login: <code>demo@automation.io</code> / <code>Demo123!</code>
+          </p>
+          <div class="catalog-frameworks" data-testid="catalog-frameworks">
+            <span class="catalog-fw-badge">Cypress</span>
+            <span class="catalog-fw-badge">Playwright</span>
+            <span class="catalog-fw-badge">pytest</span>
+            <span class="catalog-fw-badge">REST Assured</span>
+            <span class="catalog-fw-badge">Appium</span>
+            <span class="catalog-fw-badge">k6</span>
+            <span class="catalog-fw-badge">Vitest</span>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="catalog-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+          <img
+            src="/img/hero-hub.svg"
+            data-hero-dark="/img/hero-hub.svg"
+            data-hero-light="/img/hero-hub-light.svg"
+            alt="Illustration of the QA training hub with connected portals"
+            class="portal-hero-img"
+            loading="eager"
+          />
+          <div class="hero-preview-badge hero-preview-badge--hub-1" data-testid="catalog-hero-badge-portals">28 portals</div>
+          <div class="hero-preview-badge hero-preview-badge--hub-2" data-testid="catalog-hero-badge-routes">path-based</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STATS ────────────────────────────────────────────────────────── -->
+    <section class="stats-strip" data-testid="catalog-stats">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-portals"><strong>23</strong><span>Training portals</span></div>
+        <div class="stat-item" data-testid="stat-endpoints"><strong>60+</strong><span>API endpoints</span></div>
+        <div class="stat-item" data-testid="stat-testids"><strong>data-testid</strong><span>Stable selectors</span></div>
+        <div class="stat-item" data-testid="stat-docker"><strong>Zero</strong><span>Docker required</span></div>
+      </div>
+    </section>
+
+    <!-- ── PORTALS ──────────────────────────────────────────────────────── -->
+    <div id="portals" data-testid="catalog-portals">
+
+      <section class="catalog-category" data-testid="category-applications">
+        <div class="catalog-category-inner">
+          <div class="catalog-category-header section-header">
+            <p class="section-eyebrow">End-to-end</p>
+            <h2>Applications</h2>
+            <p>Full user journeys — login, navigation, protected pages, mobile gestures.</p>
+          </div>
+          <div class="catalog-grid">
+            <a href="/shop/" class="portal-card" data-testid="portal-shop">
+              <div class="portal-card-top">
+                <span class="portal-card-mark mark-shop">SH</span>
+                <h3>Cart &amp; Checkout Shop</h3>
+              </div>
+              <p class="portal-card-desc">E2E storefront — catalog, cart, promo codes, checkout, and real REST cart API.</p>
+              <div class="portal-card-tags"><span class="portal-tag">E2E</span><span class="portal-tag">Checkout</span></div>
+              <span class="portal-card-path">/shop/</span>
+            </a>
+            <a href="/web/" class="portal-card" data-testid="portal-web">
+              <div class="portal-card-top">
+                <span class="portal-card-mark mark-web">WEB</span>
+                <h3>TestFlow Web</h3>
+              </div>
+              <p class="portal-card-desc">Multi-page app: login, dashboard, team, settings, widgets, components, activity.</p>
+              <div class="portal-card-tags"><span class="portal-tag">E2E</span><span class="portal-tag">Auth</span><span class="portal-tag">Nav</span></div>
+              <span class="portal-card-path">/web/</span>
+            </a>
+            <a href="/mobile/" class="portal-card" data-testid="portal-mobile">
+              <div class="portal-card-top">
+                <span class="portal-card-mark mark-mobile">MOB</span>
+                <h3>TestFlow Mobile</h3>
+              </div>
+              <p class="portal-card-desc">Touch-first Appium app: login, feed, gestures, pull-to-refresh, bottom tabs.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Appium</span><span class="portal-tag">PWA</span></div>
+              <span class="portal-card-path">/mobile/</span>
+            </a>
+            <a href="/widgets/" class="portal-card" data-testid="portal-widgets">
+              <div class="portal-card-top">
+                <span class="portal-card-mark mark-widgets">UI</span>
+                <h3>Widget Catalog</h3>
+              </div>
+              <p class="portal-card-desc">Classic single-page UI: login, forms, modals, tables, async, shadow DOM, iframe.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Selectors</span><span class="portal-tag">Basics</span></div>
+              <span class="portal-card-path">/widgets/</span>
+            </a>
+            <a href="/cypress/" class="portal-card" data-testid="portal-cypress">
+              <div class="portal-card-top">
+                <span class="portal-card-mark mark-cypress">CY</span>
+                <h3>Cypress Training</h3>
+              </div>
+              <p class="portal-card-desc">Landing page + interactive command playground — 13 lessons with live DOM sandbox.</p>
+              <div class="portal-card-tags"><span class="portal-tag">E2E</span><span class="portal-tag">Playground</span></div>
+              <span class="portal-card-path">/cypress/</span>
+            </a>
+            <a href="/playwright/" class="portal-card" data-testid="portal-playwright">
+              <div class="portal-card-top">
+                <span class="portal-card-mark mark-playwright">PW</span>
+                <h3>Playwright Training</h3>
+              </div>
+              <p class="portal-card-desc">Locator playground with 13 lessons — getByTestId, expect, page.route against a DOM sandbox.</p>
+              <div class="portal-card-tags"><span class="portal-tag">E2E</span><span class="portal-tag">Playground</span></div>
+              <span class="portal-card-path">/playwright/</span>
+            </a>
+            <a href="/pytest/" class="portal-card" data-testid="portal-pytest">
+              <div class="portal-card-top">
+                <span class="portal-card-mark mark-pytest">PY</span>
+                <h3>Pytest Training</h3>
+              </div>
+              <p class="portal-card-desc">API test playground with 13 lessons — assert, fixtures, parametrize against live REST endpoints.</p>
+              <div class="portal-card-tags"><span class="portal-tag">API</span><span class="portal-tag">Playground</span></div>
+              <span class="portal-card-path">/pytest/</span>
+            </a>
+            <a href="/restassured/" class="portal-card" data-testid="portal-restassured">
+              <div class="portal-card-top">
+                <span class="portal-card-mark mark-restassured">RA</span>
+                <h3>REST Assured Training</h3>
+              </div>
+              <p class="portal-card-desc">Java BDD playground — given/when/then, statusCode, body, extract against live REST endpoints.</p>
+              <div class="portal-card-tags"><span class="portal-tag">API</span><span class="portal-tag">Java</span></div>
+              <span class="portal-card-path">/restassured/</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-category" data-testid="category-api">
+        <div class="catalog-category-inner">
+          <div class="catalog-category-header section-header">
+            <p class="section-eyebrow">Backend</p>
+            <h2>API &amp; Data</h2>
+            <p>REST, GraphQL, databases, caches, messaging, files, and real-time.</p>
+          </div>
+          <div class="catalog-grid">
+            <a href="/api/" class="portal-card" data-testid="portal-api">
+              <div class="portal-card-top"><span class="portal-card-mark mark-api">API</span><h3>REST API</h3></div>
+              <p class="portal-card-desc">OpenAPI spec, Swagger UI, users CRUD, auth, orders, slow endpoint.</p>
+              <div class="portal-card-tags"><span class="portal-tag">REST</span><span class="portal-tag">Swagger</span></div>
+              <span class="portal-card-path">/api/</span>
+            </a>
+            <a href="/graphql/" class="portal-card" data-testid="portal-graphql">
+              <div class="portal-card-top"><span class="portal-card-mark mark-gql">GQL</span><h3>GraphQL</h3></div>
+              <p class="portal-card-desc">SDL schema, GraphiQL playground, queries &amp; mutations on shared data.</p>
+              <div class="portal-card-tags"><span class="portal-tag">GraphiQL</span><span class="portal-tag">SDL</span></div>
+              <span class="portal-card-path">/graphql/</span>
+            </a>
+            <a href="/contracts/" class="portal-card" data-testid="portal-contracts">
+              <div class="portal-card-top"><span class="portal-card-mark mark-pact">PC</span><h3>Contract Testing</h3></div>
+              <p class="portal-card-desc">Pact-style publish &amp; verify, consumer contracts, v1/v2 breaking change diff.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Pact</span><span class="portal-tag">Schema</span></div>
+              <span class="portal-card-path">/contracts/</span>
+            </a>
+            <a href="/mongodb/" class="portal-card" data-testid="portal-mongodb">
+              <div class="portal-card-top"><span class="portal-card-mark mark-db">DB</span><h3>MongoDB</h3></div>
+              <p class="portal-card-desc">In-memory MongoDB: find, insert, update, aggregate via playground or API.</p>
+              <div class="portal-card-tags"><span class="portal-tag">NoSQL</span><span class="portal-tag">Aggregate</span></div>
+              <span class="portal-card-path">/mongodb/</span>
+            </a>
+            <a href="/redis/" class="portal-card" data-testid="portal-redis">
+              <div class="portal-card-top"><span class="portal-card-mark mark-redis">RD</span><h3>Redis</h3></div>
+              <p class="portal-card-desc">In-memory Redis simulator: strings, hashes, lists, sets, AUTH required.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Cache</span><span class="portal-tag">AUTH</span></div>
+              <span class="portal-card-path">/redis/</span>
+            </a>
+            <a href="/kafka/" class="portal-card" data-testid="portal-kafka">
+              <div class="portal-card-top"><span class="portal-card-mark mark-kafka">KF</span><h3>Kafka</h3></div>
+              <p class="portal-card-desc">Produce &amp; consume events, topics, partitions, consumer groups.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Events</span><span class="portal-tag">Pub/Sub</span></div>
+              <span class="portal-card-path">/kafka/</span>
+            </a>
+            <a href="/ws/" class="portal-card" data-testid="portal-ws">
+              <div class="portal-card-top"><span class="portal-card-mark mark-ws">WS</span><h3>WebSocket</h3></div>
+              <p class="portal-card-desc">Real-time connect, ping/pong, rooms, delayed echo, auto-reconnect lab.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Real-time</span><span class="portal-tag">Rooms</span></div>
+              <span class="portal-card-path">/ws/</span>
+            </a>
+            <a href="/files/" class="portal-card" data-testid="portal-files">
+              <div class="portal-card-top"><span class="portal-card-mark mark-files">FL</span><h3>Files</h3></div>
+              <p class="portal-card-desc">Multipart upload, drag-and-drop, download by ID, metadata, delete.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Upload</span><span class="portal-tag">Download</span></div>
+              <span class="portal-card-path">/files/</span>
+            </a>
+            <a href="/docker/" class="portal-card" data-testid="portal-docker">
+              <div class="portal-card-top"><span class="portal-card-mark mark-docker">DK</span><h3>Docker</h3></div>
+              <p class="portal-card-desc">In-memory Docker CLI: images, run, ps, logs, exec, compose stacks — no daemon.</p>
+              <div class="portal-card-tags"><span class="portal-tag">CI/CD</span><span class="portal-tag">Compose</span></div>
+              <span class="portal-card-path">/docker/</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-category" data-testid="category-quality">
+        <div class="catalog-category-inner">
+          <div class="catalog-category-header section-header">
+            <p class="section-eyebrow">Quality engineering</p>
+            <h2>Quality &amp; Performance</h2>
+            <p>Accessibility, visual regression, i18n, and load/latency scenarios.</p>
+          </div>
+          <div class="catalog-grid">
+            <a href="/a11y/" class="portal-card" data-testid="portal-a11y">
+              <div class="portal-card-top"><span class="portal-card-mark mark-a11y">A11y</span><h3>Accessibility</h3></div>
+              <p class="portal-card-desc">10+ intentional WCAG violations, fixed comparison page, live axe scan.</p>
+              <div class="portal-card-tags"><span class="portal-tag">WCAG</span><span class="portal-tag">axe</span></div>
+              <span class="portal-card-path">/a11y/</span>
+            </a>
+            <a href="/visual/" class="portal-card" data-testid="portal-visual">
+              <div class="portal-card-top"><span class="portal-card-mark mark-vis">VIS</span><h3>Visual Regression</h3></div>
+              <p class="portal-card-desc">Viewport baselines (375/768/1280), breakpoints sm/md/lg, break toggles.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Viewports</span><span class="portal-tag">Percy</span></div>
+              <span class="portal-card-path">/visual/</span>
+            </a>
+            <a href="/i18n/" class="portal-card" data-testid="portal-i18n">
+              <div class="portal-card-top"><span class="portal-card-mark mark-i18n">i18n</span><h3>Internationalization</h3></div>
+              <p class="portal-card-desc">6 locales, RTL, pluralization, Intl formatting, API message bundles.</p>
+              <div class="portal-card-tags"><span class="portal-tag">RTL</span><span class="portal-tag">Locale</span></div>
+              <span class="portal-card-path">/i18n/</span>
+            </a>
+            <a href="/perf/" class="portal-card" data-testid="portal-perf">
+              <div class="portal-card-top"><span class="portal-card-mark mark-perf">PF</span><h3>Performance</h3></div>
+              <p class="portal-card-desc">Delay, payload size, spikes, pagination, concurrent load, chunked stream.</p>
+              <div class="portal-card-tags"><span class="portal-tag">k6</span><span class="portal-tag">Latency</span></div>
+              <span class="portal-card-path">/perf/</span>
+            </a>
+            <a href="/stability/" class="portal-card" data-testid="portal-stability">
+              <div class="portal-card-top"><span class="portal-card-mark mark-stability">FL</span><h3>Flaky UI Lab</h3></div>
+              <p class="portal-card-desc">8 intentional instability patterns: delays, overlays, stale DOM, race conditions.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Retries</span><span class="portal-tag">Waits</span></div>
+              <span class="portal-card-path">/stability/</span>
+            </a>
+            <a href="/cicd/" class="portal-card" data-testid="portal-cicd">
+              <div class="portal-card-top"><span class="portal-card-mark mark-cicd">CI</span><h3>CI/CD Templates</h3></div>
+              <p class="portal-card-desc">Copy-ready YAML for GitHub Actions, GitLab CI, Jenkins, Azure, CircleCI, and Bitbucket.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Pipelines</span><span class="portal-tag">YAML</span></div>
+              <span class="portal-card-path">/cicd/</span>
+            </a>
+            <a href="/bdd/" class="portal-card" data-testid="portal-bdd">
+              <div class="portal-card-top"><span class="portal-card-mark mark-bdd">BD</span><h3>BDD / Gherkin</h3></div>
+              <p class="portal-card-desc">Feature files for Cucumber, Behave, SpecFlow — mapped to Web, API, Files, OAuth, MFA, Widgets.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Gherkin</span><span class="portal-tag">Given/When/Then</span></div>
+              <span class="portal-card-path">/bdd/</span>
+            </a>
+            <a href="/roadmap/" class="portal-card" data-testid="portal-roadmap">
+              <div class="portal-card-top"><span class="portal-card-mark mark-roadmap">QA</span><h3>QA Career Roadmap</h3></div>
+              <p class="portal-card-desc">Interactive guide to become a QA engineer — fundamentals, planning, automation, CI/CD. Based on awesome QA roadmap.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Career</span><span class="portal-tag">Learning</span></div>
+              <span class="portal-card-path">/roadmap/</span>
+            </a>
+            <a href="/pyramid/" class="portal-card" data-testid="portal-pyramid">
+              <div class="portal-card-top"><span class="portal-card-mark mark-pyramid">PY</span><h3>Test Pyramid Guide</h3></div>
+              <p class="portal-card-desc">Interactive pyramid — unit, component, integration, E2E. Framework-agnostic strategy for any stack.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Strategy</span><span class="portal-tag">Levels</span></div>
+              <span class="portal-card-path">/pyramid/</span>
+            </a>
+            <a href="/interviews/" class="portal-card" data-testid="portal-interviews">
+              <div class="portal-card-top"><span class="portal-card-mark mark-interviews">IV</span><h3>QA Interview Prep</h3></div>
+              <p class="portal-card-desc">34 common QA interview questions with expected answers — fundamentals, automation, API, CI/CD, behavioral.</p>
+              <div class="portal-card-tags"><span class="portal-tag">Career</span><span class="portal-tag">Interview</span></div>
+              <span class="portal-card-path">/interviews/</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-category" data-testid="category-auth">
+        <div class="catalog-category-inner">
+          <div class="catalog-category-header section-header">
+            <p class="section-eyebrow">Security</p>
+            <h2>Auth &amp; Tokens</h2>
+            <p>OAuth 2.0 flows with JWT, opaque, API key, and Basic auth schemes — plus OWASP vulnerability probes.</p>
+          </div>
+          <div class="catalog-grid">
+            <a href="/security/" class="portal-card" data-testid="portal-security">
+              <div class="portal-card-top"><span class="portal-card-mark mark-security">SEC</span><h3>Security Testing</h3></div>
+              <p class="portal-card-desc">8 intentionally vulnerable API scenarios — SQLi, XSS, IDOR, auth bypass, CSRF, JWT, headers.</p>
+              <div class="portal-card-tags"><span class="portal-tag">OWASP</span><span class="portal-tag">DAST</span><span class="portal-tag">ZAP</span></div>
+              <span class="portal-card-path">/security/</span>
+            </a>
+            <a href="/oauth/" class="portal-card" data-testid="portal-oauth">
+              <div class="portal-card-top"><span class="portal-card-mark mark-oauth">OA</span><h3>OAuth &amp; Tokens</h3></div>
+              <p class="portal-card-desc">Auth code, client credentials, refresh, password grant — 5 clients, 4 token types.</p>
+              <div class="portal-card-tags"><span class="portal-tag">OAuth2</span><span class="portal-tag">JWT</span><span class="portal-tag">PKCE</span></div>
+              <span class="portal-card-path">/oauth/</span>
+            </a>
+            <a href="/mfa/" class="portal-card" data-testid="portal-mfa">
+              <div class="portal-card-top"><span class="portal-card-mark mark-mfa">2F</span><h3>MFA / 2FA TOTP</h3></div>
+              <p class="portal-card-desc">Two-step login, authenticator codes, backup codes, test-code API for automation.</p>
+              <div class="portal-card-tags"><span class="portal-tag">TOTP</span><span class="portal-tag">2FA</span></div>
+              <span class="portal-card-path">/mfa/</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── QA JOURNEY ───────────────────────────────────────────────────── -->
+    <section id="journey" class="catalog-journey" data-testid="catalog-journey">
+      <div class="catalog-journey-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Suggested path</p>
+          <h2>QA learning journey</h2>
+          <p class="section-subtitle">A practical order for exploring the sandbox — adapt to your stack.</p>
+        </div>
+        <div class="journey-grid">
+          <article class="journey-card" data-testid="journey-0">
+            <span class="journey-card-num">0</span>
+            <h3>QA roadmap</h3>
+            <p>New to QA? Start at <a href="/roadmap/" style="color:#93c5fd">/roadmap/</a> — career path from fundamentals to automation and CI/CD.</p>
+          </article>
+          <article class="journey-card" data-testid="journey-0b">
+            <span class="journey-card-num">0b</span>
+            <h3>Test pyramid</h3>
+            <p>Then visit <a href="/pyramid/" style="color:#93c5fd">/pyramid/</a> — understand test levels before picking a framework or portal.</p>
+          </article>
+          <article class="journey-card" data-testid="journey-0c">
+            <span class="journey-card-num">0c</span>
+            <h3>Interview prep</h3>
+            <p>Preparing for a QA role? Review <a href="/interviews/" style="color:#93c5fd">/interviews/</a> — common questions with expected answers by level.</p>
+          </article>
+          <article class="journey-card" data-testid="journey-1">
+            <span class="journey-card-num">1</span>
+            <h3>Cypress playground</h3>
+            <p>Learn commands at <a href="/cypress/lab.html" style="color:#93c5fd">/cypress/lab.html</a>, then practice on real portals.</p>
+          </article>
+          <article class="journey-card" data-testid="journey-2">
+            <span class="journey-card-num">2</span>
+            <h3>Widget catalog</h3>
+            <p>Selectors and forms at <a href="/widgets/" style="color:#93c5fd">/widgets/</a> — login, modals, tables.</p>
+          </article>
+          <article class="journey-card" data-testid="journey-3">
+            <span class="journey-card-num">3</span>
+            <h3>TestFlow Web</h3>
+            <p>Multi-page E2E: auth flow, protected routes, breadcrumbs, logout.</p>
+          </article>
+          <article class="journey-card" data-testid="journey-4">
+            <span class="journey-card-num">4</span>
+            <h3>REST + Swagger</h3>
+            <p>API automation with pytest, Playwright request, or REST Assured.</p>
+          </article>
+          <article class="journey-card" data-testid="journey-5">
+            <span class="journey-card-num">5</span>
+            <h3>Specialized labs</h3>
+            <p>Pick a11y, visual, OAuth, Kafka, or WebSocket based on your project needs.</p>
+          </article>
+          <article class="journey-card" data-testid="journey-6">
+            <span class="journey-card-num">6</span>
+            <h3>CI integration</h3>
+            <p>Copy templates from <a href="/cicd/" style="color:#93c5fd">/cicd/</a> and point your pipeline at the sandbox base URL.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── QUICK TOOLS ──────────────────────────────────────────────────── -->
+    <section id="tools" class="catalog-tools" data-testid="catalog-tools">
+      <div class="catalog-tools-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Direct links</p>
+          <h2>Quick tools</h2>
+        </div>
+        <div class="tools-grid">
+          <a href="/shop/catalog.html" class="tool-link" data-testid="tool-shop-catalog"><span>Shop catalog</span><code>/shop/catalog.html</code></a>
+          <a href="/interviews/" class="tool-link" data-testid="tool-interviews"><span>QA interview prep</span><code>/interviews/</code></a>
+          <a href="/roadmap/" class="tool-link" data-testid="tool-roadmap"><span>QA career roadmap</span><code>/roadmap/</code></a>
+          <a href="/pyramid/" class="tool-link" data-testid="tool-pyramid"><span>Test pyramid guide</span><code>/pyramid/</code></a>
+          <a href="/api/lab.html" class="tool-link" data-testid="tool-api-lab"><span>API request lab</span><code>/api/lab.html</code></a>
+          <a href="/api/docs.html" class="tool-link" data-testid="tool-swagger"><span>Swagger UI</span><code>/api/docs.html</code></a>
+          <a href="/api/openapi.yaml" class="tool-link" data-testid="tool-openapi"><span>OpenAPI spec</span><code>/api/openapi.yaml</code></a>
+          <a href="/graphql/playground.html" class="tool-link" data-testid="tool-graphiql"><span>GraphiQL</span><code>/graphql/playground.html</code></a>
+          <a href="/health" class="tool-link" data-testid="tool-health"><span>Health check</span><code>/health</code></a>
+          <a href="/api/meta" class="tool-link" data-testid="tool-meta"><span>API metadata</span><code>/api/meta</code></a>
+          <a href="/mongodb/playground.html" class="tool-link" data-testid="tool-mongo-play"><span>MongoDB UI</span><code>/mongodb/playground.html</code></a>
+          <a href="/security/playground.html" class="tool-link" data-testid="tool-security-playground"><span>Security playground</span><code>/security/playground.html</code></a>
+          <a href="/oauth/lab.html" class="tool-link" data-testid="tool-oauth-lab"><span>OAuth lab</span><code>/oauth/lab.html</code></a>
+          <a href="/ws/lab.html" class="tool-link" data-testid="tool-ws-lab"><span>WebSocket lab</span><code>/ws/lab.html</code></a>
+          <a href="/contracts/playground.html" class="tool-link" data-testid="tool-contracts-play"><span>Pact playground</span><code>/contracts/playground.html</code></a>
+          <a href="/mfa/lab.html" class="tool-link" data-testid="tool-mfa-lab"><span>MFA lab</span><code>/mfa/lab.html</code></a>
+          <a href="/stability/lab.html" class="tool-link" data-testid="tool-stability-lab"><span>Flaky UI lab</span><code>/stability/lab.html</code></a>
+          <a href="/cicd/lab.html" class="tool-link" data-testid="tool-cicd-lab"><span>CI/CD template lab</span><code>/cicd/lab.html</code></a>
+          <a href="/cypress/lab.html" class="tool-link" data-testid="tool-cypress-lab"><span>Cypress playground</span><code>/cypress/lab.html</code></a>
+          <a href="/playwright/lab.html" class="tool-link" data-testid="tool-playwright-lab"><span>Playwright playground</span><code>/playwright/lab.html</code></a>
+          <a href="/bdd/lab.html" class="tool-link" data-testid="tool-bdd-lab"><span>BDD feature lab</span><code>/bdd/lab.html</code></a>
+          <a href="/docker/playground.html" class="tool-link" data-testid="tool-docker-play"><span>Docker playground</span><code>/docker/playground.html</code></a>
+          <a href="/widgets/" class="tool-link" data-testid="tool-widgets"><span>Widget catalog</span><code>/widgets/</code></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="catalog-footer">
+    <p>Automation Sandbox · 28 portals · For educational test automation practice.</p>
+  </footer>
+</body>
+</html>

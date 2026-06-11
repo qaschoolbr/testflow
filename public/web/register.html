@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="register">
+  <div class="auth-page">
+    <div class="auth-card" data-testid="register-card">
+      <div class="auth-back-wrap">
+        <a href="/web/" class="portal-back-link" data-testid="nav-back-web" aria-label="Back to Web home">←</a>
+      </div>
+      <h1>Create account</h1>
+      <p class="subtitle">Join TestFlow to explore automation scenarios</p>
+
+      <form id="registration-form" data-testid="registration-form">
+        <div class="field-group">
+          <label for="reg-name">Full name</label>
+          <input type="text" id="reg-name" name="name" data-testid="reg-name" placeholder="Jane Doe" required />
+        </div>
+        <div class="field-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" name="email" data-testid="reg-email" placeholder="jane@example.com" />
+        </div>
+        <div class="field-group">
+          <label for="reg-role">Role</label>
+          <select id="reg-role" name="role" data-testid="reg-role">
+            <option value="">Select a role</option>
+            <option value="qa">QA Engineer</option>
+            <option value="sdet">SDET</option>
+            <option value="dev">Developer</option>
+          </select>
+        </div>
+        <fieldset class="radio-group" data-testid="reg-framework-fieldset">
+          <legend style="color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem;">Preferred framework</legend>
+          <label><input type="radio" name="framework" value="cypress" data-testid="framework-cypress" /> Cypress</label>
+          <label><input type="radio" name="framework" value="playwright" data-testid="framework-playwright" /> Playwright</label>
+          <label><input type="radio" name="framework" value="pytest" data-testid="framework-pytest" /> pytest</label>
+          <label><input type="radio" name="framework" value="rest-assured" data-testid="framework-rest-assured" /> REST Assured</label>
+        </fieldset>
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="reg-newsletter" data-testid="reg-newsletter" /> Subscribe to newsletter</label>
+          <label><input type="checkbox" id="reg-terms" data-testid="reg-terms" required /> I accept the terms</label>
+        </div>
+        <button type="submit" class="btn btn-primary" data-testid="reg-submit" style="width:100%;">Create account</button>
+      </form>
+      <div id="form-result" role="status" data-testid="form-result"></div>
+
+      <p class="auth-footer">
+        Already have an account? <a href="/web/login.html" data-testid="link-login">Sign in</a>
+      </p>
+    </div>
+  </div>
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

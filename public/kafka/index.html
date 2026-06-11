@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Kafka — Event Streaming Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/kafka/css/landing.css" />
+</head>
+<body data-page="kafka-landing" class="landing-page kafka-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="kafka-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/kafka/" class="logo" data-testid="kafka-logo">
+          <span class="logo-mark" aria-hidden="true">KF</span>
+          TestFlow Kafka
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Kafka navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#topics" data-testid="nav-topics">Topics</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/kafka/playground.html" class="btn btn-primary landing-nav-cta" data-testid="nav-playground">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="kafka-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="kafka-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Kafka training portal · <code>/kafka/</code>
+          </p>
+          <h1>Practice event streaming,<br /><span class="hero-gradient-text">produce &amp; consume in-memory</span></h1>
+          <p class="hero-lead">
+            In-memory Kafka simulator with topics, partitions, consumer groups, and offsets —
+            produce and consume via the playground or <code>POST /api/kafka/produce</code>. No Docker required.
+          </p>
+          <div class="hero-actions">
+            <a href="/kafka/playground.html" class="btn btn-primary btn-lg" data-testid="hero-playground-btn">Open playground</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-api-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="kafka-credentials">
+            <span class="hero-credentials-label">Broker</span>
+            <code>sandbox-kafka://in-memory</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="kafka-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/kafka/img/hero-kafka.svg"
+              data-hero-dark="/kafka/img/hero-kafka.svg"
+              data-hero-light="/kafka/img/hero-kafka-light.svg"
+              alt="Illustration of Kafka topics, partitions, and produce consume flow"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--kafka-1" data-testid="kafka-hero-badge-topics">3 topics</div>
+            <div class="hero-preview-badge hero-preview-badge--kafka-2" data-testid="kafka-hero-badge-groups">Consumer groups</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Kafka highlights" data-testid="kafka-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-topics"><strong>3</strong><span>Topics</span></div>
+        <div class="stat-item" data-testid="stat-partitions"><strong>9</strong><span>Partitions</span></div>
+        <div class="stat-item" data-testid="stat-seed"><strong>5</strong><span>Seed messages</span></div>
+        <div class="stat-item" data-testid="stat-api"><strong>4</strong><span>API routes</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="kafka-tools-heading" data-testid="kafka-tools-section">
+      <div class="section-inner">
+        <p id="kafka-tools-heading" class="section-eyebrow">Automate Kafka with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-kafkajs">kafkajs</span>
+          <span class="framework-badge" data-testid="fw-confluent">confluent-kafka</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+          <span class="framework-badge" data-testid="fw-postman">Postman</span>
+        </div>
+        <p class="kafka-formats-note">
+          Broker metadata via <code>GET /api/kafka/meta</code> — reset seed messages with
+          <code>POST /api/kafka/reset</code> between test runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features kafka-pages-map" aria-labelledby="pages-heading" data-testid="kafka-pages-section">
+      <div class="section-inner kafka-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Kafka</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/kafka/</code> —
+            produce and consume via REST instead of a real broker.
+          </p>
+        </div>
+
+        <div class="kafka-pages-row" data-testid="kafka-pages-row">
+          <a href="/kafka/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="kafka-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Kafka home</h3>
+            <p>Topic catalog, seed messages, API reference, and training path.</p>
+            <code class="page-path">/kafka/</code>
+          </a>
+          <a href="/kafka/playground.html" class="feature-card feature-card--link" data-testid="page-playground">
+            <span class="kafka-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">⌨️</div>
+            <h3>Playground</h3>
+            <p>Topic picker, JSON value editor, consumer group field, live produce/consume panels.</p>
+            <code class="page-path">/kafka/playground.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note kafka-pages-note" data-testid="pages-note">
+          In-memory simulator starts with <code>npm start</code> — no real Kafka cluster.
+          Use <code>POST /api/kafka/reset</code> to restore seed messages between test runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="kafka-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Produce → consume → commit</h2>
+          <p class="section-subtitle">
+            Publish records to topics, read with consumer groups, and reset seed data between test runs.
+          </p>
+        </div>
+
+        <div class="kafka-workflow-panel" data-testid="workflow-panel">
+          <div class="kafka-flow-grid">
+            <article class="kafka-flow-card" data-testid="flow-step-1">
+              <span class="kafka-flow-step">1</span>
+              <h3>Inspect meta</h3>
+              <p>Fetch <code>GET /api/kafka/meta</code> — assert 3 topics and seed message counts.</p>
+              <p class="kafka-flow-response">Verify partition counts before producing.</p>
+            </article>
+            <article class="kafka-flow-card" data-testid="flow-step-2">
+              <span class="kafka-flow-step">2</span>
+              <h3>Produce</h3>
+              <p><code>POST /api/kafka/produce</code> with topic, key, and JSON value.</p>
+              <p class="kafka-flow-response">Partition assigned from key hash; offset returned.</p>
+            </article>
+            <article class="kafka-flow-card" data-testid="flow-step-3">
+              <span class="kafka-flow-step">3</span>
+              <h3>Consume &amp; reset</h3>
+              <p><code>GET /api/kafka/consume</code> with <code>groupId</code> — offsets commit per topic.</p>
+              <p class="kafka-flow-response">Teardown with <code>POST /api/kafka/reset</code>.</p>
+            </article>
+          </div>
+          <div class="kafka-chip-grid">
+            <div class="kafka-chip" data-testid="chip-produce"><strong>Produce</strong><span>POST /api/kafka/produce</span></div>
+            <div class="kafka-chip" data-testid="chip-consume"><strong>Consume</strong><span>GET /api/kafka/consume</span></div>
+            <div class="kafka-chip" data-testid="chip-groups"><strong>Groups</strong><span>groupId commits offset</span></div>
+            <div class="kafka-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/kafka/meta</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="topics" class="features features--compact" aria-labelledby="topics-heading" data-testid="kafka-topics-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Seed data</p>
+          <h2 id="topics-heading">Topics &amp; partitions</h2>
+          <p class="section-subtitle">
+            Partition assignment uses key hashing — restored when you call <code>/api/kafka/reset</code>.
+          </p>
+        </div>
+
+        <div class="kafka-topic-grid">
+          <article class="kafka-topic-card" data-testid="topic-orders">
+            <span class="kafka-partition-badge">3 partitions</span>
+            <h4>orders</h4>
+            <p>Order lifecycle events — created, confirmed, shipped</p>
+          </article>
+          <article class="kafka-topic-card" data-testid="topic-users">
+            <span class="kafka-partition-badge">2 partitions</span>
+            <h4>users</h4>
+            <p>User profile changes — role, email, preferences</p>
+          </article>
+          <article class="kafka-topic-card" data-testid="topic-events">
+            <span class="kafka-partition-badge">4 partitions</span>
+            <h4>events</h4>
+            <p>Generic app events — auth, tests, analytics</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="seed" class="features features--compact" aria-labelledby="seed-heading" data-testid="kafka-seed-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Seed messages</p>
+          <h2 id="seed-heading">Preloaded records</h2>
+          <p class="section-subtitle">Five messages across three topics — assert offsets and payloads in your tests.</p>
+        </div>
+        <div class="kafka-seed-grid">
+          <div class="kafka-chip" data-testid="seed-order-created"><strong>orders · ord-1</strong><span>order.created — total 19.98</span></div>
+          <div class="kafka-chip" data-testid="seed-order-confirmed"><strong>orders · ord-2</strong><span>order.confirmed — total 0</span></div>
+          <div class="kafka-chip" data-testid="seed-user-updated"><strong>users · 1</strong><span>user.updated — field role</span></div>
+          <div class="kafka-chip" data-testid="seed-auth-login"><strong>events · login</strong><span>auth.login — userId demo-1</span></div>
+          <div class="kafka-chip" data-testid="seed-test-completed"><strong>events · test</strong><span>test.completed — suite e2e, passed 42</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="features features--compact" aria-labelledby="compare-heading" data-testid="kafka-compare-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Produce vs consume</p>
+          <h2 id="compare-heading">Write path vs read path</h2>
+          <p class="section-subtitle">Understand how the REST simulator models Kafka producer and consumer semantics.</p>
+        </div>
+
+        <div class="kafka-compare" data-testid="kafka-compare">
+          <article class="kafka-compare-card kafka-compare-card--produce" data-testid="compare-produce">
+            <div class="kafka-compare-card-head">
+              <span class="kafka-compare-badge">Produce</span>
+              <code class="kafka-compare-endpoint">POST /api/kafka/produce</code>
+            </div>
+            <pre>POST /api/kafka/produce
+{ "topic": "orders", "key": "ord-1",
+  "value": { "event": "order.created" } }
+&#8594; 201 · partition from key hash
+&#8594; offset assigned · ISO timestamp</pre>
+            <p class="kafka-compare-desc">Write path — append record to topic partition.</p>
+          </article>
+          <span class="kafka-compare-vs" aria-hidden="true">vs</span>
+          <article class="kafka-compare-card kafka-compare-card--consume" data-testid="compare-consume">
+            <div class="kafka-compare-card-head">
+              <span class="kafka-compare-badge kafka-compare-badge--consume">Consume</span>
+              <code class="kafka-compare-endpoint">GET /api/kafka/consume</code>
+            </div>
+            <pre>GET /api/kafka/consume
+?topic=orders&amp;groupId=e2e-suite&amp;limit=10
+&#8594; records[] with offset, partition
+&#8594; groupId commits last offset
+&#8594; re-fetch skips committed</pre>
+            <p class="kafka-compare-desc">Read path — filter by partition, offset, and consumer group.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="kafka-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Kafka portal endpoints</h2>
+          <p class="section-subtitle">
+            Scoped to this portal — try them in the
+            <a href="/kafka/playground.html">playground</a> or from your test suite with HTTP requests.
+          </p>
+        </div>
+        <div class="kafka-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/kafka/meta</span>
+            </div>
+            <p>Simulator info, topic list, partition counts, live message counts, consumer groups.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-produce">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/kafka/produce</span>
+            </div>
+            <p>Body: <code>topic</code>, <code>key</code>, <code>value</code> (object or string), optional <code>headers</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-consume">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/kafka/consume</span>
+            </div>
+            <p>Query: <code>topic</code>, <code>offset</code>, <code>limit</code>, <code>partition</code>, <code>groupId</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/kafka/reset</span>
+            </div>
+            <p>Restore all topics to seed messages — use in test teardown.</p>
+          </article>
+        </div>
+        <p class="kafka-formats-note kafka-formats-note--center">
+          Interactive UI: <strong><a href="/kafka/playground.html">/kafka/playground.html</a></strong> —
+          produce, consume, and inspect consumer group offsets without Docker.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="kafka-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From meta to consumer group offsets</h2>
+          <p class="section-subtitle">Run each step in the playground or via the REST API.</p>
+        </div>
+        <div class="kafka-journey-steps" data-testid="kafka-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/api/kafka/meta">GET meta</a></h4>
+            <p>Assert 3 topics and seed message counts from broker metadata.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Produce &amp; consume</h4>
+            <p><code>POST /api/kafka/produce</code> then <code>GET /api/kafka/consume?topic=events&amp;limit=20</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Consumer group</h4>
+            <p>Pass <code>groupId=e2e-suite</code> — re-consume skips committed offsets.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Reset in teardown</h4>
+            <p><code>POST /api/kafka/reset</code> — restore seed messages between test runs.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/kafka/playground.html" class="btn btn-primary btn-lg" data-testid="journey-playground-btn">Open playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="automation" class="features features--compact" aria-labelledby="automation-heading" data-testid="kafka-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Automate from your test suite</h2>
+          <p class="section-subtitle">Use the REST simulator in CI — reset seed in teardown for isolation.</p>
+        </div>
+        <div class="kafka-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright API</div>
+            <pre>const produce = await request.post('/api/kafka/produce', {
+  data: {
+    topic: 'events',
+    key: 'test-run',
+    value: { event: 'test.started', suite: 'e2e' },
+  },
+})
+expect(produce.status()).toBe(201)
+
+const consume = await request.get(
+  '/api/kafka/consume?topic=events&limit=10'
+)
+const body = await consume.json()
+expect(body.records.some(r => r.key === 'test-run')).toBeTruthy()
+
+await request.post('/api/kafka/reset')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest">
+            <div class="snippet-card-header">pytest + httpx</div>
+            <pre>def test_kafka_consumer_group(client):
+    client.post("/api/kafka/produce", json={
+        "topic": "orders",
+        "key": "ord-99",
+        "value": {"event": "order.created", "orderId": "ord-99"},
+    })
+
+    first = client.get("/api/kafka/consume", params={
+        "topic": "orders", "groupId": "pytest-group", "limit": 50,
+    }).json()
+    assert any(r["key"] == "ord-99" for r in first["records"])
+
+    second = client.get("/api/kafka/consume", params={
+        "topic": "orders", "groupId": "pytest-group", "limit": 50,
+    }).json()
+    assert second["count"] == 0
+
+def test_teardown(client):
+    client.post("/api/kafka/reset")</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-meta">
+            <div class="snippet-card-header">Meta + partition assert</div>
+            <pre>meta = client.get("/api/kafka/meta").json()
+assert meta["type"] == "in-memory-kafka-simulator"
+orders = next(t for t in meta["topics"] if t["name"] == "orders")
+assert orders["partitions"] == 3
+assert orders["messageCount"] >= 2
+
+record = client.post("/api/kafka/produce", json={
+    "topic": "orders", "key": "ord-1", "value": {"event": "ping"},
+}).json()["record"]
+assert 0 &lt;= record["partition"] &lt; 3</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="kafka-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No Docker required</h2>
+          <p>In-memory Kafka simulator starts with <code>npm start</code> — practice produce/consume flows and consumer group offsets from the <a href="/kafka/playground.html">playground</a> or your test suite.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/kafka/playground.html" class="btn btn-primary btn-lg" data-testid="cta-playground-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="kafka-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">KF</span>
+        TestFlow Kafka
+      </div>
+      <p class="landing-footer-meta">
+        Broker: <code>sandbox-kafka://in-memory</code> · Produce: <code>POST /api/kafka/produce</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/kafka/playground.html">Playground</a>
+        <a href="/api/kafka/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

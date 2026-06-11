@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorize — TestFlow OAuth</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/oauth/css/oauth.css" />
+</head>
+<body class="oauth-authorize-shell" data-page="oauth-authorize">
+  <header class="oauth-topbar lab-topbar" data-testid="oauth-authorize-topbar">
+    <a href="/oauth/" class="portal-back-link" data-testid="nav-back" aria-label="Back to OAuth portal">←</a>
+    <span class="lab-topbar-title">Authorize</span>
+  </header>
+
+  <div class="oauth-authorize-card" data-testid="oauth-consent-card">
+    <h1>Authorize application</h1>
+    <p><strong data-testid="consent-client-name">Unknown app</strong> wants access to your account.</p>
+    <p data-testid="consent-user">Signed in as demo@automation.io</p>
+    <ul class="oauth-scope-list" data-testid="consent-scopes"></ul>
+    <div class="oauth-authorize-actions">
+      <a href="/oauth/lab.html" class="btn btn-secondary" data-testid="consent-deny-btn">Deny</a>
+      <a href="#" class="btn btn-primary" data-testid="consent-allow-btn">Allow</a>
+    </div>
+    <p class="oauth-hint">Demo sandbox — always approves demo@automation.io</p>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search)
+      const clientNames = {
+        'sandbox-web': 'TestFlow Web App',
+        'sandbox-spa': 'TestFlow SPA (PKCE)',
+        'sandbox-mobile': 'TestFlow Mobile',
+      }
+      const clientId = params.get('client_id') || 'unknown'
+      document.querySelector('[data-testid="consent-client-name"]').textContent =
+        clientNames[clientId] || clientId
+
+      const scopes = (params.get('scope') || 'openid profile email').split(/\s+/).filter(Boolean)
+      document.querySelector('[data-testid="consent-scopes"]').innerHTML =
+        scopes.map((s) => `<li>${s}</li>`).join('')
+
+      const allowParams = new URLSearchParams(params)
+      allowParams.set('approved', '1')
+      document.querySelector('[data-testid="consent-allow-btn"]').href =
+        `/oauth/authorize?${allowParams}`
+    })()
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Iframe Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; background: #1a2332; color: #e8edf4; }
+    button { background: #22c55e; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <p style="margin:0 0 0.5rem;font-size:0.85rem;color:#8b9cb3;">Content inside iframe</p>
+  <button type="button" id="iframe-btn" data-testid="iframe-button">Click in iframe</button>
+  <script>
+    document.getElementById('iframe-btn').addEventListener('click', () => {
+      window.parent.postMessage({ type: 'sandbox-iframe-click', message: 'Button clicked inside iframe' }, '*')
+    })
+  </script>
+</body>
+</html>

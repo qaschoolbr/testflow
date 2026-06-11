@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="manifest" href="/mobile/manifest.json" />
+  <title>Home — TestFlow Mobile</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/mobile/css/mobile.css" />
+</head>
+<body data-page="home" class="mobile-shell-page">
+  <div class="mobile-app" data-testid="mobile-app">
+    <header class="mobile-app-bar">
+      <button type="button" class="mobile-icon-btn" data-testid="menu-btn" aria-label="Open menu">☰</button>
+      <h1 data-testid="page-title">Home</h1>
+    </header>
+
+    <main class="mobile-content" data-testid="page-home">
+      <div class="flow-hint-mobile" data-testid="flow-hint">
+        Appium flow: <strong>Login → Home → Feed → Gestures → Profile → Logout</strong>
+      </div>
+
+      <div class="mobile-stat-row">
+        <div class="mobile-stat" data-testid="stat-tasks">
+          <strong>12</strong>
+          <span>Tasks</span>
+        </div>
+        <div class="mobile-stat" data-testid="stat-alerts">
+          <strong>3</strong>
+          <span>Alerts</span>
+        </div>
+      </div>
+
+      <div class="mobile-card" data-testid="card-welcome">
+        <h3>Welcome back 👋</h3>
+        <p>Tap the tabs below to navigate. Use the menu for external links.</p>
+      </div>
+
+      <div class="mobile-card" data-testid="card-quick-feed">
+        <h3>Latest activity</h3>
+        <p>Alice completed a test run · 2 min ago</p>
+      </div>
+
+      <div class="mobile-card" data-testid="card-quick-gestures">
+        <h3>Try gestures</h3>
+        <p>Swipe carousel, long press, and double tap on the Gestures tab.</p>
+      </div>
+    </main>
+
+    <nav class="mobile-tab-bar" aria-label="Bottom navigation" data-testid="tab-bar">
+      <a href="/mobile/home.html" data-tab="home" data-testid="tab-home" aria-label="Home tab" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Home
+      </a>
+      <a href="/mobile/feed.html" data-tab="feed" data-testid="tab-feed" aria-label="Feed tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Feed
+      </a>
+      <a href="/mobile/gestures.html" data-tab="gestures" data-testid="tab-gestures" aria-label="Gestures tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 11V7a5 5 0 0110 0v4M5 11h14v10H5z"/></svg>
+        Gestures
+      </a>
+      <a href="/mobile/profile.html" data-tab="profile" data-testid="tab-profile" aria-label="Profile tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+
+  <div class="mobile-drawer-overlay" data-testid="drawer-overlay" aria-hidden="true"></div>
+  <aside class="mobile-drawer" data-testid="drawer" aria-hidden="true" aria-label="Navigation drawer">
+    <div class="mobile-drawer-header">
+      <strong data-testid="drawer-user-name">User</strong>
+      <span>TestFlow Mobile</span>
+    </div>
+    <nav class="mobile-drawer-nav" aria-label="Drawer menu">
+      <a href="/mobile/home.html" data-testid="drawer-home">Home</a>
+      <a href="/mobile/feed.html" data-testid="drawer-feed">Feed</a>
+      <a href="/mobile/gestures.html" data-testid="drawer-gestures">Gestures</a>
+      <a href="/mobile/profile.html" data-testid="drawer-profile">Profile</a>
+      <a href="/mobile/" data-testid="drawer-portal-home">Mobile portal</a>
+      <a href="/" data-testid="drawer-catalog">← QA hub</a>
+      <a href="#" id="drawer-logout" data-testid="drawer-logout">Log out</a>
+    </nav>
+    <button type="button" class="mobile-icon-btn" data-testid="drawer-close" aria-label="Close menu" style="margin:1rem;">✕ Close</button>
+  </aside>
+
+  <script type="module" src="/mobile/js/mobile-pages.js"></script>
+</body>
+</html>

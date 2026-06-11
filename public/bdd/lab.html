@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BDD Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/bdd/css/landing.css" />
+  <link rel="stylesheet" href="/bdd/css/lab.css" />
+</head>
+<body data-page="bdd-lab" class="landing-page bdd-portal bdd-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="bdd-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/bdd/" class="portal-back-link" data-testid="nav-back-bdd" aria-label="Back to BDD portal">←</a>
+        <a href="/bdd/" class="logo" data-testid="bdd-logo">
+          <span class="logo-mark" aria-hidden="true">BD</span>
+          TestFlow BDD
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow BDD lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Feature lab</span>
+        <a href="/api/bdd/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="bdd-lab-main">
+    <div class="bdd-lab-toolbar" data-testid="lab-toolbar">
+      <div class="bdd-lab-toolbar-stats">
+        <div class="bdd-stat">
+          <strong data-testid="stat-lines">—</strong>
+          <span>lines</span>
+        </div>
+        <div class="bdd-stat">
+          <strong data-testid="stat-features">6</strong>
+          <span>features</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bdd-lab-layout">
+      <aside class="bdd-sidebar" aria-label="Feature files">
+        <h3 class="bdd-sidebar-title">Features</h3>
+        <nav class="bdd-feature-nav" data-testid="feature-nav"></nav>
+      </aside>
+
+      <section class="bdd-editor" data-testid="feature-panel" aria-label="Gherkin feature editor">
+        <div class="bdd-editor-window">
+          <div class="bdd-editor-titlebar">
+            <span class="bdd-editor-dot"></span>
+            <span class="bdd-editor-dot"></span>
+            <span class="bdd-editor-dot"></span>
+            <span class="bdd-editor-filename" data-testid="template-file">features/web/login.feature</span>
+            <span class="bdd-editor-lang">Gherkin</span>
+          </div>
+
+          <div class="bdd-editor-toolbar">
+            <p class="bdd-editor-summary" data-testid="template-summary">Loading feature…</p>
+            <div class="bdd-editor-actions">
+              <span class="bdd-copy-status" data-testid="copy-status" aria-live="polite"></span>
+              <button type="button" class="btn btn-secondary btn-sm" data-testid="download-btn">Download</button>
+              <button type="button" class="btn btn-primary btn-sm" data-testid="copy-btn">Copy feature</button>
+            </div>
+          </div>
+
+          <div class="bdd-editor-body">
+            <div class="bdd-line-gutter" data-testid="line-gutter" aria-hidden="true"><span class="bdd-line-num">1</span></div>
+            <pre class="bdd-gherkin-wrap" tabindex="0" aria-label="Gherkin feature"><code class="bdd-gherkin" data-testid="template-gherkin">Loading…</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <aside class="bdd-inspector" aria-label="Feature inspector">
+        <div class="bdd-inspector-card" data-testid="tags-card">
+          <h4 class="bdd-inspector-heading">Tags</h4>
+          <div class="bdd-panel-tags" data-testid="template-tags"></div>
+          <span class="bdd-framework-pill" data-testid="feature-framework">—</span>
+        </div>
+
+        <div class="bdd-inspector-card" data-testid="portal-card">
+          <h4 class="bdd-inspector-heading">Target portal</h4>
+          <a href="/web/" class="bdd-portal-link" data-testid="portal-link">Open portal</a>
+        </div>
+
+        <div class="bdd-inspector-card">
+          <h4 class="bdd-inspector-heading">Tip</h4>
+          <p style="margin:0;font-size:.78rem;color:var(--text-muted);line-height:1.5">
+            Map each step to step definitions in your runner, then point hooks at
+            <code style="color:#34d399">http://localhost:5050</code>.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="bdd-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">BD</span>
+        <span>TestFlow BDD · Lab</span>
+      </div>
+      <p class="landing-footer-meta">
+        Features: <code>/api/bdd/features</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/bdd/">BDD portal</a>
+        <a href="/api/bdd/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/bdd/js/lab.js"></script>
+</body>
+</html>

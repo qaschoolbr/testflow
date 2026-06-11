@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Cypress — E2E Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/cypress/css/landing.css" />
+</head>
+<body data-page="cypress-landing" class="landing-page cypress-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="cypress-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/cypress/" class="logo" data-testid="cypress-logo">
+          <span class="logo-mark" aria-hidden="true">CY</span>
+          TestFlow Cypress
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Cypress navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#lessons" data-testid="nav-lessons">Lessons</a>
+        <a href="#selectors" data-testid="nav-selectors">Selectors</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/cypress/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="cypress-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="cypress-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Cypress training portal · <code>/cypress/</code>
+          </p>
+          <h1>Learn Cypress E2E testing,<br /><span class="hero-gradient-text">command by command</span></h1>
+          <p class="hero-lead">
+            Interactive playground with 13 guided lessons — practice <code>cy.get</code>, <code>cy.type</code>,
+            <code>cy.should</code>, <code>cy.intercept</code>, and more against a live DOM sandbox.
+            Then point your real Cypress project at this sandbox.
+          </p>
+          <div class="hero-actions">
+            <a href="/cypress/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open command playground</a>
+            <a href="/pyramid/" class="btn btn-secondary btn-lg" data-testid="hero-pyramid-btn">Explore test pyramid</a>
+          </div>
+          <div class="hero-credentials" data-testid="cypress-credentials">
+            <span class="hero-credentials-label">Real E2E target</span>
+            <code>baseUrl: http://localhost:5050</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="cypress-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/cypress/img/hero-cypress.svg"
+              data-hero-dark="/cypress/img/hero-cypress.svg"
+              data-hero-light="/cypress/img/hero-cypress-light.svg"
+              alt="Illustration of Cypress commands interacting with a DOM sandbox"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--cypress-1" data-testid="cypress-hero-badge-lessons">13 lessons</div>
+            <div class="hero-preview-badge hero-preview-badge--cypress-2" data-testid="cypress-hero-badge-playground">Interactive</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Cypress highlights" data-testid="cypress-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-lessons"><strong>13</strong><span>Guided lessons</span></div>
+        <div class="stat-item" data-testid="stat-categories"><strong>6</strong><span>Command categories</span></div>
+        <div class="stat-item" data-testid="stat-retry"><strong>Auto-retry</strong><span>Built-in assertions</span></div>
+        <div class="stat-item" data-testid="stat-testid"><strong>data-testid</strong><span>Stable selectors</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="cypress-ecosystem-heading" data-testid="cypress-ecosystem-section">
+      <div class="section-inner">
+        <p id="cypress-ecosystem-heading" class="section-eyebrow">Practice Cypress with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-component">Component Testing</span>
+          <span class="framework-badge" data-testid="fw-cucumber">Cypress Cucumber</span>
+          <span class="framework-badge" data-testid="fw-testing-library">Testing Library</span>
+          <span class="framework-badge" data-testid="fw-axe">cypress-axe</span>
+          <span class="framework-badge" data-testid="fw-visual">Visual regression</span>
+          <span class="framework-badge" data-testid="fw-github">GitHub Actions</span>
+        </div>
+        <p class="cypress-formats-note">
+          Lessons served via <code>GET /api/cypress/lessons</code> — practice in the
+          <a href="/cypress/lab.html">playground</a>, then run against <a href="/web/">TestFlow Web</a> or any sandbox portal.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features cypress-pages-map" aria-labelledby="pages-heading" data-testid="cypress-pages-section">
+      <div class="section-inner cypress-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Cypress</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/cypress/</code> —
+            lessons and metadata via <code>/api/cypress/*</code>.
+          </p>
+        </div>
+
+        <div class="cypress-pages-row" data-testid="cypress-pages-row">
+          <a href="/cypress/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="cypress-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Cypress home</h3>
+            <p>Command workflow, lesson catalog, selector strategy, API reference, and training path.</p>
+            <code class="page-path">/cypress/</code>
+          </a>
+          <a href="/cypress/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="cypress-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">▶</div>
+            <h3>Command playground</h3>
+            <p>Edit Cypress code, run against a DOM sandbox, read the command log — 13 interactive lessons.</p>
+            <code class="page-path">/cypress/lab.html</code>
+          </a>
+          <a href="/pyramid/" class="feature-card feature-card--link" data-testid="page-pyramid">
+            <span class="cypress-page-tag" data-testid="pages-group-pyramid">Guide</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">△</div>
+            <h3>Test pyramid</h3>
+            <p>Framework-agnostic guide — click each layer to learn unit, component, integration, and E2E testing.</p>
+            <code class="page-path">/pyramid/</code>
+          </a>
+        </div>
+
+        <p class="pages-note cypress-pages-note" data-testid="pages-note">
+          Deep-link a lesson: <code>/cypress/lab.html?lesson=get-selector</code> — pair with
+          <a href="/stability/lab.html">Flaky UI lab</a> for retry strategies and
+          <a href="/contracts/">Contracts portal</a> for API stubbing patterns.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="cypress-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Arrange → Act → Assert</h2>
+          <p class="section-subtitle">
+            Every Cypress test follows the same rhythm — visit, interact, assert with automatic retries.
+          </p>
+        </div>
+
+        <div class="cypress-workflow-panel" data-testid="workflow-panel">
+          <div class="cypress-flow-steps" data-testid="workflow-steps">
+            <article class="cypress-flow-step" data-testid="flow-arrange">
+              <span class="step-num">1</span>
+              <h4>Arrange</h4>
+              <p>Set up page state with <code>cy.visit()</code>, <code>cy.intercept()</code>, and fixtures.</p>
+            </article>
+            <article class="cypress-flow-step" data-testid="flow-act">
+              <span class="step-num">2</span>
+              <h4>Act</h4>
+              <p>Simulate user behavior — <code>cy.get()</code>, <code>cy.type()</code>, <code>cy.click()</code>.</p>
+            </article>
+            <article class="cypress-flow-step" data-testid="flow-assert">
+              <span class="step-num">3</span>
+              <h4>Assert</h4>
+              <p>Verify outcome with <code>.should('be.visible')</code>, <code>.should('contain')</code> — auto-retries.</p>
+            </article>
+          </div>
+          <div class="chip-grid">
+            <div class="chip" data-testid="chip-visit"><strong>Visit</strong><span>cy.visit('/web/')</span></div>
+            <div class="chip" data-testid="chip-get"><strong>Query</strong><span>cy.get('[data-testid=…]')</span></div>
+            <div class="chip" data-testid="chip-should"><strong>Assert</strong><span>.should('be.visible')</span></div>
+            <div class="chip" data-testid="chip-intercept"><strong>Stub</strong><span>cy.intercept('GET', url)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons" class="features features--compact" aria-labelledby="lessons-heading" data-testid="cypress-lessons-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Playground catalog</p>
+          <h2 id="lessons-heading">Interactive lessons by category</h2>
+          <p class="section-subtitle">
+            13 lessons across 6 categories — each loads a DOM sandbox in the
+            <a href="/cypress/lab.html">playground</a>.
+          </p>
+        </div>
+
+        <div class="lesson-grid" data-testid="lesson-grid">
+          <article class="lesson-card" data-testid="lesson-cat-queries">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Queries</span>
+                <span class="lesson-difficulty">3 lessons</span>
+              </div>
+              <h3>Find elements reliably</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-get-selector">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">QRY</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.get('[data-testid=welcome-title]')</code>
+                  <span class="lesson-cmd-desc">Query by stable data-testid selector</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-contains-text">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">QRY</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.contains('Save changes')</code>
+                  <span class="lesson-cmd-desc">Locate elements by visible text</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-eq-first">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">QRY</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.get('[data-testid=list-item]').eq(1)</code>
+                  <span class="lesson-cmd-desc">Filter lists with .eq() and .first()</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/cypress/lab.html?lesson=get-selector" class="lesson-play-link" data-testid="queries-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-actions">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Actions</span>
+                <span class="lesson-difficulty">3 lessons</span>
+              </div>
+              <h3>Simulate user interactions</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-type-input">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">ACT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.get('[data-testid=email-input]').type('…')</code>
+                  <span class="lesson-cmd-desc">Fill inputs and textareas</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-click-button">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">ACT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.get('[data-testid=action-btn]').click()</code>
+                  <span class="lesson-cmd-desc">Trigger click with auto-wait</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-checkbox">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">ACT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.get('[data-testid=terms-checkbox]').check()</code>
+                  <span class="lesson-cmd-desc">Toggle checkboxes and radios</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/cypress/lab.html?lesson=type-input" class="lesson-play-link" data-testid="actions-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-assertions">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Assertions</span>
+                <span class="lesson-difficulty">3 lessons</span>
+              </div>
+              <h3>Verify expected outcomes</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-should-visible">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.should('be.visible')</code>
+                  <span class="lesson-cmd-desc">Assert visibility with auto-retry</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-should-text">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.should('have.text', 'Carol SDET')</code>
+                  <span class="lesson-cmd-desc">Exact and partial text assertions</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-should-value">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.should('have.value', 'cypress')</code>
+                  <span class="lesson-cmd-desc">Assert input values after typing</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/cypress/lab.html?lesson=should-visible" class="lesson-play-link" data-testid="assertions-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-advanced">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Network &amp; Advanced</span>
+                <span class="lesson-difficulty lesson-difficulty--advanced">4 lessons</span>
+              </div>
+              <h3>Navigation, stubs, and flows</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-visit-url">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">NAV</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.visit('/widgets/')</code>
+                  <span class="lesson-cmd-desc">Navigate and assert URL with cy.url()</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-intercept-api">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">NET</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.intercept('GET', '/api/users').as('getUsers')</code>
+                  <span class="lesson-cmd-desc">Stub HTTP before triggering requests</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-within-scope">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">SCP</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">cy.get('[data-testid=user-card]').within(() =&gt; { … })</code>
+                  <span class="lesson-cmd-desc">Scope queries to a parent element</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-login-flow">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">FLW</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">type → click → .should('contain', 'Welcome')</code>
+                  <span class="lesson-cmd-desc">Full login mini scenario</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/cypress/lab.html?lesson=intercept-api" class="lesson-play-link" data-testid="advanced-play-link">Open in playground →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="selectors" class="features features--compact" aria-labelledby="selectors-heading" data-testid="cypress-selectors-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Selector strategy</p>
+          <h2 id="selectors-heading">Brittle vs stable locators</h2>
+          <p class="section-subtitle">
+            Prefer <code>data-testid</code> and accessible roles — avoid CSS depth and class names that change with every refactor.
+          </p>
+        </div>
+
+        <div class="cypress-schema-compare" data-testid="selector-compare">
+          <article class="schema-card schema-card--bad" data-testid="selector-bad">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--bad">Avoid</span>
+              <span class="schema-label">Brittle CSS</span>
+            </div>
+            <pre>cy.get('.btn-primary.submit-form')
+cy.get('#root > div > form > button')
+cy.get('div:nth-child(3) > span')</pre>
+          </article>
+          <span class="schema-vs" aria-hidden="true">vs</span>
+          <article class="schema-card schema-card--good" data-testid="selector-good">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">Prefer</span>
+              <span class="schema-label">Stable locators</span>
+            </div>
+            <pre>cy.get('[data-testid=login-submit]')
+cy.findByRole('button', { name: /sign in/i })
+cy.contains('[data-testid=nav]', 'Settings')</pre>
+          </article>
+        </div>
+
+        <div class="command-grid" data-testid="command-grid">
+          <span class="command-chip" data-testid="cmd-visit">cy.visit(url)</span>
+          <span class="command-chip" data-testid="cmd-get">cy.get(selector)</span>
+          <span class="command-chip" data-testid="cmd-contains">cy.contains(text)</span>
+          <span class="command-chip" data-testid="cmd-type">cy.type(text)</span>
+          <span class="command-chip" data-testid="cmd-click">cy.click()</span>
+          <span class="command-chip" data-testid="cmd-clear">cy.clear()</span>
+          <span class="command-chip" data-testid="cmd-check">cy.check()</span>
+          <span class="command-chip" data-testid="cmd-should">cy.should(assertion)</span>
+          <span class="command-chip" data-testid="cmd-intercept">cy.intercept(method, url)</span>
+          <span class="command-chip" data-testid="cmd-wait">cy.wait('@alias')</span>
+          <span class="command-chip" data-testid="cmd-within">cy.within(callback)</span>
+          <span class="command-chip" data-testid="cmd-eq">cy.eq(index)</span>
+        </div>
+
+        <p class="selector-note" data-testid="selector-note">
+          All sandbox portals in this hub expose <code>data-testid</code> attributes —
+          practice on <a href="/widgets/">Widget catalog</a> or
+          <a href="/web/">TestFlow Web</a> with real Cypress specs.
+        </p>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="cypress-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Cypress portal endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/cypress</code>. Try them in the
+            <a href="/cypress/lab.html">playground</a> or fetch from your test suite.
+          </p>
+        </div>
+        <div class="cypress-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/cypress/meta</span>
+            </div>
+            <p>Portal metadata — categories, lesson list, command index, and lab URL.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lessons">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/cypress/lessons</span>
+            </div>
+            <p>All lessons with code samples and sandbox HTML for the playground.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lesson-id">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/cypress/lessons/:id</span>
+            </div>
+            <p>Single lesson — e.g. <code>get-selector</code>, <code>login-flow</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/cypress/lab.html</span>
+            </div>
+            <p>Interactive playground — edit, run, and deep-link with <code>?lesson=</code>.</p>
+          </article>
+        </div>
+        <p class="cypress-formats-note cypress-formats-note--center">
+          Interactive UI: <strong><a href="/cypress/lab.html">/cypress/lab.html</a></strong> —
+          run commands against a live DOM sandbox without installing Cypress in the browser.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="cypress-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">Run each step in the playground or wire into your real Cypress project.</p>
+        </div>
+        <div class="cypress-journey-steps" data-testid="cypress-journey-steps">
+          <article class="journey-step" data-testid="journey-0">
+            <span class="journey-step-num">0</span>
+            <h4><a href="/pyramid/">Test pyramid</a></h4>
+            <p>Understand where E2E fits — unit at the base, UI journeys at the top. Click each layer for guidance.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/cypress/lab.html?lesson=get-selector">Query basics</a></h4>
+            <p>Start with <code>cy.get</code> and <code>cy.contains</code> — run commands and read the log.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Actions &amp; assertions</h4>
+            <p>Practice <code>cy.type()</code>, <code>.check()</code>, and <code>.should('be.visible')</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/cypress/lab.html?lesson=intercept-api">Network stubs</a></h4>
+            <p>Mock HTTP with <code>cy.intercept()</code> before the action that triggers the request.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/web/">Real E2E on TestFlow Web</a></h4>
+            <p>Point <code>baseUrl</code> at <code>localhost:5050</code> — then wire CI from the <a href="/cicd/">CI/CD portal</a>.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/cypress/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open command playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="automation" class="features features--compact" aria-labelledby="automation-heading" data-testid="cypress-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Run against this sandbox</h2>
+          <p class="section-subtitle">Copy these patterns into your Cypress project — set <code>baseUrl</code> to this hub.</p>
+        </div>
+        <div class="cypress-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-config">
+            <div class="snippet-card-header">cypress.config.js</div>
+            <pre>module.exports = {
+  e2e: {
+    baseUrl: 'http://localhost:5050',
+    specPattern: 'cypress/e2e/**/*.cy.js',
+    supportFile: 'cypress/support/e2e.js',
+  },
+}</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-login">
+            <div class="snippet-card-header">Login spec — TestFlow Web</div>
+            <pre>describe('Web login', () => {
+  it('authenticates demo user', () => {
+    cy.visit('/web/')
+    cy.get('[data-testid=login-email]').type('demo@automation.io')
+    cy.get('[data-testid=login-password]').type('Demo123!')
+    cy.get('[data-testid=login-submit]').click()
+    cy.url().should('include', '/dashboard')
+  })
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-custom-cmd">
+            <div class="snippet-card-header">Custom command</div>
+            <pre>Cypress.Commands.add('login', (email, password) => {
+  cy.visit('/web/')
+  cy.get('[data-testid=login-email]').type(email)
+  cy.get('[data-testid=login-password]').type(password)
+  cy.get('[data-testid=login-submit]').click()
+})
+
+// cy.login('demo@automation.io', 'Demo123!')</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="cypress-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to practice Cypress commands?</h2>
+          <p>
+            13 interactive lessons with a live DOM sandbox — then point your Cypress project at
+            <code>http://localhost:5050</code> and run against <a href="/web/">TestFlow Web</a>.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/cypress/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="cypress-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">CY</span>
+        TestFlow Cypress
+      </div>
+      <p class="landing-footer-meta">
+        Lessons: <code>GET /api/cypress/lessons</code> · Lab: <code>/cypress/lab.html</code> · Pyramid: <code>/pyramid/</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/pyramid/">Test pyramid</a>
+        <a href="/cypress/lab.html">Command playground</a>
+        <a href="/api/cypress/meta">API meta JSON</a>
+        <a href="https://docs.cypress.io" rel="noopener noreferrer">Cypress docs</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

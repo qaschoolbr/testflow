@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="team">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="site-sidebar" data-testid="site-sidebar">
+      <div class="site-sidebar-brand">
+        <a href="/web/dashboard.html" data-testid="sidebar-logo">
+          <span class="sidebar-logo-mark" aria-hidden="true">TF</span>
+          TestFlow
+        </a>
+        <span>Test management</span>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <span class="site-nav-section">Workspace</span>
+        <a href="/web/dashboard.html" data-nav="dashboard" data-testid="nav-dashboard">Dashboard</a>
+        <a href="/web/team.html" data-nav="team" data-testid="nav-team">Team</a>
+        <a href="/web/settings.html" data-nav="settings" data-testid="nav-settings">Settings</a>
+        <span class="site-nav-section">Practice lab</span>
+        <a href="/web/wizard.html" data-nav="wizard" data-testid="nav-wizard">Wizard</a>
+        <a href="/web/states.html" data-nav="states" data-testid="nav-states">UI States</a>
+        <a href="/web/components.html" data-nav="components" data-testid="nav-components">Components</a>
+        <a href="/web/activity.html" data-nav="activity" data-testid="nav-activity">Activity</a>
+        <a href="/web/widgets.html" data-nav="widgets" data-testid="nav-widgets">Classic Widgets</a>
+        <a href="/web/advanced.html" data-nav="advanced" data-testid="nav-advanced">Advanced</a>
+      </nav>
+      <div class="site-sidebar-foot">
+        <a href="/web/" class="site-sidebar-back" data-testid="nav-web-home">← Web home</a>
+        <a href="/" class="site-sidebar-back" data-testid="nav-catalog">← QA hub</a>
+      </div>
+    </aside>
+
+    <div class="site-main">
+      <header class="site-topbar" data-testid="site-topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-testid="breadcrumb">
+          <a href="/web/dashboard.html">Dashboard</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Team</span>
+        </nav>
+        <div class="topbar-actions">
+          <div class="notif-wrap" id="notif-wrap">
+            <button type="button" class="notif-bell" id="notif-bell" data-testid="notif-bell"
+                    aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notif-badge" data-testid="notif-badge" aria-hidden="true"></span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown" data-testid="notif-dropdown" hidden>
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="notif-clear-btn" id="notif-mark-all" data-testid="notif-mark-all">Mark all read</button>
+              </div>
+              <ul class="notif-list" id="notif-list" data-testid="notif-list" role="list"></ul>
+            </div>
+          </div>
+          <div class="site-topbar-user">
+            <span class="topbar-avatar" data-testid="topbar-avatar" aria-hidden="true">D</span>
+            <strong data-testid="topbar-user-name">User</strong>
+            · <a href="#" id="nav-logout" data-testid="nav-logout">Log out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="site-content" data-testid="page-team">
+
+        <!-- Page header -->
+        <div class="page-header-row" data-testid="page-header-row">
+          <div>
+            <h1>Team</h1>
+            <p id="team-summary" data-testid="team-summary" style="color:var(--muted);font-size:0.875rem;margin:0.2rem 0 0;">6 members · 2 admins · 4 engineers</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="invite-btn" data-testid="invite-btn">
+            + Invite member
+          </button>
+        </div>
+
+        <!-- Toolbar -->
+        <section data-testid="section-table">
+          <div class="table-toolbar">
+            <input type="search" id="table-search" placeholder="Search by name or email…"
+                   data-testid="table-search" aria-label="Search team members" />
+            <select id="role-filter" data-testid="role-filter" aria-label="Filter by role">
+              <option value="">All roles</option>
+              <option value="admin">Admin</option>
+              <option value="sdet">SDET</option>
+              <option value="user">Member</option>
+            </select>
+            <select id="status-filter" data-testid="status-filter" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+            <span id="table-row-count" data-testid="table-row-count" style="color:var(--muted);font-size:0.85rem;align-self:center;margin-left:auto;"></span>
+          </div>
+
+          <table id="users-table" data-testid="users-table">
+            <thead>
+              <tr>
+                <th scope="col">
+                  <button type="button" class="sort-btn" id="sort-name" data-testid="table-sort-name">
+                    Member <span class="sort-icon" aria-hidden="true">↕</span>
+                  </button>
+                </th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                <th scope="col">Department</th>
+                <th scope="col">Status</th>
+                <th scope="col">Last active</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+          <div class="pagination" data-testid="pagination">
+            <button type="button" id="prev-page" data-testid="prev-page">← Prev</button>
+            <span id="page-info" data-testid="page-info">Page 1 of 1</span>
+            <button type="button" id="next-page" data-testid="next-page">Next →</button>
+          </div>
+        </section>
+
+        <!-- Frameworks filter (kept for automation practice) -->
+        <section style="margin-top:1.25rem;" data-testid="section-filter-list">
+          <h2 style="font-size:0.9rem;font-weight:600;margin:0 0 0.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Framework coverage</h2>
+          <div class="table-toolbar" style="margin-bottom:0.5rem;">
+            <input type="search" id="item-search" placeholder="Filter frameworks…" data-testid="item-search" aria-label="Filter frameworks" />
+          </div>
+          <ul id="item-list" data-testid="item-list" class="framework-list"></ul>
+        </section>
+
+        <div class="page-actions">
+          <a href="/web/dashboard.html" class="btn btn-secondary" data-testid="page-back-btn">← Dashboard</a>
+          <a href="/web/settings.html" class="btn btn-primary" data-testid="page-next-btn">Settings →</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Invite member modal -->
+  <div id="invite-modal" class="modal-overlay" role="dialog" aria-modal="true"
+       aria-labelledby="invite-modal-title" aria-hidden="true" data-testid="invite-modal">
+    <div class="modal" data-testid="invite-modal-content">
+      <h3 id="invite-modal-title">Invite a team member</h3>
+      <p style="color:var(--muted);font-size:0.875rem;margin:0 0 1.25rem;">They'll receive an email invitation to join the workspace.</p>
+      <div class="field-group">
+        <label for="invite-name">Full name <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="invite-name" data-testid="invite-name" placeholder="Jane Doe" required />
+      </div>
+      <div class="field-group">
+        <label for="invite-email">Work email <span style="color:var(--danger)">*</span></label>
+        <input type="email" id="invite-email" data-testid="invite-email" placeholder="jane@company.com" required />
+      </div>
+      <div class="field-group">
+        <label for="invite-role">Role</label>
+        <select id="invite-role" data-testid="invite-role">
+          <option value="user">Member</option>
+          <option value="sdet">SDET</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div id="invite-error" data-testid="invite-error" style="display:none;" class="wizard-step-error"></div>
+      <div class="btn-group" style="margin-top:1.25rem;">
+        <button type="button" class="btn btn-primary" id="invite-confirm" data-testid="invite-confirm">Send invitation</button>
+        <button type="button" class="btn btn-secondary" id="invite-cancel" data-testid="invite-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

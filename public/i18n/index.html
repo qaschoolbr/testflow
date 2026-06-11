@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow i18n — Internationalization Training</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/i18n/css/landing.css" />
+</head>
+<body data-page="i18n-landing" class="landing-page i18n-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="i18n-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/i18n/" class="logo" data-testid="i18n-logo">
+          <span class="logo-mark" aria-hidden="true">i18n</span>
+          TestFlow i18n
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow i18n navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#locales" data-testid="nav-locales">Locales</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/i18n/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-open-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="i18n-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="i18n-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Internationalization portal · <code>/i18n/</code>
+          </p>
+          <h1>Test in every language,<br /><span class="hero-gradient-text">including RTL</span></h1>
+          <p class="hero-lead">
+            Switch locales, assert translated strings, validate date/currency/number formats,
+            test pluralization rules, and verify RTL layout — all in a controlled lab.
+          </p>
+          <div class="hero-actions">
+            <a href="/i18n/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open i18n lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="i18n-credentials">
+            <span class="hero-credentials-label">Persistence</span>
+            <code>sandbox-i18n-locale</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>data-i18n</code>
+            <span class="hero-credentials-sep">·</span>
+            <a href="#snippets" data-testid="hero-automation-btn">Test examples</a>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="i18n-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/i18n/img/hero-i18n.svg"
+              data-hero-dark="/i18n/img/hero-i18n.svg"
+              data-hero-light="/i18n/img/hero-i18n-light.svg"
+              alt="Illustration of locale switching with LTR and RTL text direction"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--i18n" data-testid="i18n-hero-badge-locales">6 locales</div>
+            <div class="hero-preview-badge hero-preview-badge--rtl" data-testid="i18n-hero-badge-rtl">RTL · ar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow i18n highlights" data-testid="i18n-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-locales">
+          <strong>6</strong>
+          <span>Locales</span>
+        </div>
+        <div class="stat-item" data-testid="stat-sections">
+          <strong>7</strong>
+          <span>Lab sections</span>
+        </div>
+        <div class="stat-item" data-testid="stat-rtl">
+          <strong>RTL</strong>
+          <span>Arabic (ar)</span>
+        </div>
+        <div class="stat-item" data-testid="stat-api">
+          <strong>1</strong>
+          <span>API endpoint</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="i18n-tools-heading" data-testid="i18n-tools-section">
+      <div class="section-inner">
+        <p id="i18n-tools-heading" class="section-eyebrow">Automate i18n checks with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-webdriverio">WebdriverIO</span>
+          <span class="framework-badge" data-testid="fw-intl">Intl API</span>
+        </div>
+        <p class="i18n-formats-note" data-testid="i18n-formats-note">
+          Message bundles via <code>GET /api/i18n/messages</code> — returns
+          <code>locale</code>, <code>dir</code>, and <code>messages</code> JSON for contract tests.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features i18n-pages-map" aria-labelledby="pages-heading" data-testid="i18n-pages-section">
+      <div class="section-inner i18n-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All pages in TestFlow i18n</h2>
+          <p class="section-subtitle">
+            Portal docs and a single interactive lab. Locale choice persists in
+            <code>localStorage</code> under <code>sandbox-i18n-locale</code>.
+          </p>
+        </div>
+
+        <div class="i18n-pages-row" data-testid="i18n-pages-row">
+          <a href="/i18n/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="i18n-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>i18n home</h3>
+            <p>Locale list, lab sections, training path, and automation snippets.</p>
+            <code class="page-path">/i18n/</code>
+          </a>
+          <a href="/i18n/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="i18n-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--async" aria-hidden="true">🌐</div>
+            <h3>Locale lab</h3>
+            <p>Locale selector, <code>data-i18n</code> strings, pluralization, Intl formats, form labels, API fetch.</p>
+            <code class="page-path">/i18n/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note i18n-pages-note" data-testid="pages-note">
+          REST bundle for contract tests: <code>GET /api/i18n/messages?locale=pt-BR</code> — returns
+          <code>locale</code>, <code>dir</code>, and <code>messages</code> JSON. Part of this portal only; not shared with other sandboxes.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="i18n-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">i18n workflow</p>
+          <h2 id="workflow-heading">Locale → strings → RTL</h2>
+          <p class="section-subtitle">
+            Switch locale in the lab, assert translated copy and Intl formats, then validate
+            <code>dir</code> and API bundles for RTL locales.
+          </p>
+        </div>
+
+        <div class="i18n-workflow-panel" data-testid="workflow-panel">
+          <div class="i18n-flow-grid">
+            <article class="i18n-flow-card" data-testid="flow-step-1">
+              <span class="i18n-flow-step">1</span>
+              <h3>Switch locale</h3>
+              <p>Select from <code>locale-select</code> — persists to <code>sandbox-i18n-locale</code>.</p>
+              <p class="i18n-flow-response">UI strings, formats, and <code>dir</code> update on <code>&lt;html&gt;</code>.</p>
+            </article>
+            <article class="i18n-flow-card" data-testid="flow-step-2">
+              <span class="i18n-flow-step">2</span>
+              <h3>Assert strings</h3>
+              <p>Check <code>data-i18n</code> elements, plural rules, and form labels per locale.</p>
+              <p class="i18n-flow-response">Use stable <code>data-testid</code> anchors — greeting, CTA, plural text.</p>
+            </article>
+            <article class="i18n-flow-card" data-testid="flow-step-3">
+              <span class="i18n-flow-step">3</span>
+              <h3>RTL + API</h3>
+              <p>Switch to <code>ar</code> — assert <code>dir="rtl"</code> and mirrored layout.</p>
+              <p class="i18n-flow-response">Fetch <code>GET /api/i18n/messages</code> and validate bundle JSON.</p>
+            </article>
+          </div>
+          <div class="i18n-chip-grid">
+            <div class="i18n-chip" data-testid="chip-messages"><strong>Messages</strong><span>GET /api/i18n/messages</span></div>
+            <div class="i18n-chip" data-testid="chip-locale"><strong>Storage</strong><span>sandbox-i18n-locale</span></div>
+            <div class="i18n-chip" data-testid="chip-lab"><strong>Lab</strong><span>/i18n/lab.html</span></div>
+            <div class="i18n-chip" data-testid="chip-rtl"><strong>RTL</strong><span>ar · dir=rtl</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="locales" class="features features--compact" aria-labelledby="locales-heading" data-testid="i18n-locales-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Supported locales</p>
+          <h2 id="locales-heading">Languages in the lab</h2>
+          <p class="section-subtitle">Each locale updates UI strings, Intl formats, and <code>dir</code> on <code>&lt;html&gt;</code>.</p>
+        </div>
+
+        <div class="i18n-locale-compare" data-testid="i18n-locale-compare">
+          <article class="i18n-locale-card i18n-locale-card--ltr" data-testid="locale-compare-en">
+            <div class="i18n-locale-card-head">
+              <span class="i18n-locale-badge">LTR</span>
+              <code class="i18n-locale-endpoint">en · USD</code>
+            </div>
+            <pre>Hello, Demo User!
+dir="ltr"
+$1,234.56</pre>
+            <p class="i18n-locale-desc">Default English — left-to-right layout and US number formats.</p>
+          </article>
+          <span class="i18n-locale-vs" aria-hidden="true">↔</span>
+          <article class="i18n-locale-card i18n-locale-card--rtl" data-testid="locale-compare-ar">
+            <div class="i18n-locale-card-head">
+              <span class="i18n-locale-badge i18n-locale-badge--rtl">RTL</span>
+              <code class="i18n-locale-endpoint">ar · SAR</code>
+            </div>
+            <pre>مرحبًا، مستخدم تجريبي!
+dir="rtl"
+١٬٢٣٤٫٥٦ ر.س.</pre>
+            <p class="i18n-locale-desc">Arabic — right-to-left <code>dir</code> and mirrored UI flow.</p>
+          </article>
+        </div>
+
+        <div class="locale-grid">
+          <div class="locale-chip" data-testid="locale-en">
+            <span class="locale-chip-head"><span class="flag" aria-hidden="true">🇺🇸</span><span class="locale-chip-label">English</span></span>
+            <code class="locale-chip-code">en</code>
+          </div>
+          <div class="locale-chip" data-testid="locale-pt-BR">
+            <span class="locale-chip-head"><span class="flag" aria-hidden="true">🇧🇷</span><span class="locale-chip-label">Português</span></span>
+            <code class="locale-chip-code">pt-BR</code>
+          </div>
+          <div class="locale-chip" data-testid="locale-es">
+            <span class="locale-chip-head"><span class="flag" aria-hidden="true">🇪🇸</span><span class="locale-chip-label">Español</span></span>
+            <code class="locale-chip-code">es</code>
+          </div>
+          <div class="locale-chip locale-chip--rtl" data-testid="locale-ar">
+            <span class="locale-chip-head"><span class="flag" aria-hidden="true">🇸🇦</span><span class="locale-chip-label">العربية</span></span>
+            <span class="locale-chip-meta"><code class="locale-chip-code">ar</code><span class="locale-chip-badge">RTL</span></span>
+          </div>
+          <div class="locale-chip" data-testid="locale-ja">
+            <span class="locale-chip-head"><span class="flag" aria-hidden="true">🇯🇵</span><span class="locale-chip-label">日本語</span></span>
+            <code class="locale-chip-code">ja</code>
+          </div>
+          <div class="locale-chip" data-testid="locale-de">
+            <span class="locale-chip-head"><span class="flag" aria-hidden="true">🇩🇪</span><span class="locale-chip-label">Deutsch</span></span>
+            <code class="locale-chip-code">de</code>
+          </div>
+        </div>
+        <p class="pages-note locale-currencies-note" data-testid="locale-formats-note">
+          Currency per locale: USD · BRL · EUR · SAR · JPY · EUR — formatted via <code>Intl.NumberFormat</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="sections" class="features features--compact" aria-labelledby="sections-heading" data-testid="i18n-sections-catalog">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Lab sections</p>
+          <h2 id="sections-heading">What you'll test in the lab</h2>
+          <p class="section-subtitle">Seven interactive areas — each exposes stable <code>data-testid</code> selectors for automation.</p>
+        </div>
+        <div class="i18n-section-catalog">
+          <a href="/i18n/lab.html" class="i18n-section-card i18n-section-card--link" data-testid="section-headings">
+            <h4>Headings &amp; CTA</h4>
+            <p><code>data-i18n</code> on title, subtitle, greeting, button</p>
+            <span class="i18n-testid-hint">greeting-text · cta-button</span>
+            <span class="section-link">Open in lab →</span>
+          </a>
+          <a href="/i18n/lab.html" class="i18n-section-card i18n-section-card--link" data-testid="section-plural">
+            <h4>Pluralization</h4>
+            <p>Zero / one / other rules — <code>plural-minus</code> / <code>plural-plus</code></p>
+            <span class="i18n-testid-hint">plural-text · plural-count</span>
+            <span class="section-link">Open in lab →</span>
+          </a>
+          <a href="/i18n/lab.html" class="i18n-section-card i18n-section-card--link" data-testid="section-formats">
+            <h4>Intl formats</h4>
+            <p>Date, currency, and number grouping per locale</p>
+            <span class="i18n-testid-hint">formatted-date · formatted-currency</span>
+            <span class="section-link">Open in lab →</span>
+          </a>
+          <a href="/i18n/lab.html" class="i18n-section-card i18n-section-card--link" data-testid="section-form">
+            <h4>Form labels</h4>
+            <p>Translated labels, placeholders, submit, success message</p>
+            <span class="i18n-testid-hint">i18n-form · i18n-form-submit</span>
+            <span class="section-link">Open in lab →</span>
+          </a>
+          <a href="/i18n/lab.html" class="i18n-section-card i18n-section-card--link" data-testid="section-nav">
+            <h4>Navigation strings</h4>
+            <p>Simulated nav links update with locale switch</p>
+            <span class="i18n-testid-hint">nav-home · nav-settings</span>
+            <span class="section-link">Open in lab →</span>
+          </a>
+          <a href="/i18n/lab.html" class="i18n-section-card i18n-section-card--link" data-testid="section-missing">
+            <h4>Missing translation</h4>
+            <p>Fallback key behavior for incomplete bundles</p>
+            <span class="i18n-testid-hint">missing-key-text</span>
+            <span class="section-link">Open in lab →</span>
+          </a>
+          <a href="/i18n/lab.html" class="i18n-section-card i18n-section-card--link" data-testid="section-api">
+            <h4>API messages</h4>
+            <p>Fetch <code>/api/i18n/messages</code> and display JSON</p>
+            <span class="i18n-testid-hint">fetch-api-btn · api-i18n-result</span>
+            <span class="section-link">Open in lab →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="i18n-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">i18n portal endpoints</h2>
+          <p class="section-subtitle">
+            Message bundles and lab UI — try them in the <a href="/i18n/lab.html">lab</a> or from your test runner.
+          </p>
+        </div>
+        <div class="i18n-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-messages">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/i18n/messages</span>
+            </div>
+            <p>Default locale bundle — returns <code>locale</code>, <code>dir</code>, and <code>messages</code> JSON.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-messages-locale">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/i18n/messages?locale=</span>
+            </div>
+            <p>Locale-specific bundle — e.g. <code>?locale=pt-BR</code> or <code>?locale=ar</code> for RTL.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/i18n/lab.html</span>
+            </div>
+            <p>Interactive lab — locale selector, <code>data-i18n</code> strings, pluralization, and API fetch.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-storage">
+            <div>
+              <span class="endpoint-method method-doc">KEY</span>
+              <span class="endpoint-path">sandbox-i18n-locale</span>
+            </div>
+            <p><code>localStorage</code> key — locale choice persists across lab reloads.</p>
+          </article>
+        </div>
+        <p class="i18n-formats-note i18n-formats-note--center">
+          Interactive UI: <strong><a href="/i18n/lab.html">/i18n/lab.html</a></strong> —
+          switch locales and assert strings before wiring API contract tests.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="i18n-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Suggested i18n training path</p>
+          <h2 id="journey-heading">From default EN to RTL + API</h2>
+          <p class="section-subtitle">Walk every locale scenario in the lab, then lock assertions into your test suite.</p>
+        </div>
+        <div class="i18n-journey-steps" data-testid="i18n-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/i18n/lab.html">Default EN</a></h4>
+            <p>Assert English greeting &amp; LTR badge</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Switch pt-BR</h4>
+            <p>Assert translated UI · BRL currency</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Plural +/-</h4>
+            <p>Test zero / one / other copy</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Switch ar</h4>
+            <p>Assert <code>dir="rtl"</code> on html</p>
+          </article>
+          <article class="journey-step" data-testid="journey-5">
+            <span class="journey-step-num">5</span>
+            <h4>Form submit</h4>
+            <p>Localized success message</p>
+          </article>
+          <article class="journey-step" data-testid="journey-6">
+            <span class="journey-step-num">6</span>
+            <h4>API fetch</h4>
+            <p>Validate message bundle JSON</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/i18n/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Start in the lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="i18n-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Automation snippets</p>
+          <h2 id="snippets-heading">Example test code</h2>
+          <p class="section-subtitle">Use <code>locale-select</code> in UI tests; hit the API for backend contract checks.</p>
+        </div>
+
+        <div class="i18n-snippet-grid">
+          <article class="snippet-card" data-testid="example-cypress">
+            <div class="snippet-card-header">Cypress — locale switch</div>
+            <pre>cy.visit('/i18n/lab.html')
+cy.get('[data-testid=locale-select]').select('pt-BR')
+cy.get('[data-testid=greeting-text]')
+  .should('contain', 'Olá')
+cy.get('[data-testid=dir-badge]').should('contain', 'LTR')
+
+cy.get('[data-testid=locale-select]').select('ar')
+cy.get('html').should('have.attr', 'dir', 'rtl')
+cy.get('[data-testid=greeting-text]')
+  .should('contain', 'مرحبًا')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright — Intl formats</div>
+            <pre>await page.goto('/i18n/lab.html')
+await page.getByTestId('locale-select').selectOption('de')
+await expect(page.getByTestId('greeting-text'))
+  .toContainText('Hallo')
+
+await page.getByTestId('locale-select').selectOption('ja')
+await expect(page.getByTestId('formatted-currency'))
+  .toContainText('¥')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-api">
+            <div class="snippet-card-header">API (pytest)</div>
+            <pre>def test_i18n_messages(client):
+    r = client.get("/api/i18n/messages", params={"locale": "pt-BR"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["locale"] == "pt-BR"
+    assert body["dir"] == "ltr"
+    assert "lab.greeting" in body["messages"]</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="i18n-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Locale persists across reloads</h2>
+          <p>Key <code>sandbox-i18n-locale</code> in <code>localStorage</code> — reload the lab and your selection is remembered.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/i18n/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="i18n-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">i18n</span>
+        <span>TestFlow i18n</span>
+      </div>
+      <p class="landing-footer-meta">
+        Messages: <code>GET /api/i18n/messages</code> · Lab: <code>/i18n/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/i18n/lab.html">Open lab</a>
+        <a href="/api/i18n/messages?locale=en">API messages (en)</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

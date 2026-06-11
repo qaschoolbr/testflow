@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="Pytest API test playground illustration">
+  <defs>
+    <linearGradient id="py-bg-l" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#009fe3" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#e0f2fe" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#py-bg-l)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="44" y="52" fill="#0369a1" font-family="ui-monospace,monospace" font-size="11">Pytest test lab &#183; /pytest/lab.html</text>
+  <rect x="56" y="72" width="160" height="120" rx="10" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="72" y="96" fill="#0369a1" font-family="system-ui,sans-serif" font-size="10" font-weight="700">test_users.py</text>
+  <text x="72" y="114" fill="#0284c7" font-family="ui-monospace,monospace" font-size="8">def test_list_users(client):</text>
+  <text x="72" y="132" fill="#0ea5e9" font-family="ui-monospace,monospace" font-size="8">  r = client.get(&quot;/api/users&quot;)</text>
+  <text x="72" y="150" fill="#0ea5e9" font-family="ui-monospace,monospace" font-size="8">  assert r.status_code == 200</text>
+  <rect x="264" y="72" width="160" height="120" rx="10" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="280" y="96" fill="#0369a1" font-family="system-ui,sans-serif" font-size="10" font-weight="700">API response</text>
+  <text x="280" y="118" fill="#15803d" font-family="ui-monospace,monospace" font-size="8">GET /api/users &#8594; 200</text>
+  <rect x="148" y="208" width="184" height="88" rx="10" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="164" y="232" fill="#0369a1" font-family="ui-monospace,monospace" font-size="9">Test log</text>
+  <text x="164" y="252" fill="#0284c7" font-family="ui-monospace,monospace" font-size="8">&#10003; All assertions passed</text>
+  <rect x="56" y="308" width="368" height="28" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+  <text x="72" y="326" fill="#0369a1" font-family="ui-monospace,monospace" font-size="8">13 lessons &#183; httpx + pytest &#183; /api/pytest/lessons</text>
+</svg>

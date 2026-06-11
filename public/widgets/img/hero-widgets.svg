@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="Widget catalog with form inputs, modal overlay, and data table">
+  <defs>
+    <linearGradient id="wg-bg" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64748b" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0ea5e9" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="wg-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#94a3b8"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#wg-bg)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="44" y="52" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">Widget catalog &#183; /widgets/</text>
+  <rect x="44" y="68" width="180" height="120" rx="8" fill="#1e293b" stroke="#64748b"/>
+  <text x="58" y="88" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Login form</text>
+  <rect x="58" y="98" width="152" height="16" rx="4" fill="#334155" stroke="#475569"/>
+  <rect x="58" y="122" width="152" height="16" rx="4" fill="#334155" stroke="#475569"/>
+  <rect x="58" y="150" width="80" height="20" rx="5" fill="url(#wg-accent)"/>
+  <text x="78" y="164" fill="#fff" font-family="system-ui,sans-serif" font-size="8" font-weight="600">Sign in</text>
+  <rect x="240" y="68" width="196" height="120" rx="8" fill="#1e293b" stroke="#64748b"/>
+  <text x="254" y="88" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Modal overlay</text>
+  <rect x="280" y="98" width="116" height="72" rx="6" fill="#0f172a" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="294" y="118" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="8">Confirm action?</text>
+  <rect x="294" y="132" width="42" height="14" rx="3" fill="#0ea5e9"/>
+  <rect x="342" y="132" width="42" height="14" rx="3" fill="#334155"/>
+  <rect x="44" y="204" width="392" height="96" rx="8" fill="#1e293b" stroke="#64748b"/>
+  <text x="58" y="224" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Table + pagination</text>
+  <rect x="58" y="234" width="60" height="10" rx="2" fill="#334155"/>
+  <rect x="130" y="234" width="90" height="10" rx="2" fill="#334155"/>
+  <rect x="232" y="234" width="70" height="10" rx="2" fill="#334155"/>
+  <rect x="314" y="234" width="50" height="10" rx="2" fill="#334155"/>
+  <rect x="58" y="252" width="364" height="10" rx="2" fill="#293548"/>
+  <rect x="58" y="268" width="364" height="10" rx="2" fill="#293548"/>
+  <rect x="58" y="284" width="364" height="10" rx="2" fill="#293548"/>
+  <rect x="88" y="308" width="304" height="28" rx="6" fill="#0c1220" stroke="#475569"/>
+  <text x="104" y="326" fill="#86efac" font-family="ui-monospace,monospace" font-size="9">&#10003; data-testid on every interactive element</text>
+</svg>

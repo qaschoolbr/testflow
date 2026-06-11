@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — TestFlow Web</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+  <link rel="stylesheet" href="/web/css/auth.css" />
+</head>
+<body data-page="login" class="web-login-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="web-login-bg" aria-hidden="true">
+    <div class="web-login-glow web-login-glow--1"></div>
+    <div class="web-login-glow web-login-glow--2"></div>
+    <div class="web-login-grid"></div>
+  </div>
+
+  <div class="web-auth-page" id="main-content">
+    <header class="web-login-header">
+      <a href="/web/" class="portal-back-link" data-testid="nav-back-web" aria-label="Back to Web home">←</a>
+      <a href="/web/" class="web-login-brand" data-testid="web-login-brand" aria-label="TestFlow Web portal">
+        <span class="web-login-logo-mark" aria-hidden="true">Web</span>
+        TestFlow Web
+      </a>
+    </header>
+
+    <div class="web-auth-card" data-testid="login-card">
+      <div class="web-login-titlebar" aria-hidden="true">
+        <span class="web-login-dot"></span>
+        <span class="web-login-dot"></span>
+        <span class="web-login-dot"></span>
+        <span class="web-login-titlebar-label">Sign in</span>
+        <span class="web-login-titlebar-tag">E2E</span>
+      </div>
+
+      <div class="web-login-body">
+        <div class="web-login-intro">
+          <div class="web-login-avatar" aria-hidden="true">Web</div>
+          <h1>Welcome back</h1>
+          <p class="subtitle">Sign in to continue to TestFlow Web</p>
+        </div>
+
+        <div class="web-login-hint" data-testid="login-hint">
+          <span class="web-login-hint-label">Demo credentials</span>
+          <code>demo@automation.io</code>
+          <span class="web-login-hint-sep">/</span>
+          <code>Demo123!</code>
+        </div>
+
+        <form id="login-form" data-testid="login-form" novalidate>
+          <div class="web-field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" data-testid="login-email"
+                   placeholder="demo@automation.io" autocomplete="username" required
+                   aria-describedby="login-email-error" />
+            <span id="login-email-error" class="field-error" data-testid="login-email-error" role="alert" hidden></span>
+          </div>
+          <div class="web-field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" data-testid="login-password"
+                   placeholder="Demo123!" autocomplete="current-password" required
+                   aria-describedby="login-password-error" />
+            <span id="login-password-error" class="field-error" data-testid="login-password-error" role="alert" hidden></span>
+          </div>
+
+          <div class="web-login-options">
+            <div class="web-login-api-row">
+              <div class="web-login-api-copy">
+                <strong>Use real API endpoint</strong>
+                <span>POST /api/auth/login</span>
+              </div>
+              <label class="web-switch">
+                <input type="checkbox" id="login-use-api" data-testid="login-use-api" aria-label="Use real API endpoint" />
+                <span class="web-switch-slider"></span>
+              </label>
+            </div>
+            <label class="web-login-remember">
+              <input type="checkbox" id="login-remember" data-testid="login-remember" />
+              Remember me
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary web-login-submit" data-testid="login-submit">Sign in</button>
+        </form>
+
+        <div id="login-result" role="status" aria-live="polite" data-testid="login-result"></div>
+
+        <p class="web-auth-footer">
+          No account? <a href="/web/register.html" data-testid="link-register">Register</a>
+          · <a href="/web/" data-testid="link-home">Back to portal</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="web-login-meta" data-testid="login-session-hint">
+      Session key: <code>sandbox-auth</code>
+    </p>
+  </div>
+
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

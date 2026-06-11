@@ -1,0 +1,18 @@
+.contracts-playground-shell{min-height:100vh;background:#0a0f0a;color:#bbf7d0}
+.contracts-topbar{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;border-bottom:1px solid rgba(34,197,94,.25);background:rgba(5,15,10,.95)}
+.contracts-topbar .logo{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:#fff;font-weight:700}
+.logo-badge{width:1.5rem;height:1.5rem;border-radius:6px;background:linear-gradient(135deg,#22c55e,#15803d);display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:800;color:#fff}
+.contracts-topbar nav{display:flex;gap:1rem}.contracts-topbar nav a{color:#86efac;text-decoration:none;font-size:.85rem}
+.contracts-meta-bar{padding:.5rem 1rem;background:rgba(34,197,94,.1);border-bottom:1px solid rgba(34,197,94,.2);font-size:.75rem;color:#86efac}
+.contracts-body{display:grid;grid-template-columns:280px 1fr 1fr;min-height:calc(100vh - 84px)}
+@media(max-width:1100px){.contracts-body{grid-template-columns:1fr}}
+.contracts-sidebar{padding:1rem;border-right:1px solid rgba(34,197,94,.15);background:rgba(5,15,10,.6)}
+.sidebar-title{font-size:.75rem;text-transform:uppercase;color:#64748b;margin:0 0 .75rem}
+.sidebar-divider{border:none;border-top:1px solid rgba(34,197,94,.2);margin:1rem 0}
+.contracts-sidebar label{display:block;margin-bottom:.75rem;font-size:.78rem;color:#86efac}
+.contracts-sidebar input{width:100%;margin-top:.25rem;padding:.45rem;border-radius:6px;border:1px solid rgba(34,197,94,.25);background:#0a150f;color:#fff;font-size:.82rem}
+.contracts-sidebar .btn{width:100%;margin-top:.35rem}
+.query-status{display:block;margin-top:.75rem;font-size:.75rem;color:#64748b}
+.contracts-panel{display:flex;flex-direction:column;border-right:1px solid rgba(34,197,94,.15)}
+.contracts-panel-header{padding:.55rem 1rem;font-size:.7rem;text-transform:uppercase;color:#64748b;border-bottom:1px solid rgba(34,197,94,.1)}
+.contracts-output{flex:1;margin:0;padding:1rem;font-family:ui-monospace,monospace;font-size:.75rem;overflow:auto;white-space:pre-wrap;color:#bbf7d0;background:#0a0f0a}

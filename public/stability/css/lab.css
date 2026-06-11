@@ -1,0 +1,323 @@
+.stability-lab-page .landing-nav-current {
+  font-size: 0.85rem;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+[data-theme="light"] .stability-lab-page .landing-nav-current {
+  color: #b45309;
+}
+
+.stability-lab-main {
+  padding-block: 2.5rem 2.5rem;
+}
+
+.stability-lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.stability-lab-toolbar-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+}
+
+.stability-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.stability-stat strong {
+  font-size: 0.95rem;
+  color: #fbbf24;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="light"] .stability-stat strong {
+  color: #b45309;
+}
+
+.stability-locator-pill {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(245, 158, 11, 0.08);
+  color: #fcd34d;
+}
+
+.stability-locator-pill code {
+  font-size: 0.68rem;
+  color: #fbbf24;
+}
+
+[data-theme="light"] .stability-locator-pill {
+  color: #92400e;
+}
+
+[data-theme="light"] .stability-locator-pill code {
+  color: #b45309;
+}
+
+.stability-lab-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stability-banner {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  font-size: 0.82rem;
+  color: #fcd34d;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.stability-banner code {
+  color: #fbbf24;
+}
+
+[data-theme="light"] .stability-banner {
+  color: #92400e;
+  background: rgba(217, 119, 6, 0.08);
+}
+
+[data-theme="light"] .stability-banner code {
+  color: #b45309;
+}
+
+.stability-lab-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .stability-lab-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stability-sidebar {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 5rem;
+}
+
+.stability-sidebar-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.stability-scenario-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.stability-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.stability-nav-btn:hover {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.stability-nav-btn.is-active {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.stability-nav-btn strong {
+  font-size: 0.78rem;
+  color: #fbbf24;
+}
+
+[data-theme="light"] .stability-nav-btn strong {
+  color: #b45309;
+}
+
+.stability-nav-btn span {
+  font-family: ui-monospace, monospace;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.stability-sidebar-tip {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.stability-sidebar-tip-heading {
+  margin: 0 0 0.4rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.stability-sidebar-tip-text {
+  margin: 0 0 0.45rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.stability-sidebar-testid {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+  font-size: 0.65rem;
+  color: #fbbf24;
+  word-break: break-all;
+}
+
+[data-theme="light"] .stability-sidebar-testid {
+  color: #d97706;
+}
+
+.stability-lab-content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.flaky-section {
+  margin-bottom: 1rem;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  scroll-margin-top: 6rem;
+}
+
+[data-theme="light"] .flaky-section {
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.06);
+}
+
+.flaky-section.is-active {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.flaky-section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: rgba(245, 158, 11, 0.08);
+  border-bottom: 1px solid var(--border);
+}
+
+.flaky-section-num {
+  flex-shrink: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f59e0b;
+  padding-top: 0.15rem;
+}
+
+[data-theme="light"] .flaky-section-num {
+  color: #b45309;
+}
+
+.flaky-section-header h2 {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+  color: #fde68a;
+}
+
+[data-theme="light"] .flaky-section-header h2 {
+  color: #92400e;
+}
+
+.flaky-section-header p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.flaky-section-header code {
+  font-size: 0.72rem;
+  color: #fbbf24;
+}
+
+[data-theme="light"] .flaky-section-header code {
+  color: #b45309;
+}
+
+.flaky-section-body {
+  position: relative;
+  min-height: 5rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.flaky-section-body--overlay {
+  min-height: 6.5rem;
+}
+
+.flaky-stage {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.flaky-result,
+.flaky-counter,
+.flaky-hint {
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  min-height: 1.2rem;
+  color: var(--text-muted);
+}
+
+.flaky-hint strong {
+  color: #86efac;
+}
+
+[data-theme="light"] .flaky-hint strong {
+  color: #15803d;
+}

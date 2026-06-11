@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="advanced">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="site-sidebar" data-testid="site-sidebar">
+      <div class="site-sidebar-brand">
+        <a href="/web/dashboard.html" data-testid="sidebar-logo">TestFlow</a>
+        <span>Automation practice app</span>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <span class="site-nav-section">Main</span>
+        <a href="/web/dashboard.html" data-nav="dashboard" data-testid="nav-dashboard">Dashboard</a>
+        <a href="/web/team.html" data-nav="team" data-testid="nav-team">Team</a>
+        <a href="/web/settings.html" data-nav="settings" data-testid="nav-settings">Settings</a>
+        <span class="site-nav-section">Lab</span>
+        <a href="/web/widgets.html" data-nav="widgets" data-testid="nav-widgets">Classic Widgets</a>
+        <a href="/web/components.html" data-nav="components" data-testid="nav-components">Components</a>
+        <a href="/web/activity.html" data-nav="activity" data-testid="nav-activity">Activity</a>
+        <a href="/web/advanced.html" data-nav="advanced" data-testid="nav-advanced">Advanced</a>
+        <a href="/web/wizard.html" data-nav="wizard" data-testid="nav-wizard">Wizard</a>
+        <a href="/web/states.html" data-nav="states" data-testid="nav-states">UI States</a>
+      </nav>
+      <div class="site-sidebar-foot">
+        <a href="/web/" class="site-sidebar-back" data-testid="nav-web-home">← Web home</a>
+        <a href="/" class="site-sidebar-back" data-testid="nav-catalog">← QA hub</a>
+      </div>
+    </aside>
+    <div class="site-main">
+      <header class="site-topbar" data-testid="site-topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-testid="breadcrumb">
+          <a href="/web/dashboard.html">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Advanced</span>
+        </nav>
+        <div class="site-topbar-user">
+          Signed in as <strong data-testid="topbar-user-name">User</strong>
+          · <a href="#" id="nav-logout" data-testid="nav-logout">Log out</a>
+        </div>
+      </header>
+      <main id="main-content" class="site-content" data-testid="page-advanced">
+        <div class="page-header-block">
+          <h1>Advanced scenarios</h1>
+          <p class="hint">Same-origin iframe below. Cross-origin YouTube iframes are on the <a href="/web/widgets.html" style="color:var(--primary);">Classic Widgets</a> page.</p>
+        </div>
+
+        <section data-testid="section-shadow">
+          <h2 style="font-size:1rem;margin:0 0 0.75rem;">Shadow DOM</h2>
+          <div id="shadow-host" data-testid="shadow-host"></div>
+        </section>
+
+        <section style="margin-top:1.25rem;" data-testid="section-iframe">
+          <h2 style="font-size:1rem;margin:0 0 0.75rem;">iframe</h2>
+          <iframe
+            id="demo-iframe"
+            title="Demo iframe"
+            data-testid="demo-iframe"
+            src="/web/iframe.html"
+            style="width:100%;max-width:360px;height:100px;border:1px solid var(--border);border-radius:8px;background:var(--bg);"
+          ></iframe>
+          <div id="iframe-result" data-testid="iframe-result" style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);"></div>
+        </section>
+
+        <section style="margin-top:1.25rem;" data-testid="section-external">
+          <h2 style="font-size:1rem;margin:0 0 0.75rem;">External link</h2>
+          <a href="https://example.com" target="_blank" rel="noopener" data-testid="external-link">Open example.com (new tab)</a>
+        </section>
+
+        <div class="page-actions">
+          <a href="/web/activity.html" class="btn btn-secondary" data-testid="page-back-btn">← Activity</a>
+          <a href="/web/dashboard.html" class="btn btn-primary" data-testid="page-finish-btn">Back to Dashboard</a>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="toast-container" aria-live="polite"></div>
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

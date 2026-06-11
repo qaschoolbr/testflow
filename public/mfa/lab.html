@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFA Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/mfa/css/landing.css" />
+  <link rel="stylesheet" href="/mfa/css/lab.css" />
+</head>
+<body data-page="mfa-lab" class="landing-page mfa-portal mfa-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="mfa-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/mfa/" class="portal-back-link" data-testid="nav-back-mfa" aria-label="Back to MFA portal">←</a>
+        <a href="/mfa/" class="logo" data-testid="mfa-logo">
+          <span class="logo-mark" aria-hidden="true">2F</span>
+          TestFlow MFA
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow MFA lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">MFA lab</span>
+        <a href="/api/mfa/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="mfa-lab-main">
+    <div class="mfa-lab-toolbar" data-testid="lab-toolbar">
+      <div class="mfa-lab-toolbar-stats">
+        <div class="mfa-stat" data-testid="stat-algorithm">
+          <strong>SHA1</strong>
+          <span>algorithm</span>
+        </div>
+        <div class="mfa-stat" data-testid="stat-digits">
+          <strong data-testid="stat-digits-value">6</strong>
+          <span>digits</span>
+        </div>
+        <div class="mfa-stat" data-testid="stat-period">
+          <strong data-testid="stat-period-value">30s</strong>
+          <span>window</span>
+        </div>
+        <span class="mfa-totp-badge mfa-totp-badge--idle" data-testid="totp-countdown" aria-live="polite">
+          TOTP: —
+        </span>
+      </div>
+      <div class="mfa-lab-toolbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-testid="reset-lab-btn">Reset flow</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-testid="reset-state-btn">Reset API state</button>
+      </div>
+    </div>
+
+    <p class="mfa-meta-bar" data-testid="meta-bar">Loading portal metadata…</p>
+
+    <div class="mfa-lab-layout">
+      <section class="mfa-login-panel" data-testid="mfa-login-card" aria-label="Two-step login">
+        <div class="mfa-step-flow" data-testid="step-flow" aria-label="Login progress">
+          <div class="mfa-step-flow-item is-active" data-testid="flow-step-1">
+            <span class="mfa-step-flow-num">1</span>
+            <span class="mfa-step-flow-label">Credentials</span>
+          </div>
+          <div class="mfa-step-flow-line" aria-hidden="true"></div>
+          <div class="mfa-step-flow-item" data-testid="flow-step-2">
+            <span class="mfa-step-flow-num">2</span>
+            <span class="mfa-step-flow-label">TOTP code</span>
+          </div>
+          <div class="mfa-step-flow-line" aria-hidden="true"></div>
+          <div class="mfa-step-flow-item" data-testid="flow-step-3">
+            <span class="mfa-step-flow-num">3</span>
+            <span class="mfa-step-flow-label">Token</span>
+          </div>
+        </div>
+
+        <div class="mfa-login-window">
+          <div class="mfa-login-titlebar">
+            <span class="mfa-login-dot"></span>
+            <span class="mfa-login-dot"></span>
+            <span class="mfa-login-dot"></span>
+            <span class="mfa-login-title">Two-step login</span>
+            <span class="mfa-login-lang">TOTP</span>
+          </div>
+
+          <div class="mfa-login-body">
+            <form class="mfa-step-panel is-active" data-testid="mfa-login-form" data-step-panel="1" onsubmit="return false">
+              <h2 class="mfa-panel-heading">Step 1 — Credentials</h2>
+              <p class="mfa-panel-lead">Submit demo user credentials to receive an MFA challenge.</p>
+              <label class="mfa-field">
+                <span>Email</span>
+                <input type="email" data-testid="mfa-email" value="mfa@automation.io" autocomplete="username" />
+              </label>
+              <label class="mfa-field">
+                <span>Password</span>
+                <input type="password" data-testid="mfa-password" value="MfaDemo123!" autocomplete="current-password" />
+              </label>
+              <button type="button" class="btn btn-primary" data-testid="mfa-step1-btn">Continue to MFA</button>
+            </form>
+
+            <div class="mfa-step-panel hidden" data-testid="mfa-step2" data-step-panel="2">
+              <h2 class="mfa-panel-heading">Step 2 — Authenticator code</h2>
+              <p class="mfa-panel-lead" data-testid="mfa-challenge-msg">Enter the 6-digit code from your authenticator app.</p>
+              <label class="mfa-field mfa-field--totp">
+                <span>TOTP code</span>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  pattern="[0-9]{6}"
+                  data-testid="mfa-code-input"
+                  placeholder="000000"
+                  aria-label="TOTP code"
+                  autocomplete="one-time-code"
+                />
+              </label>
+              <div class="mfa-step2-actions">
+                <button type="button" class="btn btn-primary" data-testid="mfa-step2-btn">Verify &amp; login</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-testid="fill-code-btn">Fill test code</button>
+              </div>
+            </div>
+
+            <div class="mfa-step-panel hidden" data-testid="mfa-success-panel" data-step-panel="3">
+              <h2 class="mfa-panel-heading mfa-panel-heading--success">Login complete</h2>
+              <p class="mfa-panel-lead">MFA verified — session token issued by the simulator.</p>
+              <div class="mfa-success-card" data-testid="mfa-success-card">
+                <span class="mfa-success-label">Token</span>
+                <code data-testid="mfa-token-display">—</code>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-testid="restart-flow-btn">Start new login</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="mfa-status" data-testid="mfa-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="mfa-inspector" aria-label="MFA test helpers">
+        <div class="mfa-inspector-card" data-testid="mfa-dev-tools">
+          <h3 class="mfa-inspector-heading">Test helpers</h3>
+          <p class="mfa-hint">Fetch the current valid TOTP from the sandbox API — test-only endpoint.</p>
+          <div class="mfa-inspector-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-testid="fetch-code-btn">Fetch test code</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-testid="copy-output-btn">Copy JSON</button>
+          </div>
+        </div>
+
+        <div class="mfa-inspector-card">
+          <h3 class="mfa-inspector-heading">Demo secret</h3>
+          <code class="mfa-secret-display" data-testid="demo-secret">JBSWY3DPEHPK3PXP</code>
+          <p class="mfa-hint">Use with <code>otplib</code> or Google Authenticator for manual testing.</p>
+        </div>
+
+        <div class="mfa-inspector-card mfa-inspector-card--output">
+          <h3 class="mfa-inspector-heading">API response</h3>
+          <pre class="mfa-output" data-testid="mfa-output">—</pre>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="mfa-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">2F</span>
+        TestFlow MFA
+      </div>
+      <p class="landing-footer-meta">
+        Login: <code>POST /api/mfa/login</code> · Lab: <code>/mfa/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/mfa/">MFA portal</a>
+        <a href="/api/mfa/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/mfa/js/lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow API — REST Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/api/css/landing.css" />
+</head>
+<body data-page="api-landing" class="landing-page api-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="api-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/api/" class="logo" data-testid="api-logo">
+          <span class="logo-mark" aria-hidden="true">API</span>
+          TestFlow API
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow API navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#endpoints" data-testid="nav-endpoints">Endpoints</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="#snippets" data-testid="nav-snippets">Snippets</a>
+        <a href="/api/lab.html" data-testid="nav-lab">Request lab</a>
+        <a href="/api/docs.html" class="btn btn-primary landing-nav-cta" data-testid="nav-swagger">Open Swagger</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="api-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="api-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            REST API training portal · <code>/api/</code>
+          </p>
+          <h1>Practice API automation,<br /><span class="hero-gradient-text">with OpenAPI &amp; Swagger</span></h1>
+          <p class="hero-lead">
+            Mock REST surface for auth, users CRUD, catalog orders, status-code training,
+            slow responses, and flaky retries — documented in OpenAPI 3.0 and explorable in Swagger UI.
+          </p>
+          <div class="hero-actions">
+            <a href="/api/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open request lab</a>
+            <a href="/api/docs.html" class="btn btn-secondary btn-lg" data-testid="hero-swagger-btn">Explore Swagger UI</a>
+            <a href="/api/openapi.yaml" class="btn btn-secondary btn-lg" data-testid="hero-openapi-btn" download>OpenAPI spec</a>
+          </div>
+          <div class="hero-credentials" data-testid="api-credentials">
+            <span class="hero-credentials-label">Demo login</span>
+            <code>demo@automation.io</code>
+            <span class="hero-credentials-sep">/</span>
+            <code>Demo123!</code>
+            <span class="hero-credentials-sep">→</span>
+            <code>POST /api/auth/login</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="api-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/api/img/hero-api.svg"
+              data-hero-dark="/api/img/hero-api.svg"
+              data-hero-light="/api/img/hero-api-light.svg"
+              alt="Illustration of REST API login flow with OpenAPI documentation"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--api">14 operations</div>
+            <div class="hero-preview-badge hero-preview-badge--openapi">OpenAPI 3.0</div>
+            <span class="visually-hidden" data-testid="api-json-preview">POST /api/auth/login JSON response preview</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow API highlights" data-testid="api-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-endpoints">
+          <strong>14</strong>
+          <span>Operations</span>
+        </div>
+        <div class="stat-item" data-testid="stat-tags">
+          <strong>5</strong>
+          <span>OpenAPI tags</span>
+        </div>
+        <div class="stat-item" data-testid="stat-auth">
+          <strong>Bearer</strong>
+          <span>JWT token</span>
+        </div>
+        <div class="stat-item" data-testid="stat-openapi">
+          <strong>3.0</strong>
+          <span>OpenAPI spec</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="api-frameworks-heading" data-testid="api-frameworks-section">
+      <div class="section-inner">
+        <p id="api-frameworks-heading" class="section-eyebrow">Automate this API with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-rest-assured">REST Assured</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+          <span class="framework-badge" data-testid="fw-postman">Postman / Newman</span>
+        </div>
+        <p class="api-formats-note">
+          Full contract in <code>/api/openapi.yaml</code> — discover routes via
+          <code>GET /api/meta</code> and try operations in Swagger UI.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features api-pages-map" aria-labelledby="pages-heading" data-testid="api-pages-section">
+      <div class="section-inner api-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow API</h2>
+          <p class="section-subtitle">
+            Portal docs, Swagger UI, and OpenAPI spec under <code>/api/</code> —
+            REST endpoints at <code>/api/*</code> and <code>/health</code>.
+          </p>
+        </div>
+
+        <div class="api-pages-row" data-testid="api-pages-row">
+          <a href="/api/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="api-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>API home</h3>
+            <p>Endpoint catalog, auth workflow, training path, automation snippets, and Swagger entry.</p>
+            <code class="page-path">/api/</code>
+          </a>
+          <a href="/api/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="api-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">BR</div>
+            <h3>Request lab</h3>
+            <p>Bruno-style REST client — collections, environments, variables, and response capture.</p>
+            <code class="page-path">/api/lab.html</code>
+          </a>
+          <a href="/api/docs.html" class="feature-card feature-card--link" data-testid="page-swagger">
+            <span class="api-page-tag" data-testid="pages-group-swagger">Swagger</span>
+            <div class="feature-icon feature-icon--async" aria-hidden="true">📋</div>
+            <h3>Swagger UI</h3>
+            <p>Interactive OpenAPI explorer — try request bodies, auth, and status codes live.</p>
+            <code class="page-path">/api/docs.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note api-pages-note" data-testid="api-portal-note">
+          Other sandbox portals (Redis, Kafka, OAuth, etc.) expose separate routes under their own labs — not part of this REST catalog.
+          OpenAPI spec: <a href="/api/openapi.yaml" data-testid="page-openapi" download><code>/api/openapi.yaml</code></a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="api-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Discover → authenticate → assert</h2>
+          <p class="section-subtitle">
+            Start with route discovery and smoke checks, capture a JWT, then exercise CRUD and error scenarios.
+          </p>
+        </div>
+
+        <div class="api-workflow-panel" data-testid="workflow-panel">
+          <div class="api-flow-grid">
+            <article class="api-flow-card" data-testid="flow-step-1">
+              <span class="api-flow-step">1</span>
+              <h3>Discover routes</h3>
+              <p><code>GET /api/meta</code> returns the full route catalog and docs links.</p>
+              <p class="api-flow-response">Smoke with <code>GET /health</code> before deeper tests.</p>
+            </article>
+            <article class="api-flow-card" data-testid="flow-step-2">
+              <span class="api-flow-step">2</span>
+              <h3>Authenticate</h3>
+              <p><code>POST /api/auth/login</code> with demo credentials → capture JWT token.</p>
+              <p class="api-flow-response">Use <code>Authorization: Bearer &lt;token&gt;</code> on protected routes.</p>
+            </article>
+            <article class="api-flow-card" data-testid="flow-step-3">
+              <span class="api-flow-step">3</span>
+              <h3>Assert &amp; resilience</h3>
+              <p>CRUD users, create orders, then drill <code>/api/errors/:code</code> and <code>/api/flaky</code>.</p>
+              <p class="api-flow-response">Practice timeout handling with <code>GET /api/slow</code>.</p>
+            </article>
+          </div>
+          <div class="api-chip-grid">
+            <div class="api-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/meta</span></div>
+            <div class="api-chip" data-testid="chip-login"><strong>Login</strong><span>POST /api/auth/login</span></div>
+            <div class="api-chip" data-testid="chip-swagger"><strong>Swagger</strong><span>/api/docs.html</span></div>
+            <div class="api-chip" data-testid="chip-openapi"><strong>OpenAPI</strong><span>/api/openapi.yaml</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="features features--compact" aria-labelledby="compare-heading" data-testid="api-compare-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Compare patterns</p>
+          <h2 id="compare-heading">Auth flow vs error codes</h2>
+          <p class="section-subtitle">Practice happy-path JWT auth alongside status-code and schema assertions.</p>
+        </div>
+
+        <div class="api-compare" data-testid="api-compare">
+          <article class="api-compare-card api-compare-card--auth" data-testid="compare-auth">
+            <div class="api-compare-card-head">
+              <span class="api-compare-badge">Auth flow</span>
+              <code class="api-compare-endpoint">POST /api/auth/login</code>
+            </div>
+            <pre>POST /api/auth/login
+{ "email": "demo@automation.io",
+  "password": "Demo123!" }
+→ 200 { token, user }
+→ GET /api/auth/me with Bearer</pre>
+            <p class="api-compare-desc">Capture token once, reuse across protected endpoints in your test suite.</p>
+          </article>
+          <span class="api-compare-vs" aria-hidden="true">vs</span>
+          <article class="api-compare-card api-compare-card--errors" data-testid="compare-errors">
+            <div class="api-compare-card-head">
+              <span class="api-compare-badge api-compare-badge--errors">Error codes</span>
+              <code class="api-compare-endpoint">GET /api/errors/:code</code>
+            </div>
+            <pre>GET /api/errors/422
+→ 422 Unprocessable Entity
+→ assert error body schema
+
+GET /api/errors/401
+→ practice unauthorized handling</pre>
+            <p class="api-compare-desc">Returns exact status codes — 400, 401, 403, 404, 409, 422, 429, 500.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="endpoints" class="features" aria-labelledby="endpoints-heading" data-testid="api-endpoints-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Reference</p>
+          <h2 id="endpoints-heading">TestFlow REST endpoints</h2>
+          <p class="section-subtitle">
+            Core API documented in <a href="/api/openapi.yaml">openapi.yaml</a>.
+            Try operations in <a href="/api/docs.html">Swagger UI</a> or call them from your test suite.
+          </p>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="ep-group-health">Health</h3>
+        <div class="endpoint-grid">
+          <article class="endpoint-card" data-testid="ep-health">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/health</span></div>
+            <p>Smoke check — <code>{ status: "ok" }</code></p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-meta">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/api/meta</span></div>
+            <p>API name, version, docs links, full route catalog JSON</p>
+          </article>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="ep-group-auth">Auth</h3>
+        <div class="endpoint-grid">
+          <article class="endpoint-card" data-testid="ep-login">
+            <div><span class="endpoint-method method-post">POST</span><span class="endpoint-path">/api/auth/login</span></div>
+            <p>Email/password → JWT token</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-me">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/api/auth/me</span></div>
+            <p>Current user — requires <code>Authorization: Bearer</code></p>
+          </article>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="ep-group-users">Users</h3>
+        <div class="endpoint-grid">
+          <article class="endpoint-card" data-testid="ep-users-list">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/api/users</span></div>
+            <p>List users — query: <code>role</code>, <code>active</code></p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-users-create">
+            <div><span class="endpoint-method method-post">POST</span><span class="endpoint-path">/api/users</span></div>
+            <p>Create user — 409 on duplicate email</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-users-get">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/api/users/:id</span></div>
+            <p>Get user by ID — 404 when missing</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-users-update">
+            <div><span class="endpoint-method method-put">PUT</span><span class="endpoint-path">/api/users/:id</span></div>
+            <p>Partial update — name, email, role, active</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-users-delete">
+            <div><span class="endpoint-method method-delete">DELETE</span><span class="endpoint-path">/api/users/:id</span></div>
+            <p>Delete user — 204 on success</p>
+          </article>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="ep-group-catalog">Catalog</h3>
+        <div class="endpoint-grid">
+          <article class="endpoint-card" data-testid="ep-products">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/api/products</span></div>
+            <p>Product list for order tests</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-orders">
+            <div><span class="endpoint-method method-post">POST</span><span class="endpoint-path">/api/orders</span></div>
+            <p>Create order — validates productId &amp; quantity</p>
+          </article>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="ep-group-training">Training scenarios</h3>
+        <div class="endpoint-grid">
+          <article class="endpoint-card" data-testid="ep-slow">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/api/slow</span></div>
+            <p>Fixed 2s delay — timeouts &amp; waits</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-errors">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/api/errors/:code</span></div>
+            <p>Returns exact status: 400, 401, 403, 404, 409, 422, 429, 500…</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-flaky">
+            <div><span class="endpoint-method method-get">GET</span><span class="endpoint-path">/api/flaky</span></div>
+            <p>~30% random 500 — tune with <code>?failRate=0.5</code></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="api-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Portal entry points</h2>
+          <p class="section-subtitle">
+            Docs, discovery, and smoke routes — start here before the full endpoint catalog above.
+          </p>
+        </div>
+        <div class="api-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/meta</span>
+            </div>
+            <p>Route catalog JSON, version, and links to Swagger and OpenAPI spec.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-health">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/health</span>
+            </div>
+            <p>Smoke check — assert <code>{ status: "ok" }</code> before deeper tests.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-swagger">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/docs.html</span>
+            </div>
+            <p>Interactive Swagger UI — try all 14 operations with live responses.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-openapi">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/openapi.yaml</span>
+            </div>
+            <p>OpenAPI 3.0 contract — import into Postman, codegen, or contract tests.</p>
+          </article>
+        </div>
+        <p class="api-formats-note api-formats-note--center">
+          Demo login: <strong><code>demo@automation.io</code> / <code>Demo123!</code></strong> —
+          token header: <code>Authorization: Bearer &lt;token&gt;</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="api-journey-heading" data-testid="api-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="api-journey-heading">From smoke test to resilience</h2>
+          <p class="section-subtitle">Build your suite in this order — each step adds assertions and HTTP patterns.</p>
+        </div>
+        <div class="api-journey-steps" data-testid="api-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4>Health</h4>
+            <p><code>GET /health</code> — smoke check</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Meta</h4>
+            <p><code>GET /api/meta</code> — discover routes</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Login</h4>
+            <p><code>POST /api/auth/login</code> — capture token</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Me</h4>
+            <p><code>GET /api/auth/me</code> — Bearer auth</p>
+          </article>
+          <article class="journey-step" data-testid="journey-5">
+            <span class="journey-step-num">5</span>
+            <h4>List</h4>
+            <p><code>GET /api/users</code> — query filters</p>
+          </article>
+          <article class="journey-step" data-testid="journey-6">
+            <span class="journey-step-num">6</span>
+            <h4>CRUD</h4>
+            <p><code>POST → GET → PUT → DELETE /api/users/:id</code></p>
+          </article>
+          <article class="journey-step" data-testid="journey-7">
+            <span class="journey-step-num">7</span>
+            <h4>Catalog</h4>
+            <p><code>GET /api/products → POST /api/orders</code></p>
+          </article>
+          <article class="journey-step" data-testid="journey-8">
+            <span class="journey-step-num">8</span>
+            <h4>Errors</h4>
+            <p><code>GET /api/errors/422</code> — assert body schema</p>
+          </article>
+          <article class="journey-step" data-testid="journey-9">
+            <span class="journey-step-num">9</span>
+            <h4>Slow</h4>
+            <p><code>GET /api/slow</code> — timeout handling</p>
+          </article>
+          <article class="journey-step" data-testid="journey-10">
+            <span class="journey-step-num">10</span>
+            <h4>Flaky</h4>
+            <p><code>GET /api/flaky</code> — retry until 200</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/api/docs.html" class="btn btn-primary btn-lg" data-testid="api-journey-swagger-btn">Try in Swagger →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="api-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Automate from your test suite</h2>
+          <p class="section-subtitle">Copy these patterns into Playwright, pytest, or REST Assured — demo credentials work out of the box.</p>
+        </div>
+        <div class="api-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright API — login + me</div>
+            <pre>const login = await request.post('/api/auth/login', {
+  data: { email: 'demo@automation.io', password: 'Demo123!' },
+})
+const { token } = await login.json()
+
+const me = await request.get('/api/auth/me', {
+  headers: { Authorization: `Bearer ${token}` },
+})
+expect(me.ok()).toBeTruthy()</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest">
+            <div class="snippet-card-header">pytest + httpx — users CRUD</div>
+            <pre>def test_users_crud(client, auth_headers):
+    r = client.get("/api/users", headers=auth_headers)
+    assert r.status_code == 200
+    assert "users" in r.json()
+
+    created = client.post("/api/users", json={
+        "name": "Test User", "email": "new@test.io"
+    }, headers=auth_headers)
+    assert created.status_code == 201</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-restassured">
+            <div class="snippet-card-header">REST Assured — error codes</div>
+            <pre>given()
+  .when().get("/api/errors/422")
+  .then()
+    .statusCode(422)
+    .body("error.statusCode", equalTo(422));
+
+given()
+  .when().get("/api/flaky?failRate=0")
+  .then().statusCode(200);</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="api-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Interactive docs ready</h2>
+          <p>Use Swagger UI to explore request bodies, status codes, and the OpenAPI contract before automating.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/api/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open request lab</a>
+          <a href="/api/docs.html" class="btn btn-secondary btn-lg" data-testid="cta-swagger-btn">Swagger UI</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="api-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">API</span>
+        TestFlow API
+      </div>
+      <p class="landing-footer-meta">
+        Demo: <code>demo@automation.io</code> / <code>Demo123!</code> · Token: <code>Authorization: Bearer &lt;token&gt;</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/api/docs.html">Swagger UI</a>
+        <a href="/api/openapi.yaml">OpenAPI spec</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+.graphql-lab-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.graphql-lab-page .landing-nav-current {
+  font-size: 0.85rem;
+  color: #f9a8d4;
+  font-weight: 600;
+}
+
+[data-theme="light"] .graphql-lab-page .landing-nav-current {
+  color: #be185d;
+}
+
+.graphql-lab-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+
+.graphiql-wrap {
+  flex: 1;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+#graphiql {
+  flex: 1;
+  min-height: 0;
+}
+
+#graphiql .graphiql-container {
+  height: 100%;
+}

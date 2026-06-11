@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="manifest" href="/mobile/manifest.json" />
+  <title>Sign in — TestFlow Mobile</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/mobile/css/mobile.css" />
+</head>
+<body data-page="login" class="mobile-shell-page mobile-login-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="mobile-login-bg" aria-hidden="true">
+    <div class="mobile-login-glow mobile-login-glow--1"></div>
+    <div class="mobile-login-glow mobile-login-glow--2"></div>
+    <div class="mobile-login-grid"></div>
+  </div>
+
+  <div class="mobile-auth-page" id="main-content">
+    <header class="mobile-login-header">
+      <a href="/mobile/" class="portal-back-link" data-testid="nav-back-mobile" aria-label="Back to Mobile portal">←</a>
+      <a href="/mobile/" class="mobile-login-brand" data-testid="mobile-login-brand" aria-label="TestFlow Mobile portal">
+        <span class="mobile-login-logo-mark" aria-hidden="true">M</span>
+        TestFlow Mobile
+      </a>
+    </header>
+
+    <div class="mobile-auth-card mobile-login-window" data-testid="login-card">
+      <div class="mobile-login-titlebar" aria-hidden="true">
+        <span class="mobile-login-dot"></span>
+        <span class="mobile-login-dot"></span>
+        <span class="mobile-login-dot"></span>
+        <span class="mobile-login-titlebar-label">Sign in</span>
+        <span class="mobile-login-titlebar-tag">PWA</span>
+      </div>
+
+      <div class="mobile-login-body">
+        <div class="mobile-login-intro">
+          <div class="mobile-login-avatar" aria-hidden="true">M</div>
+          <h1>Welcome back</h1>
+          <p class="subtitle">Sign in to TestFlow Mobile</p>
+        </div>
+
+        <div class="flow-hint-mobile mobile-login-hint" data-testid="login-hint">
+          <span class="mobile-login-hint-label">Demo credentials</span>
+          <code>demo@automation.io</code>
+          <span class="mobile-login-hint-sep">/</span>
+          <code>Demo123!</code>
+        </div>
+
+        <form id="login-form" data-testid="login-form" novalidate>
+          <div class="mobile-field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" data-testid="login-email"
+                   aria-label="Email input" inputmode="email" autocomplete="username"
+                   placeholder="demo@automation.io" required
+                   aria-describedby="login-email-error" />
+            <span id="login-email-error" class="field-error" data-testid="login-email-error" role="alert" hidden></span>
+          </div>
+          <div class="mobile-field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" data-testid="login-password"
+                   aria-label="Password input" autocomplete="current-password"
+                   placeholder="Demo123!" required
+                   aria-describedby="login-password-error" />
+            <span id="login-password-error" class="field-error" data-testid="login-password-error" role="alert" hidden></span>
+          </div>
+
+          <div class="mobile-switch-row mobile-login-api-row">
+            <div class="mobile-login-api-copy">
+              <strong>Use real API endpoint</strong>
+              <span>POST /api/auth/login</span>
+            </div>
+            <label class="mobile-switch">
+              <input type="checkbox" id="login-use-api" data-testid="login-use-api" aria-label="Use real API endpoint" />
+              <span class="mobile-switch-slider"></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary mobile-login-submit" data-testid="login-submit" aria-label="Sign in button">Sign in</button>
+        </form>
+
+        <div id="login-result" class="mobile-result" role="status" aria-live="polite" data-testid="login-result"></div>
+
+        <p class="mobile-auth-footer">
+          <a href="/mobile/" data-testid="link-home" aria-label="Back to home">← Back to portal</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="mobile-login-meta" data-testid="login-session-hint">
+      Session key: <code>sandbox-mobile-auth</code>
+    </p>
+  </div>
+
+  <script type="module" src="/mobile/js/mobile-pages.js"></script>
+</body>
+</html>

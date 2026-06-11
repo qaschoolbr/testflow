@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="Pact contract verification illustration">
+  <defs>
+    <linearGradient id="pc-bg" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22c55e" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#15803d" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="pc-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#pc-bg)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#0a150f" stroke="#166534" stroke-width="1.5"/>
+  <text x="44" y="52" fill="#86efac" font-family="ui-monospace,monospace" font-size="11">in-memory pact broker &#183; /api/contracts</text>
+  <g filter="url(#pc-shadow)">
+    <rect x="56" y="72" width="140" height="88" rx="10" fill="#0f1f14" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="72" y="96" fill="#4ade80" font-family="system-ui,sans-serif" font-size="10" font-weight="700">testflow-web</text>
+    <text x="72" y="114" fill="#86efac" font-family="ui-monospace,monospace" font-size="8">consumer</text>
+    <text x="72" y="136" fill="#bbf7d0" font-family="ui-monospace,monospace" font-size="8">3 interactions</text>
+    <rect x="284" y="72" width="140" height="88" rx="10" fill="#0f1f14" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="300" y="96" fill="#4ade80" font-family="system-ui,sans-serif" font-size="10" font-weight="700">sandbox-api</text>
+    <text x="300" y="114" fill="#86efac" font-family="ui-monospace,monospace" font-size="8">provider</text>
+    <text x="300" y="136" fill="#bbf7d0" font-family="ui-monospace,monospace" font-size="8">REST API</text>
+    <path d="M196 116h88" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 4"/>
+    <polygon points="284,116 276,112 276,120" fill="#22c55e"/>
+    <rect x="148" y="184" width="184" height="100" rx="10" fill="#0a150f" stroke="#166534" stroke-width="1.5"/>
+    <text x="164" y="208" fill="#86efac" font-family="ui-monospace,monospace" font-size="9">POST /api/contracts/verify</text>
+    <text x="164" y="228" fill="#4ade80" font-family="ui-monospace,monospace" font-size="8">&#10003; list users - shape matched</text>
+    <text x="164" y="246" fill="#4ade80" font-family="ui-monospace,monospace" font-size="8">&#10003; login - 200 OK</text>
+    <text x="164" y="264" fill="#f87171" font-family="ui-monospace,monospace" font-size="8">&#10007; v2 schema - breaking change</text>
+    <rect x="56" y="300" width="368" height="28" rx="6" fill="#050a08" stroke="#14532d"/>
+    <text x="72" y="318" fill="#4ade80" font-family="ui-monospace,monospace" font-size="8">passed: 2/3 &#183; consumer-driven &#183; no Pact Broker install</text>
+  </g>
+</svg>

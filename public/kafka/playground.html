@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kafka Playground — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/kafka/css/landing.css" />
+  <link rel="stylesheet" href="/kafka/css/kafka.css" />
+</head>
+<body data-page="kafka-playground" class="landing-page kafka-portal kafka-lab-page kafka-playground-shell">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="kafka-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/kafka/" class="portal-back-link" data-testid="nav-back-kafka" aria-label="Back to Kafka portal">←</a>
+        <a href="/kafka/" class="logo" data-testid="kafka-logo">
+          <span class="logo-mark" aria-hidden="true">KF</span>
+          TestFlow Kafka
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Kafka lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-playground-current">Playground</span>
+        <a href="/api/kafka/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="kafka-lab-main">
+    <div class="kafka-meta-bar" data-testid="meta-bar">Loading topics…</div>
+    <div class="kafka-meta-bar kafka-meta-bar--broker">
+      Broker: <code data-testid="broker-display">sandbox://localhost:5050</code>
+    </div>
+
+    <div class="kafka-body">
+      <aside class="kafka-sidebar" data-testid="kafka-sidebar">
+        <label>
+          Topic
+          <select data-testid="topic-select" aria-label="Kafka topic"></select>
+        </label>
+        <label>
+          Message key
+          <input data-testid="key-input" value="test-key" aria-label="Message key" />
+        </label>
+        <label>
+          Value (JSON)
+          <textarea data-testid="value-input" aria-label="Message value JSON">{"event":"test.sent","payload":"hello"}</textarea>
+        </label>
+        <label>
+          Consumer group (optional)
+          <input data-testid="group-input" placeholder="my-group" aria-label="Consumer group id" />
+        </label>
+        <button type="button" class="btn btn-primary" data-testid="produce-btn">Produce</button>
+        <button type="button" class="btn btn-secondary" data-testid="consume-btn">Consume</button>
+        <button type="button" class="btn btn-secondary" data-testid="reset-btn">Reset seed</button>
+        <span class="kafka-query-status" data-testid="query-status">Ready</span>
+      </aside>
+      <section class="kafka-panel" data-testid="kafka-produce-panel">
+        <div class="kafka-panel-header">Produced</div>
+        <pre class="kafka-output" data-testid="produce-output">Produce a message.</pre>
+      </section>
+      <section class="kafka-panel" data-testid="kafka-consume-panel">
+        <div class="kafka-panel-header">Consumed</div>
+        <pre class="kafka-output" data-testid="consume-output">Consume messages.</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="kafka-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">KF</span>
+        <span>TestFlow Kafka · Playground</span>
+      </div>
+      <p class="landing-footer-meta">
+        Produce: <code>POST /api/kafka/produce</code> · Consume: <code>GET /api/kafka/consume</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/kafka/">Kafka portal</a>
+        <a href="/api/kafka/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/kafka/js/playground.js"></script>
+</body>
+</html>

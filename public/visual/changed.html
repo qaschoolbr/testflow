@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Changed — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/visual/css/landing.css" />
+  <link rel="stylesheet" href="/visual/css/visual.css" />
+</head>
+<body data-page="changed" class="landing-page visual-portal visual-lab-page visual-lab-shell visual-page-changed">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="visual-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/visual/" class="portal-back-link" data-testid="nav-back-visual" aria-label="Back to Visual portal">←</a>
+        <a href="/visual/" class="logo" data-testid="visual-logo">
+          <span class="logo-mark" aria-hidden="true">VIS</span>
+          TestFlow Visual
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Visual lab navigation">
+        <a href="/visual/baseline.html" data-testid="nav-baseline">Baseline</a>
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-changed-current">Changed</span>
+        <a href="/visual/playground.html" data-testid="nav-playground">Playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="visual-lab-main">
+    <div class="visual-lab-banner changed" data-testid="visual-banner">⚠ Changed — intentional diffs at every breakpoint. Screenshot should NOT match baseline at the same viewport.</div>
+
+    <div class="visual-viewport-bar" data-testid="visual-viewport-bar">
+      <span class="visual-viewport-label">Viewport</span>
+      <div class="visual-viewport-presets" role="group" aria-label="Viewport size presets">
+        <button type="button" class="visual-viewport-btn" data-viewport="375" data-testid="viewport-mobile">Mobile · 375</button>
+        <button type="button" class="visual-viewport-btn" data-viewport="768" data-testid="viewport-tablet">Tablet · 768</button>
+        <button type="button" class="visual-viewport-btn" data-viewport="1280" data-testid="viewport-desktop">Desktop · 1280</button>
+        <button type="button" class="visual-viewport-btn active" data-viewport="full" data-testid="viewport-full">Full width</button>
+      </div>
+      <span class="visual-viewport-meta" data-testid="viewport-meta">—</span>
+    </div>
+
+    <div class="visual-viewport-stage" data-testid="visual-viewport-stage">
+      <div class="visual-lab-content" data-testid="visual-dashboard-root">
+        <div class="visual-dashboard" data-testid="visual-dashboard">
+          <div class="visual-dash-header" data-testid="visual-header">
+            <h1 data-testid="visual-title">Analytics Dashboard</h1>
+            <span class="visual-dash-badge" data-testid="visual-badge">Live</span>
+          </div>
+          <div class="visual-dash-body">
+            <div class="visual-stat-row" data-testid="visual-stats">
+              <div class="visual-stat-card" data-testid="visual-stat-users"><strong>1,248</strong><span>Users</span></div>
+              <div class="visual-stat-card" data-testid="visual-stat-revenue"><strong>$8.4k</strong><span>Revenue</span></div>
+              <div class="visual-stat-card" data-testid="visual-stat-conversion"><strong>3.2%</strong><span>Conversion</span></div>
+            </div>
+            <div class="visual-chart" data-testid="visual-chart">
+              <p style="margin:0 0 0.5rem;font-size:0.8rem;color:var(--muted);">Weekly trend</p>
+              <div class="visual-chart-bar" data-testid="visual-chart-bar"></div>
+            </div>
+            <div class="visual-card-row" data-testid="visual-cards">
+              <div class="visual-info-card" data-testid="visual-card-primary">
+                <h3>Primary metric</h3>
+                <p>Stable baseline layout for visual comparison.</p>
+              </div>
+              <div class="visual-info-card" data-testid="visual-card-secondary">
+                <h3>Secondary metric</h3>
+                <p>Capture screenshot with Playwright or Percy.</p>
+              </div>
+            </div>
+            <div class="visual-dash-actions" data-testid="visual-actions">
+              <button type="button" class="btn-primary-visual" data-testid="visual-btn-primary">Export report</button>
+              <button type="button" class="btn-secondary-visual" data-testid="visual-btn-secondary">Settings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="visual-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">VIS</span>
+        <span>TestFlow Visual · Changed</span>
+      </div>
+      <p class="landing-footer-meta">
+        Snapshot: <code>visual-dashboard</code> · Viewports: 375 · 768 · 1280
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/visual/">Visual portal</a>
+        <a href="/visual/playground.html">Playground</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/visual/js/visual-lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow WebSocket — Real-time Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/ws/css/landing.css" />
+</head>
+<body data-page="ws-landing" class="landing-page ws-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="ws-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/ws/" class="logo" data-testid="ws-logo">
+          <span class="logo-mark" aria-hidden="true">WS</span>
+          TestFlow WebSocket
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow WebSocket navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#messages" data-testid="nav-messages">Messages</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/ws/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="ws-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="ws-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            WebSocket training portal · <code>/ws/</code>
+          </p>
+          <h1>Practice real-time automation,<br /><span class="hero-gradient-text">connect, send &amp; receive</span></h1>
+          <p class="hero-lead">
+            Live WebSocket server with ping/pong, echo, rooms, delayed responses, and auto-reconnect —
+            practice Playwright, Cypress, and pytest-asyncio patterns against <code>/ws/api</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="/ws/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-messages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="ws-credentials">
+            <span class="hero-credentials-label">Endpoint</span>
+            <code>/ws/api</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>JSON frames</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>GET /api/ws/meta</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="ws-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/ws/img/hero-websocket.svg"
+              data-hero-dark="/ws/img/hero-websocket.svg"
+              data-hero-light="/ws/img/hero-websocket-light.svg"
+              alt="Illustration of WebSocket frame log with ping pong heartbeat and room pub sub on /ws/api"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--ws-1" data-testid="ws-hero-badge-live">Live connection</div>
+            <div class="hero-preview-badge hero-preview-badge--ws-2" data-testid="ws-hero-badge-rooms">Room pub/sub</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow WebSocket highlights" data-testid="ws-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-endpoint">
+          <strong>ws://</strong>
+          <span>/ws/api</span>
+        </div>
+        <div class="stat-item" data-testid="stat-types">
+          <strong>6</strong>
+          <span>Message types</span>
+        </div>
+        <div class="stat-item" data-testid="stat-rooms">
+          <strong>Rooms</strong>
+          <span>Pub/sub channels</span>
+        </div>
+        <div class="stat-item" data-testid="stat-reconnect">
+          <strong>Auto</strong>
+          <span>Reconnect lab</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="ws-tools-heading" data-testid="ws-tools-section">
+      <div class="section-inner">
+        <p id="ws-tools-heading" class="section-eyebrow">Automate WebSocket with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest-asyncio</span>
+          <span class="framework-badge" data-testid="fw-websockets">websockets</span>
+          <span class="framework-badge" data-testid="fw-socketio">Socket.IO client</span>
+          <span class="framework-badge" data-testid="fw-rest">REST broadcast</span>
+        </div>
+        <p class="ws-formats-note">
+          Connection metadata via <code>GET /api/ws/meta</code> — broadcast to rooms with
+          <code>POST /api/ws/broadcast</code> when you need REST-only checks.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features ws-pages-map" aria-labelledby="pages-heading" data-testid="ws-pages-section">
+      <div class="section-inner ws-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow WebSocket</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive lab under <code>/ws/</code> —
+            connect at <code>/ws/api</code> or broadcast via <code>/api/ws/*</code>.
+          </p>
+        </div>
+
+        <div class="ws-pages-row" data-testid="ws-pages-row">
+          <a href="/ws/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="ws-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>WebSocket home</h3>
+            <p>Message types, ping/room patterns, API reference, and training path.</p>
+            <code class="page-path">/ws/</code>
+          </a>
+          <a href="/ws/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="ws-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--widgets" aria-hidden="true">🔌</div>
+            <h3>Lab</h3>
+            <p>Live connect panel, message composer, frame log, and reconnect drills.</p>
+            <code class="page-path">/ws/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note ws-pages-note" data-testid="pages-note">
+          Connect with optional room query: <code>/ws/api?room=orders</code> —
+          use the <a href="/ws/lab.html">lab</a> for manual exploration before wiring automation.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="ws-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Connect → send → assert</h2>
+          <p class="section-subtitle">
+            Open a WebSocket, handle the server welcome frame, send typed JSON messages, and assert responses.
+          </p>
+        </div>
+
+        <div class="ws-workflow-panel" data-testid="workflow-panel">
+          <div class="ws-flow-grid">
+            <article class="ws-flow-card" data-testid="flow-step-1">
+              <span class="ws-flow-step">1</span>
+              <h3>Connect</h3>
+              <p>Open <code>/ws/api</code> — server sends <code>welcome</code> with <code>clientId</code>.</p>
+              <p class="ws-flow-response">Optional <code>?room=orders</code> joins a channel on connect.</p>
+            </article>
+            <article class="ws-flow-card" data-testid="flow-step-2">
+              <span class="ws-flow-step">2</span>
+              <h3>Send frames</h3>
+              <p>Emit <code>ping</code>, <code>echo</code>, or <code>delay_echo</code> JSON messages.</p>
+              <p class="ws-flow-response">Practice waits, timeouts, and frame listeners in tests.</p>
+            </article>
+            <article class="ws-flow-card" data-testid="flow-step-3">
+              <span class="ws-flow-step">3</span>
+              <h3>Room pub/sub</h3>
+              <p><code>subscribe</code> to a room, then <code>publish</code> — members get <code>room_message</code>.</p>
+              <p class="ws-flow-response">Or use <code>POST /api/ws/broadcast</code> from REST.</p>
+            </article>
+          </div>
+          <div class="ws-chip-grid">
+            <div class="ws-chip" data-testid="chip-connect"><strong>Connect</strong><span>/ws/api</span></div>
+            <div class="ws-chip" data-testid="chip-ping"><strong>Ping</strong><span>type: ping &#8594; pong</span></div>
+            <div class="ws-chip" data-testid="chip-subscribe"><strong>Subscribe</strong><span>join room channel</span></div>
+            <div class="ws-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/ws/meta</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="messages" class="features features--compact" aria-labelledby="messages-heading" data-testid="ws-messages-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Protocol</p>
+          <h2 id="messages-heading">WebSocket message types</h2>
+          <p class="section-subtitle">
+            JSON text frames — send stringified JSON from your client, the
+            <a href="/ws/lab.html">interactive lab</a>, or automation harness.
+          </p>
+        </div>
+
+        <div class="ws-message-grid">
+          <article class="message-card" data-testid="msg-welcome">
+            <div class="message-card-top">
+              <span class="message-direction message-direction--in">IN</span>
+              <strong class="message-type">welcome</strong>
+            </div>
+            <p>Server sends on connect with <code>clientId</code> and optional room</p>
+          </article>
+          <article class="message-card" data-testid="msg-ping">
+            <div class="message-card-top">
+              <span class="message-direction message-direction--out">OUT</span>
+              <strong class="message-type">ping</strong>
+            </div>
+            <p>Client heartbeat — server replies with <code>pong</code> and timestamp</p>
+          </article>
+          <article class="message-card" data-testid="msg-echo">
+            <div class="message-card-top">
+              <span class="message-direction message-direction--out">OUT</span>
+              <strong class="message-type">echo</strong>
+            </div>
+            <p>Mirror payload back instantly — good for smoke tests</p>
+          </article>
+          <article class="message-card" data-testid="msg-delay">
+            <div class="message-card-top">
+              <span class="message-direction message-direction--out">OUT</span>
+              <strong class="message-type">delay_echo</strong>
+            </div>
+            <p>Response after <code>delayMs</code> (0–10s) — practice waits &amp; timeouts</p>
+          </article>
+          <article class="message-card" data-testid="msg-subscribe">
+            <div class="message-card-top">
+              <span class="message-direction message-direction--out">OUT</span>
+              <strong class="message-type">subscribe</strong>
+            </div>
+            <p>Join a room channel — receive <code>subscribed</code> confirmation</p>
+          </article>
+          <article class="message-card" data-testid="msg-publish">
+            <div class="message-card-top">
+              <span class="message-direction message-direction--out">OUT</span>
+              <strong class="message-type">publish</strong>
+            </div>
+            <p>Broadcast payload to all members in a room as <code>room_message</code></p>
+          </article>
+        </div>
+
+        <p class="ws-connect-note" data-testid="ws-connect-hint">
+          Connect with optional room query:
+          <code>/ws/api?room=orders</code>
+        </p>
+      </div>
+    </section>
+
+    <section id="compare" class="features features--compact" aria-labelledby="compare-heading" data-testid="ws-compare-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Ping vs room pub/sub</p>
+          <h2 id="compare-heading">Point-to-point vs broadcast</h2>
+          <p class="section-subtitle">Two core patterns for WebSocket test automation in this sandbox.</p>
+        </div>
+
+        <div class="ws-compare" data-testid="ws-compare">
+          <article class="ws-compare-card ws-compare-card--ping" data-testid="compare-ping">
+            <div class="ws-compare-card-head">
+              <span class="ws-compare-badge">Ping / pong</span>
+              <code class="ws-compare-endpoint">type: ping</code>
+            </div>
+            <pre>&#8594; { "type": "ping" }
+&#8592; { "type": "pong", "timestamp": "..." }
+One client, one server reply
+Good for heartbeat &amp; smoke tests</pre>
+            <p class="ws-compare-desc">Point-to-point request/response on the same connection.</p>
+          </article>
+          <span class="ws-compare-vs" aria-hidden="true">vs</span>
+          <article class="ws-compare-card ws-compare-card--room" data-testid="compare-room">
+            <div class="ws-compare-card-head">
+              <span class="ws-compare-badge ws-compare-badge--room">Room pub/sub</span>
+              <code class="ws-compare-endpoint">subscribe + publish</code>
+            </div>
+            <pre>&#8594; { "type": "subscribe", "room": "orders" }
+&#8592; { "type": "subscribed", "room": "orders" }
+&#8594; { "type": "publish", "room": "orders", ... }
+&#8592; { "type": "room_message", ... } (all members)</pre>
+            <p class="ws-compare-desc">Multi-client broadcast — or REST via <code>POST /api/ws/broadcast</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="ws-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">WebSocket portal endpoints</h2>
+          <p class="section-subtitle">
+            Meta and broadcast routes complement the live
+            <a href="/ws/lab.html">lab</a> WebSocket connection.
+          </p>
+        </div>
+        <div class="ws-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/ws/meta</span>
+            </div>
+            <p>Connection stats, active rooms, message types, and endpoint hints.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-broadcast">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/ws/broadcast</span>
+            </div>
+            <p>Body: <code>room</code>, <code>payload</code> — push to all room members without a WS client.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-ws">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/ws/api</span>
+            </div>
+            <p>WebSocket upgrade — JSON text frames, optional <code>?room=</code> query param.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/ws/lab.html</span>
+            </div>
+            <p>Interactive lab — connect, compose frames, and inspect the live message log.</p>
+          </article>
+        </div>
+        <p class="ws-formats-note ws-formats-note--center">
+          Live socket: <strong><code>/ws/api</code></strong> —
+          ping · echo · delay_echo · subscribe · publish.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="ws-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From connect to room broadcast</h2>
+          <p class="section-subtitle">Run each step in the lab or wire into Playwright / pytest-asyncio.</p>
+        </div>
+        <div class="ws-journey-steps" data-testid="ws-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/ws/lab.html">Connect &amp; welcome</a></h4>
+            <p>Open <code>/ws/api</code> — assert <code>welcome</code> frame with <code>clientId</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Ping / pong</h4>
+            <p>Send <code>{ "type": "ping" }</code> — assert <code>pong</code> with timestamp.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Delay echo</h4>
+            <p>Send <code>delay_echo</code> with <code>delayMs</code> — practice async waits in tests.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Room pub/sub</h4>
+            <p><code>subscribe</code> + <code>publish</code> — or REST <code>POST /api/ws/broadcast</code>.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/ws/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="automation" class="features features--compact" aria-labelledby="automation-heading" data-testid="ws-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Automate from your test suite</h2>
+          <p class="section-subtitle">Copy into Playwright, pytest, or REST-only broadcast checks.</p>
+        </div>
+        <div class="ws-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright-ws">
+            <div class="snippet-card-header">Playwright</div>
+            <pre>const msgs = []
+page.on('websocket', ws => {
+  ws.on('framereceived', f => msgs.push(JSON.parse(f.payload)))
+})
+await page.goto('/ws/lab.html')
+await page.getByTestId('connect-btn').click()
+await page.getByTestId('send-btn').click()
+await expect.poll(() => msgs.some(m => m.type === 'pong')).toBeTruthy()</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest-ws">
+            <div class="snippet-card-header">pytest + websockets</div>
+            <pre>async def test_ws_ping():
+    async with websockets.connect(BASE_WS_URL) as ws:
+        welcome = json.loads(await ws.recv())
+        assert welcome["type"] == "welcome"
+        await ws.send(json.dumps({"type": "ping"}))
+        pong = json.loads(await ws.recv())
+        assert pong["type"] == "pong"</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-rest-broadcast">
+            <div class="snippet-card-header">REST broadcast (no WS client)</div>
+            <pre>POST /api/ws/broadcast
+{ "payload": { "event": "test.done" }, "room": "orders" }
+
+GET /api/ws/meta &#8594; connection stats</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="ws-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to connect?</h2>
+          <p>
+            <code>/ws/api</code> · Meta:
+            <code>GET /api/ws/meta</code> — explore in the
+            <a href="/ws/lab.html">lab</a> before wiring automation.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/ws/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="ws-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm" aria-hidden="true">WS</span>
+        TestFlow WebSocket
+      </div>
+      <p class="landing-footer-meta">
+        Endpoint: <code>/ws/api</code> · Lab: <code>/ws/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/ws/lab.html">WebSocket lab</a>
+        <a href="/api/ws/meta">WS meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

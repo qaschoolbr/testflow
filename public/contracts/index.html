@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Contracts — Pact Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/contracts/css/landing.css" />
+</head>
+<body data-page="contracts-landing" class="landing-page contracts-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="contracts-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/contracts/" class="logo" data-testid="contracts-logo">
+          <span class="logo-mark" aria-hidden="true">PC</span>
+          TestFlow Contracts
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Contracts navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#pacts" data-testid="nav-pacts">Seed pacts</a>
+        <a href="#breaking" data-testid="nav-breaking">Breaking</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/contracts/playground.html" class="btn btn-primary landing-nav-cta" data-testid="nav-playground">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="contracts-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="contracts-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Contract testing portal · <code>/contracts/</code>
+          </p>
+          <h1>Consumer-driven contracts,<br /><span class="hero-gradient-text">Pact-style verification</span></h1>
+          <p class="hero-lead">
+            Publish consumer pacts, verify provider responses against real API traffic, and detect
+            breaking schema changes — in-memory broker with seed contracts, no Pact Broker install required.
+          </p>
+          <div class="hero-actions">
+            <a href="/contracts/playground.html" class="btn btn-primary btn-lg" data-testid="hero-playground-btn">Open playground</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="contracts-credentials">
+            <span class="hero-credentials-label">Seed consumers</span>
+            <code>testflow-web</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>mobile-app</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>sandbox-api</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="contracts-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/contracts/img/hero-pact.svg"
+              data-hero-dark="/contracts/img/hero-pact.svg"
+              data-hero-light="/contracts/img/hero-pact-light.svg"
+              alt="Illustration of consumer-provider pact verification with pass and fail results"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--pact-1" data-testid="contracts-hero-badge-pacts">2 seed pacts</div>
+            <div class="hero-preview-badge hero-preview-badge--pact-2" data-testid="contracts-hero-badge-verify">Verify API</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Contracts highlights" data-testid="contracts-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-pact"><strong>Pact</strong><span>Compatible flow</span></div>
+        <div class="stat-item" data-testid="stat-consumers"><strong>2</strong><span>Seed consumers</span></div>
+        <div class="stat-item" data-testid="stat-interactions"><strong>4</strong><span>Interactions</span></div>
+        <div class="stat-item" data-testid="stat-broker"><strong>In-mem</strong><span>No broker install</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="contracts-tools-heading" data-testid="contracts-tools-section">
+      <div class="section-inner">
+        <p id="contracts-tools-heading" class="section-eyebrow">Practice contract testing with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-pact">Pact</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-restassured">REST Assured</span>
+          <span class="framework-badge" data-testid="fw-openapi">OpenAPI diff</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+        </div>
+        <p class="contracts-formats-note">
+          Verify provider compliance from CI with <code>POST /api/contracts/verify</code> —
+          compare <code>v1</code> vs <code>v2</code> user schemas to practice breaking-change detection.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features contracts-pages-map" aria-labelledby="pages-heading" data-testid="contracts-pages-section">
+      <div class="section-inner contracts-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Contracts</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/contracts/</code> —
+            publish and verify via <code>/api/contracts/*</code>.
+          </p>
+        </div>
+
+        <div class="contracts-pages-row" data-testid="contracts-pages-row">
+          <a href="/contracts/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="contracts-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Contracts home</h3>
+            <p>Pact workflow, seed consumers, breaking-change lab, API reference, and training path.</p>
+            <code class="page-path">/contracts/</code>
+          </a>
+          <a href="/contracts/playground.html" class="feature-card feature-card--link" data-testid="page-playground">
+            <span class="contracts-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">⌨️</div>
+            <h3>Playground</h3>
+            <p>Verify pacts live, inspect v1/v2 user schemas, view breaking diffs, reset seed contracts.</p>
+            <code class="page-path">/contracts/playground.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note contracts-pages-note" data-testid="pages-note">
+          Broker runs in-memory on server start — use <code>POST /api/contracts/reset</code> to restore
+          seed pacts between test runs. Pair with <a href="/bdd/lab.html">BDD lab</a> for consumer-driven scenarios.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="contracts-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Publish → Verify → CI</h2>
+          <p class="section-subtitle">
+            Consumer teams publish expected interactions; provider verification runs against the live sandbox API.
+          </p>
+        </div>
+
+        <div class="contracts-workflow-panel" data-testid="workflow-panel">
+          <div class="contracts-flow-steps" data-testid="workflow-steps">
+            <article class="contracts-flow-step" data-testid="flow-publish">
+              <span class="step-num">1</span>
+              <h4>Publish</h4>
+              <p>Consumer publishes pact with expected request/response shapes via <code>POST /api/contracts/publish</code>.</p>
+            </article>
+            <article class="contracts-flow-step" data-testid="flow-verify">
+              <span class="step-num">2</span>
+              <h4>Verify</h4>
+              <p>Provider runs verification — hits live endpoints and compares actual vs expected via <code>POST /api/contracts/verify</code>.</p>
+            </article>
+            <article class="contracts-flow-step" data-testid="flow-ci">
+              <span class="step-num">3</span>
+              <h4>Gate CI</h4>
+              <p>Fail the pipeline when <code>success: false</code> or breaking schema diffs appear in <code>/api/contracts/users/diff</code>.</p>
+            </article>
+          </div>
+          <div class="chip-grid">
+            <div class="chip" data-testid="chip-publish"><strong>Publish</strong><span>POST /api/contracts/publish</span></div>
+            <div class="chip" data-testid="chip-verify"><strong>Verify</strong><span>POST /api/contracts/verify</span></div>
+            <div class="chip" data-testid="chip-list"><strong>List</strong><span>GET /api/contracts/pacts</span></div>
+            <div class="chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/contracts/reset</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pacts" class="features features--compact" aria-labelledby="pacts-heading" data-testid="contracts-pacts-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Seed data</p>
+          <h2 id="pacts-heading">Pre-loaded consumer pacts</h2>
+          <p class="section-subtitle">
+            Two consumers ship with interactions against <code>sandbox-api</code> — verify immediately in the
+            <a href="/contracts/playground.html">playground</a>.
+          </p>
+        </div>
+
+        <div class="pact-grid" data-testid="pact-grid">
+          <article class="pact-card" data-testid="pact-testflow-web">
+            <div class="pact-card-top">
+              <div class="pact-flow" aria-label="testflow-web to sandbox-api">
+                <span class="pact-party pact-party--consumer">testflow-web</span>
+                <span class="pact-arrow" aria-hidden="true">→</span>
+                <span class="pact-party pact-party--provider">sandbox-api</span>
+              </div>
+              <div class="pact-card-badges">
+                <span class="pact-role consumer">consumer</span>
+                <span class="pact-count">3 interactions</span>
+              </div>
+            </div>
+            <ul class="pact-interaction-list">
+              <li class="pact-interaction" data-testid="pact-web-users">
+                <span class="pact-method pact-method--get">GET</span>
+                <div class="pact-interaction-body">
+                  <code class="pact-path">/api/users</code>
+                  <span class="pact-desc">List users with shape contract</span>
+                </div>
+              </li>
+              <li class="pact-interaction" data-testid="pact-web-login">
+                <span class="pact-method pact-method--post">POST</span>
+                <div class="pact-interaction-body">
+                  <code class="pact-path">/api/auth/login</code>
+                  <span class="pact-desc">Login returns user + token</span>
+                </div>
+              </li>
+              <li class="pact-interaction" data-testid="pact-web-products">
+                <span class="pact-method pact-method--get">GET</span>
+                <div class="pact-interaction-body">
+                  <code class="pact-path">/api/products</code>
+                  <span class="pact-desc">Product catalog response</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="pact-card-footer">
+              <span class="pact-status pact-status--ready">Ready to verify</span>
+              <a href="/contracts/playground.html" class="pact-verify-link" data-testid="pact-web-verify-link">Verify in playground →</a>
+            </footer>
+          </article>
+          <article class="pact-card" data-testid="pact-mobile-app">
+            <div class="pact-card-top">
+              <div class="pact-flow" aria-label="mobile-app to sandbox-api">
+                <span class="pact-party pact-party--consumer">mobile-app</span>
+                <span class="pact-arrow" aria-hidden="true">→</span>
+                <span class="pact-party pact-party--provider">sandbox-api</span>
+              </div>
+              <div class="pact-card-badges">
+                <span class="pact-role consumer">consumer</span>
+                <span class="pact-count">1 interaction</span>
+              </div>
+            </div>
+            <ul class="pact-interaction-list">
+              <li class="pact-interaction" data-testid="pact-mobile-health">
+                <span class="pact-method pact-method--get">GET</span>
+                <div class="pact-interaction-body">
+                  <code class="pact-path">/health</code>
+                  <span class="pact-desc">Health check with status + timestamp</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="pact-card-footer">
+              <span class="pact-status pact-status--ready">Ready to verify</span>
+              <a href="/contracts/playground.html" class="pact-verify-link" data-testid="pact-mobile-verify-link">Verify in playground →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="breaking" class="features features--compact" aria-labelledby="breaking-heading" data-testid="contracts-breaking-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Breaking changes</p>
+          <h2 id="breaking-heading">Schema evolution lab</h2>
+          <p class="section-subtitle">
+            Compare <code>GET /api/contracts/users/v1</code> vs <code>v2</code> — v2 renames fields and
+            restructures the payload. Use <code>GET /api/contracts/users/diff</code> for automated assertions.
+          </p>
+        </div>
+
+        <div class="contracts-schema-compare" data-testid="schema-compare">
+          <article class="schema-card schema-card--v1" data-testid="schema-v1">
+            <div class="schema-card-head">
+              <span class="schema-version">v1</span>
+              <span class="schema-label">Legacy shape</span>
+            </div>
+            <pre>{
+  "users": [{ "id", "name", "email" }],
+  "total": 2
+}</pre>
+          </article>
+          <span class="schema-vs" aria-hidden="true">vs</span>
+          <article class="schema-card schema-card--v2" data-testid="schema-v2">
+            <div class="schema-card-head">
+              <span class="schema-version schema-version--breaking">v2</span>
+              <span class="schema-label">Breaking restructure</span>
+            </div>
+            <pre>{
+  "data": [{ "userId", "fullName", "roles[]" }],
+  "meta": { "total": 2 }
+}</pre>
+          </article>
+        </div>
+
+        <div class="breaking-grid" data-testid="breaking-grid">
+          <article class="breaking-card" data-testid="breaking-users">
+            <div class="breaking-card-head">
+              <span class="breaking-type breaking-type--removed">removed</span>
+              <span class="breaking-version">v1 → v2</span>
+            </div>
+            <div class="breaking-migration" aria-label="users removed, replaced by data">
+              <code class="breaking-from">users</code>
+              <span class="breaking-arrow" aria-hidden="true">→</span>
+              <code class="breaking-to">data[]</code>
+            </div>
+            <p class="breaking-desc">Root array renamed and nested under a new collection key.</p>
+          </article>
+          <article class="breaking-card" data-testid="breaking-total">
+            <div class="breaking-card-head">
+              <span class="breaking-type breaking-type--removed">removed</span>
+              <span class="breaking-version">v1 → v2</span>
+            </div>
+            <div class="breaking-migration" aria-label="total removed, replaced by meta.total">
+              <code class="breaking-from">total</code>
+              <span class="breaking-arrow" aria-hidden="true">→</span>
+              <code class="breaking-to">meta.total</code>
+            </div>
+            <p class="breaking-desc">Count moved into a <code>meta</code> wrapper object.</p>
+          </article>
+          <article class="breaking-card" data-testid="breaking-id">
+            <div class="breaking-card-head">
+              <span class="breaking-type breaking-type--renamed">renamed</span>
+              <span class="breaking-version">v1 → v2</span>
+            </div>
+            <div class="breaking-migration" aria-label="users[].id renamed to data[].userId">
+              <code class="breaking-from">users[].id</code>
+              <span class="breaking-arrow" aria-hidden="true">→</span>
+              <code class="breaking-to">data[].userId</code>
+            </div>
+            <p class="breaking-desc">Identifier field renamed on each user item.</p>
+          </article>
+          <article class="breaking-card" data-testid="breaking-name">
+            <div class="breaking-card-head">
+              <span class="breaking-type breaking-type--renamed">renamed</span>
+              <span class="breaking-version">v1 → v2</span>
+            </div>
+            <div class="breaking-migration" aria-label="users[].name renamed to data[].fullName">
+              <code class="breaking-from">users[].name</code>
+              <span class="breaking-arrow" aria-hidden="true">→</span>
+              <code class="breaking-to">data[].fullName</code>
+            </div>
+            <p class="breaking-desc">Display name field renamed for clarity.</p>
+          </article>
+          <article class="breaking-card" data-testid="breaking-email">
+            <div class="breaking-card-head">
+              <span class="breaking-type breaking-type--renamed">renamed</span>
+              <span class="breaking-version">v1 → v2</span>
+            </div>
+            <div class="breaking-migration" aria-label="users[].email renamed to data[].emailAddress">
+              <code class="breaking-from">users[].email</code>
+              <span class="breaking-arrow" aria-hidden="true">→</span>
+              <code class="breaking-to">data[].emailAddress</code>
+            </div>
+            <p class="breaking-desc">Email property renamed on each user item.</p>
+          </article>
+          <article class="breaking-card" data-testid="breaking-role">
+            <div class="breaking-card-head">
+              <span class="breaking-type breaking-type--removed">removed</span>
+              <span class="breaking-version">v1 → v2</span>
+            </div>
+            <div class="breaking-migration" aria-label="users[].role removed, replaced by data[].roles[]">
+              <code class="breaking-from">users[].role</code>
+              <span class="breaking-arrow" aria-hidden="true">→</span>
+              <code class="breaking-to">data[].roles[]</code>
+            </div>
+            <p class="breaking-desc">Scalar role replaced by a roles array per user.</p>
+          </article>
+        </div>
+        <p class="breaking-diff-note" data-testid="breaking-diff-note">
+          Full machine-readable report:
+          <a href="/api/contracts/users/diff"><code>GET /api/contracts/users/diff</code></a>
+          — assert in CI or inspect in the <a href="/contracts/playground.html">playground</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="contracts-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Contracts portal endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/contracts</code>. Try them in the
+            <a href="/contracts/playground.html">playground</a> or from your test suite with HTTP requests.
+          </p>
+        </div>
+        <div class="contracts-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/contracts/meta</span>
+            </div>
+            <p>Broker type, providers, consumers, pact count, and publish/verify endpoint hints.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-pacts">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/contracts/pacts</span>
+            </div>
+            <p>List all published pacts with interaction counts and publish timestamps.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-publish">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/contracts/publish</span>
+            </div>
+            <p>Body: <code>consumer</code>, <code>provider</code>, <code>interactions[]</code> with request/response shapes.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-verify">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/contracts/verify</span>
+            </div>
+            <p>Body: <code>{ consumer, provider }</code> — hits live API and returns per-interaction pass/fail.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/contracts/reset</span>
+            </div>
+            <p>Restore seed pacts — use in test teardown between runs.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-v1">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/contracts/users/v1</span>
+            </div>
+            <p>Legacy user schema — <code>users[]</code> with <code>id</code>, <code>name</code>, <code>email</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-v2">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/contracts/users/v2</span>
+            </div>
+            <p>Breaking v2 schema — <code>data[]</code> with <code>userId</code>, <code>fullName</code>, <code>roles[]</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-diff">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/contracts/users/diff</span>
+            </div>
+            <p>Structured breaking-change report — field removals, renames, and replacements.</p>
+          </article>
+        </div>
+        <p class="contracts-formats-note contracts-formats-note--center">
+          Interactive UI: <strong><a href="/contracts/playground.html">/contracts/playground.html</a></strong> —
+          verify pacts and inspect schema diffs without a Pact Broker install.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="contracts-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">Run each step in the playground or via HTTP from your test suite.</p>
+        </div>
+        <div class="contracts-journey-steps" data-testid="contracts-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/contracts/playground.html">Verify seed pact</a></h4>
+            <p>Run <code>testflow-web</code> → <code>sandbox-api</code> and assert all interactions pass.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Compare schemas</h4>
+            <p>Fetch <code>/users/v1</code> and <code>/users/v2</code> — spot field renames and nesting changes.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Automate breaking diff</h4>
+            <p>Assert <code>breakingChanges</code> from <code>GET /api/contracts/users/diff</code> in your test suite.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Publish &amp; reset</h4>
+            <p>Publish a custom pact, verify in CI, then <code>POST /api/contracts/reset</code> in teardown.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/contracts/playground.html" class="btn btn-primary btn-lg" data-testid="journey-playground-btn">Open playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="automation" class="features features--compact" aria-labelledby="automation-heading" data-testid="contracts-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Automate from your test suite</h2>
+          <p class="section-subtitle">Copy these patterns into Playwright, pytest, or any HTTP client — reset with <code>POST /api/contracts/reset</code>.</p>
+        </div>
+        <div class="contracts-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright API — verify</div>
+            <pre>const res = await request.post('/api/contracts/verify', {
+  data: { consumer: 'testflow-web', provider: 'sandbox-api' },
+})
+const body = await res.json()
+expect(body.success).toBeTruthy()
+expect(body.passed).toBe(body.total)
+
+await request.post('/api/contracts/reset')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest">
+            <div class="snippet-card-header">pytest + httpx — breaking diff</div>
+            <pre>def test_breaking_changes(client):
+    diff = client.get("/api/contracts/users/diff").json()
+    changes = {c["field"] for c in diff["breakingChanges"]}
+    assert "users" in changes
+    assert "users[].id" in changes
+
+def test_teardown(client):
+    client.post("/api/contracts/reset")</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-publish">
+            <div class="snippet-card-header">Publish custom interaction</div>
+            <pre>await request.post('/api/contracts/publish', {
+  data: {
+    consumer: 'my-service',
+    provider: 'sandbox-api',
+    interactions: [{
+      description: 'health',
+      request: { method: 'GET', path: '/health' },
+      response: { status: 200, body: { status: 'ok' } },
+    }],
+  },
+})</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="contracts-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No Pact Broker required</h2>
+          <p>
+            In-memory broker starts with <code>npm start</code> — verify contracts from the
+            <a href="/contracts/playground.html">playground</a> or wire into your CI pipeline.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/contracts/playground.html" class="btn btn-primary btn-lg" data-testid="cta-playground-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="contracts-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">PC</span>
+        TestFlow Contracts
+      </div>
+      <p class="landing-footer-meta">
+        Verify: <code>POST /api/contracts/verify</code> · Playground: <code>/contracts/playground.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/contracts/playground.html">Playground</a>
+        <a href="/api/contracts/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,424 @@
+/* Theme toggle + light-mode overrides for portal-specific styles */
+@import url('/css/hero-light.css');
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.theme-toggle-icon {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.theme-toggle--light .theme-toggle-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/%3E%3C/svg%3E");
+}
+
+body > .theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9998;
+}
+
+.landing-nav .theme-toggle,
+.lab-topbar-nav .theme-toggle,
+.site-topbar .theme-toggle {
+  margin-left: 0.25rem;
+}
+
+.site-sidebar-foot .theme-toggle {
+  align-self: flex-start;
+  margin-bottom: 0.35rem;
+}
+
+/* Light mode — lab shells with hardcoded dark palettes */
+[data-theme="light"] .ws-lab-shell {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="light"] .ws-topbar {
+  background: var(--header-bg);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .ws-topbar .logo { color: var(--text); }
+[data-theme="light"] .ws-topbar nav a { color: var(--muted); }
+[data-theme="light"] .ws-sidebar label { color: var(--muted); }
+[data-theme="light"] .ws-sidebar input,
+[data-theme="light"] .ws-sidebar select,
+[data-theme="light"] .ws-sidebar textarea {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .ws-log {
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-theme="light"] .stability-lab-shell {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="light"] .stability-topbar {
+  background: var(--header-bg);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .stability-topbar .logo { color: var(--text); }
+[data-theme="light"] .stability-topbar nav a { color: var(--warning); }
+[data-theme="light"] .stability-banner { color: #b45309; }
+[data-theme="light"] .flaky-section {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .flaky-section header h2 { color: var(--text); }
+[data-theme="light"] .flaky-section header p,
+[data-theme="light"] .flaky-stage { color: var(--muted); }
+
+[data-theme="light"] .mfa-lab-shell {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="light"] .mfa-topbar {
+  background: var(--header-bg);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .mfa-topbar .logo { color: var(--text); }
+[data-theme="light"] .mfa-topbar nav a { color: var(--muted); }
+[data-theme="light"] .mfa-meta-bar {
+  background: var(--surface-2);
+  border-bottom-color: var(--border);
+  color: var(--muted);
+}
+
+[data-theme="light"] .mfa-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .mfa-card h2 { color: var(--text); }
+[data-theme="light"] .mfa-card label { color: var(--muted); }
+[data-theme="light"] .mfa-card input {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .mfa-output {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="light"] .oauth-lab-shell,
+[data-theme="light"] .oauth-authorize-shell {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="light"] .oauth-topbar {
+  background: var(--header-bg);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .oauth-topbar .logo { color: var(--text); }
+[data-theme="light"] .oauth-topbar nav a { color: var(--muted); }
+
+[data-theme="light"] .docker-topbar {
+  background: var(--header-bg);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .docker-topbar .logo { color: var(--text); }
+[data-theme="light"] .docker-topbar nav a { color: var(--muted); }
+
+[data-theme="light"] .a11y-lab-topbar,
+[data-theme="light"] .i18n-lab-topbar {
+  background: var(--header-bg);
+}
+
+[data-theme="light"] .mobile-shell-page {
+  background: var(--surface-2);
+}
+
+[data-theme="light"] .mobile-app-bar,
+[data-theme="light"] .mobile-tab-bar {
+  background: var(--header-bg);
+}
+
+[data-theme="light"] .landing-bg-glow {
+  opacity: 0.15;
+}
+
+[data-theme="light"] .hero-preview-window {
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 24px 48px var(--shadow),
+    0 0 80px rgba(59, 130, 246, 0.06);
+}
+
+[data-theme="light"] .feature-card:hover,
+[data-theme="light"] .portal-card:hover {
+  box-shadow: 0 12px 32px var(--shadow);
+}
+
+[data-theme="light"] .stat-item strong {
+  background: linear-gradient(135deg, var(--text), var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Light theme — hero eyebrow badges (all portals) */
+[data-theme="light"] .hero-eyebrow {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(29, 78, 216, 0.42);
+  color: #1e40af;
+}
+
+[data-theme="light"] .hero-eyebrow code {
+  color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.1);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+[data-theme="light"] .landing-page.api-portal .hero-eyebrow,
+[data-theme="light"] .landing-page.files-portal .hero-eyebrow,
+[data-theme="light"] .landing-page.mongodb-portal .hero-eyebrow,
+[data-theme="light"] .landing-page.contracts-portal .hero-eyebrow {
+  background: rgba(5, 150, 105, 0.22);
+  border-color: rgba(4, 120, 87, 0.45);
+  color: #065f46;
+}
+
+[data-theme="light"] .landing-page.api-portal .hero-eyebrow code,
+[data-theme="light"] .landing-page.files-portal .hero-eyebrow code,
+[data-theme="light"] .landing-page.mongodb-portal .hero-eyebrow code,
+[data-theme="light"] .landing-page.contracts-portal .hero-eyebrow code {
+  color: #047857;
+  background: rgba(4, 120, 87, 0.12);
+}
+
+[data-theme="light"] .landing-page.mobile-portal .hero-eyebrow {
+  background: rgba(234, 88, 12, 0.22);
+  border-color: rgba(194, 65, 12, 0.45);
+  color: #9a3412;
+}
+
+[data-theme="light"] .landing-page.mobile-portal .hero-eyebrow code {
+  color: #c2410c;
+  background: rgba(194, 65, 12, 0.12);
+}
+
+[data-theme="light"] .landing-page.kafka-portal .hero-eyebrow {
+  background: rgba(8, 145, 178, 0.22);
+  border-color: rgba(14, 116, 144, 0.45);
+  color: #155e75;
+}
+
+[data-theme="light"] .landing-page.kafka-portal .hero-eyebrow code {
+  color: #0e7490;
+  background: rgba(14, 116, 144, 0.12);
+}
+
+[data-theme="light"] .landing-page.i18n-portal .hero-eyebrow {
+  background: rgba(13, 148, 136, 0.22);
+  border-color: rgba(15, 118, 110, 0.45);
+  color: #115e59;
+}
+
+[data-theme="light"] .landing-page.i18n-portal .hero-eyebrow code {
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.12);
+}
+
+[data-theme="light"] .landing-page.graphql-portal .hero-eyebrow {
+  background: rgba(219, 39, 119, 0.2);
+  border-color: rgba(190, 24, 93, 0.42);
+  color: #9d174d;
+}
+
+[data-theme="light"] .landing-page.graphql-portal .hero-eyebrow code {
+  color: #be185d;
+  background: rgba(190, 24, 93, 0.1);
+}
+
+[data-theme="light"] .landing-page.visual-portal .hero-eyebrow {
+  background: rgba(225, 29, 72, 0.2);
+  border-color: rgba(190, 18, 60, 0.42);
+  color: #9f1239;
+}
+
+[data-theme="light"] .landing-page.visual-portal .hero-eyebrow code {
+  color: #be123c;
+  background: rgba(190, 18, 60, 0.1);
+}
+
+[data-theme="light"] .landing-page.a11y-portal .hero-eyebrow,
+[data-theme="light"] .landing-page.mfa-portal .hero-eyebrow,
+[data-theme="light"] .landing-page.perf-portal .hero-eyebrow {
+  background: rgba(109, 40, 217, 0.2);
+  border-color: rgba(91, 33, 182, 0.42);
+  color: #5b21b6;
+}
+
+[data-theme="light"] .landing-page.a11y-portal .hero-eyebrow code,
+[data-theme="light"] .landing-page.mfa-portal .hero-eyebrow code,
+[data-theme="light"] .landing-page.perf-portal .hero-eyebrow code {
+  color: #6d28d9;
+  background: rgba(91, 33, 182, 0.1);
+}
+
+[data-theme="light"] .landing-page.oauth-portal .hero-eyebrow,
+[data-theme="light"] .landing-page.stability-portal .hero-eyebrow {
+  background: rgba(217, 119, 6, 0.22);
+  border-color: rgba(180, 83, 9, 0.45);
+  color: #92400e;
+}
+
+[data-theme="light"] .landing-page.oauth-portal .hero-eyebrow code,
+[data-theme="light"] .landing-page.stability-portal .hero-eyebrow code {
+  color: #b45309;
+  background: rgba(180, 83, 9, 0.12);
+}
+
+[data-theme="light"] .landing-page.redis-portal .hero-eyebrow {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(185, 28, 28, 0.45);
+  color: #991b1b;
+}
+
+[data-theme="light"] .landing-page.redis-portal .hero-eyebrow code {
+  color: #b91c1c;
+  background: rgba(185, 28, 28, 0.1);
+}
+
+[data-theme="light"] .landing-page.docker-portal .hero-eyebrow,
+[data-theme="light"] .landing-page.ws-portal .hero-eyebrow {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(29, 78, 216, 0.42);
+  color: #1e40af;
+}
+
+[data-theme="light"] .landing-page.web-portal .hero-eyebrow {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(29, 78, 216, 0.42);
+  color: #1e40af;
+}
+
+[data-theme="light"] .landing-page.web-portal .hero-eyebrow code {
+  color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.1);
+}
+
+[data-theme="light"] .landing-page.docker-portal .hero-eyebrow code,
+[data-theme="light"] .landing-page.ws-portal .hero-eyebrow code {
+  color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.1);
+}
+
+[data-theme="light"] .landing-page.cicd-portal .hero-eyebrow {
+  background: rgba(67, 56, 202, 0.22);
+  border-color: rgba(55, 48, 163, 0.45);
+  color: #3730a3;
+}
+
+[data-theme="light"] .landing-page.cicd-portal .hero-eyebrow code {
+  color: #4338ca;
+  background: rgba(67, 56, 202, 0.12);
+}
+
+[data-theme="light"] .landing-page.bdd-portal .hero-eyebrow {
+  background: rgba(5, 150, 105, 0.22);
+  border-color: rgba(4, 120, 87, 0.45);
+  color: #065f46;
+}
+
+[data-theme="light"] .landing-page.bdd-portal .hero-eyebrow code {
+  color: #047857;
+  background: rgba(4, 120, 87, 0.12);
+}
+
+[data-theme="light"] .landing-page.cypress-portal .hero-eyebrow {
+  background: rgba(5, 150, 105, 0.22);
+  border-color: rgba(4, 120, 87, 0.45);
+  color: #065f46;
+}
+
+[data-theme="light"] .landing-page.cypress-portal .hero-eyebrow code {
+  color: #047857;
+  background: rgba(4, 120, 87, 0.12);
+}
+
+[data-theme="light"] .landing-page.pyramid-portal .hero-eyebrow {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #92400e;
+}
+
+[data-theme="light"] .landing-page.pyramid-portal .hero-eyebrow code {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+[data-theme="light"] .landing-page.playwright-portal .hero-eyebrow {
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(79, 70, 229, 0.4);
+  color: #3730a3;
+}
+
+[data-theme="light"] .landing-page.playwright-portal .hero-eyebrow code {
+  color: #4338ca;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-eyebrow {
+  background: rgba(0, 159, 227, 0.12);
+  border-color: rgba(0, 102, 153, 0.35);
+  color: #006699;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-eyebrow code {
+  color: #004466;
+  background: rgba(0, 119, 179, 0.1);
+}
+
+[data-theme="light"] .landing-page.restassured-portal .hero-eyebrow {
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(21, 128, 61, 0.35);
+  color: #15803d;
+}
+
+[data-theme="light"] .landing-page.restassured-portal .hero-eyebrow code {
+  color: #14532d;
+  background: rgba(22, 163, 74, 0.1);
+}

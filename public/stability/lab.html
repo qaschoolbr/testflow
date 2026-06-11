@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flaky Lab — TestFlow Stability</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/stability/css/landing.css" />
+  <link rel="stylesheet" href="/stability/css/lab.css" />
+  <link rel="stylesheet" href="/stability/css/stability.css" />
+</head>
+<body data-page="stability-lab" class="landing-page stability-portal stability-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="stability-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/stability/" class="portal-back-link" data-testid="nav-back-stability" aria-label="Back to Stability portal">←</a>
+        <a href="/stability/" class="logo" data-testid="stability-logo">
+          <span class="logo-mark" aria-hidden="true">FL</span>
+          TestFlow Stability
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Stability lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Flaky lab</span>
+        <a href="/api/stability/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="stability-lab-main">
+    <div class="stability-lab-toolbar" data-testid="lab-toolbar">
+      <div class="stability-lab-toolbar-stats">
+        <div class="stability-stat" data-testid="stat-scenarios">
+          <strong data-testid="stat-scenarios-value">8</strong>
+          <span>scenarios</span>
+        </div>
+        <div class="stability-stat" data-testid="stat-active">
+          <strong data-testid="stat-active-name">—</strong>
+          <span>in view</span>
+        </div>
+        <span class="stability-locator-pill" data-testid="locator-pill">
+          Prefer <code>data-testid</code>
+        </span>
+      </div>
+      <div class="stability-lab-toolbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-testid="reset-lab-btn">Reset all scenarios</button>
+      </div>
+    </div>
+
+    <p class="stability-banner" data-testid="lab-banner" role="status">
+      Intentionally unstable UI — practice explicit waits, auto-retry, and stable locators (<code>data-testid</code>).
+    </p>
+
+    <div class="stability-lab-layout">
+      <aside class="stability-sidebar" aria-label="Flaky scenarios">
+        <h3 class="stability-sidebar-title">Scenarios</h3>
+        <nav class="stability-scenario-nav" data-testid="scenario-nav"></nav>
+
+        <div class="stability-sidebar-tip">
+          <h4 class="stability-sidebar-tip-heading">Active strategy</h4>
+          <p class="stability-sidebar-tip-text" data-testid="active-strategy">Select a scenario</p>
+          <code class="stability-sidebar-testid" data-testid="active-testid">—</code>
+        </div>
+      </aside>
+
+      <div class="stability-lab-content" data-testid="stability-lab">
+        <section class="flaky-section" data-testid="scenario-delayed-button" id="delayed-button">
+          <header class="flaky-section-header">
+            <span class="flaky-section-num">01</span>
+            <div>
+              <h2>Delayed appearance</h2>
+              <p>Button appears after random 2–4s — use explicit wait, not fixed sleep.</p>
+            </div>
+          </header>
+          <div class="flaky-section-body">
+            <div class="flaky-stage" data-testid="delayed-stage">Waiting for action button…</div>
+            <button type="button" class="btn btn-primary hidden" data-testid="delayed-action-btn">Confirm action</button>
+            <p class="flaky-result" data-testid="delayed-result" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="flaky-section" data-testid="scenario-dynamic-id" id="dynamic-id">
+          <header class="flaky-section-header">
+            <span class="flaky-section-num">02</span>
+            <div>
+              <h2>Dynamic element ID</h2>
+              <p>ID changes every page load — use <code>data-testid="dynamic-target"</code>.</p>
+            </div>
+          </header>
+          <div class="flaky-section-body">
+            <button type="button" class="btn btn-secondary" data-testid="dynamic-target">Dynamic target</button>
+          </div>
+        </section>
+
+        <section class="flaky-section" data-testid="scenario-overlay" id="overlay">
+          <header class="flaky-section-header">
+            <span class="flaky-section-num">03</span>
+            <div>
+              <h2>Blocking overlay</h2>
+              <p>Overlay blocks interaction for 3 seconds on load.</p>
+            </div>
+          </header>
+          <div class="flaky-section-body flaky-section-body--overlay">
+            <div class="overlay-blocker" data-testid="overlay-blocker" aria-hidden="true">Loading…</div>
+            <button type="button" class="btn btn-primary" data-testid="overlay-action-btn">Submit form</button>
+            <p class="flaky-result" data-testid="overlay-result"></p>
+          </div>
+        </section>
+
+        <section class="flaky-section" data-testid="scenario-skeleton" id="skeleton">
+          <header class="flaky-section-header">
+            <span class="flaky-section-num">04</span>
+            <div>
+              <h2>Skeleton → content</h2>
+              <p>Placeholder replaced after simulated fetch.</p>
+            </div>
+          </header>
+          <div class="flaky-section-body">
+            <div data-testid="skeleton-container">
+              <div class="skeleton-lines" data-testid="skeleton-placeholder"><span></span><span></span><span></span></div>
+              <div class="hidden" data-testid="skeleton-content"><strong>User: Carol SDET</strong><p>Role: user · Last login: today</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="flaky-section" data-testid="scenario-stale" id="stale">
+          <header class="flaky-section-header">
+            <span class="flaky-section-num">05</span>
+            <div>
+              <h2>Stale element replace</h2>
+              <p>Click destroys and recreates the button node.</p>
+            </div>
+          </header>
+          <div class="flaky-section-body">
+            <div data-testid="stale-container"><button type="button" class="btn btn-secondary" data-testid="stale-btn">Click me (v1)</button></div>
+            <p class="flaky-result" data-testid="stale-result"></p>
+          </div>
+        </section>
+
+        <section class="flaky-section" data-testid="scenario-duplicate" id="duplicate">
+          <header class="flaky-section-header">
+            <span class="flaky-section-num">06</span>
+            <div>
+              <h2>Duplicate flash</h2>
+              <p>Two submit buttons briefly visible — use unique locator.</p>
+            </div>
+          </header>
+          <div class="flaky-section-body">
+            <div class="duplicate-row" data-testid="duplicate-container">
+              <button type="button" class="btn btn-primary" data-testid="duplicate-submit">Save</button>
+            </div>
+            <p class="flaky-result" data-testid="duplicate-result"></p>
+          </div>
+        </section>
+
+        <section class="flaky-section" data-testid="scenario-animated" id="animated">
+          <header class="flaky-section-header">
+            <span class="flaky-section-num">07</span>
+            <div>
+              <h2>Moving target</h2>
+              <p>Button animates horizontally — wait for stability.</p>
+            </div>
+          </header>
+          <div class="flaky-section-body">
+            <div class="animated-track"><button type="button" class="btn btn-primary animated-btn" data-testid="animated-btn">Catch me</button></div>
+            <p class="flaky-result" data-testid="animated-result"></p>
+          </div>
+        </section>
+
+        <section class="flaky-section" data-testid="scenario-race" id="race">
+          <header class="flaky-section-header">
+            <span class="flaky-section-num">08</span>
+            <div>
+              <h2>Race condition fetch</h2>
+              <p>Responses arrive out of order — assert final value.</p>
+            </div>
+          </header>
+          <div class="flaky-section-body">
+            <button type="button" class="btn btn-secondary" data-testid="race-trigger-btn">Trigger race</button>
+            <p class="flaky-counter" data-testid="race-counter">Counter: 0</p>
+            <p class="flaky-hint" data-testid="race-hint">Expected final value: <strong>42</strong></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="stability-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">FL</span>
+        TestFlow Stability
+      </div>
+      <p class="landing-footer-meta">
+        Scenarios: <code>GET /api/stability/meta</code> · Lab: <code>/stability/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/stability/">Stability portal</a>
+        <a href="/api/stability/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/stability/js/lab.js"></script>
+</body>
+</html>

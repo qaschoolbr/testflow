@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Stability — Flaky UI Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/stability/css/landing.css" />
+</head>
+<body data-page="stability-landing" class="landing-page stability-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="stability-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/stability/" class="logo" data-testid="stability-logo">
+          <span class="logo-mark" aria-hidden="true">FL</span>
+          TestFlow Stability
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Stability navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#scenarios" data-testid="nav-scenarios">Scenarios</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/stability/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="stability-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="stability-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Flaky UI training portal · <code>/stability/</code>
+          </p>
+          <h1>Master waits &amp; retries,<br /><span class="hero-gradient-text">intentionally unstable UI</span></h1>
+          <p class="hero-lead">
+            Eight real-world flakiness patterns — delayed elements, dynamic IDs, overlays, skeletons,
+            stale nodes, duplicate flashes, moving targets, and race conditions. Every scenario exposes
+            stable <code>data-testid</code> anchors for the fix.
+          </p>
+          <div class="hero-actions">
+            <a href="/stability/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open flaky lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="stability-credentials">
+            <span class="hero-credentials-label">Locator rule</span>
+            <code>data-testid</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>getByRole</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>auto-retry</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="stability-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/stability/img/hero-flaky.svg"
+              data-hero-dark="/stability/img/hero-flaky.svg"
+              data-hero-light="/stability/img/hero-flaky-light.svg"
+              alt="Illustration of a flaky UI lab with skeleton loaders, overlays, and retry states"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--flaky-1" data-testid="stability-hero-badge-scenarios">8 scenarios</div>
+            <div class="hero-preview-badge hero-preview-badge--flaky-2" data-testid="stability-hero-badge-retry">Retry logic</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Stability highlights" data-testid="stability-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-scenarios"><strong>8</strong><span>Flaky patterns</span></div>
+        <div class="stat-item" data-testid="stat-testid"><strong>data-testid</strong><span>Stable anchors</span></div>
+        <div class="stat-item" data-testid="stat-retry"><strong>Auto</strong><span>Retry built-in</span></div>
+        <div class="stat-item" data-testid="stat-frameworks"><strong>All</strong><span>E2E frameworks</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="stability-tools-heading" data-testid="stability-tools-section">
+      <div class="section-inner">
+        <p id="stability-tools-heading" class="section-eyebrow">Practice stability with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-selenium">Selenium</span>
+          <span class="framework-badge" data-testid="fw-wdio">WebdriverIO</span>
+          <span class="framework-badge" data-testid="fw-testcafe">TestCafe</span>
+          <span class="framework-badge" data-testid="fw-puppeteer">Puppeteer</span>
+        </div>
+        <p class="stability-formats-note">
+          Prefer <code>data-testid</code> over dynamic IDs — scenario metadata via
+          <code>GET /api/stability/meta</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features stability-pages-map" aria-labelledby="pages-heading" data-testid="stability-pages-section">
+      <div class="section-inner stability-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Stability</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive lab under <code>/stability/</code> —
+            eight flaky UI patterns with stable anchors.
+          </p>
+        </div>
+
+        <div class="stability-pages-row" data-testid="stability-pages-row">
+          <a href="/stability/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="stability-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Stability home</h3>
+            <p>Flaky scenarios, fix strategies, API reference, snippets, and training path.</p>
+            <code class="page-path">/stability/</code>
+          </a>
+          <a href="/stability/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="stability-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">⚡</div>
+            <h3>Flaky UI lab</h3>
+            <p>Trigger each instability pattern live — deep-link sections with hash anchors.</p>
+            <code class="page-path">/stability/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note stability-pages-note" data-testid="pages-note">
+          Deep-link a scenario: <code>/stability/lab.html#race</code> — transfer skills to
+          <a href="/web/">TestFlow Web</a> for real app navigation flows.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="stability-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Stability workflow</p>
+          <h2 id="workflow-heading">Trigger → fail → fix</h2>
+          <p class="section-subtitle">
+            Each lab section breaks predictably — write a test that survives without arbitrary
+            <code>sleep()</code>.
+          </p>
+        </div>
+
+        <div class="stability-workflow-panel" data-testid="workflow-panel">
+          <div class="stability-flow-grid">
+            <article class="stability-flow-card" data-testid="flow-step-1">
+              <span class="stability-flow-step">1</span>
+              <h3>Trigger the pattern</h3>
+              <p>Open a lab section — delayed button, overlay, race fetch, etc.</p>
+              <p class="stability-flow-response">Observe the instability manually before automating.</p>
+            </article>
+            <article class="stability-flow-card" data-testid="flow-step-2">
+              <span class="stability-flow-step">2</span>
+              <h3>Write a naive test</h3>
+              <p>Use dynamic IDs or fixed <code>sleep(3000)</code> — watch it flake on CI.</p>
+              <p class="stability-flow-response">Reproduce the failure reliably in your framework.</p>
+            </article>
+            <article class="stability-flow-card" data-testid="flow-step-3">
+              <span class="stability-flow-step">3</span>
+              <h3>Apply the fix</h3>
+              <p>Swap to <code>data-testid</code>, explicit waits, and framework auto-retry.</p>
+              <p class="stability-flow-response">Assert on final stable state — not intermediate DOM.</p>
+            </article>
+          </div>
+          <div class="stability-chip-grid">
+            <div class="stability-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/stability/meta</span></div>
+            <div class="stability-chip" data-testid="chip-lab"><strong>Lab</strong><span>/stability/lab.html</span></div>
+            <div class="stability-chip" data-testid="chip-race"><strong>Race</strong><span>#race anchor</span></div>
+            <div class="stability-chip" data-testid="chip-web"><strong>Web</strong><span>/web/ E2E</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="strategies" class="features features--compact" aria-labelledby="strategies-heading" data-testid="stability-strategies-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Fix patterns</p>
+          <h2 id="strategies-heading">Naive vs resilient approach</h2>
+          <p class="section-subtitle">
+            Three pillars — pick the right locator, wait for the right state, and let the framework retry.
+          </p>
+        </div>
+
+        <div class="stability-fix-compare" data-testid="fix-compare">
+          <article class="stability-step-card stability-step-card--naive" data-testid="fix-step-naive">
+            <div class="stability-step-card-head">
+              <span class="stability-step-badge">Naive</span>
+              <code class="stability-step-endpoint">sleep + dynamic ID</code>
+            </div>
+            <pre>await page.waitForTimeout(3000)
+await page.click('#btn-' + randomId)
+// Flakes when delay &gt; 3s or ID changes</pre>
+            <p class="stability-step-desc">Brittle — timing and DOM coupling cause CI failures.</p>
+          </article>
+          <span class="stability-step-vs" aria-hidden="true">→</span>
+          <article class="stability-step-card stability-step-card--fixed" data-testid="fix-step-resilient">
+            <div class="stability-step-card-head">
+              <span class="stability-step-badge stability-step-badge--fixed">Resilient</span>
+              <code class="stability-step-endpoint">testid + explicit wait</code>
+            </div>
+            <pre>const btn = page.getByTestId('delayed-action-btn')
+await expect(btn).toBeVisible({ timeout: 5000 })
+await btn.click()
+// Survives random 2–4s delay</pre>
+            <p class="stability-step-desc">Stable anchor + framework retry — no hard-coded sleep.</p>
+          </article>
+        </div>
+
+        <div class="stability-strategy-grid">
+          <article class="stability-strategy-card" data-testid="strategy-locators">
+            <span class="stability-strategy-icon" aria-hidden="true">◎</span>
+            <h3>Resilient locators</h3>
+            <p>Use <code>data-testid</code>, roles, and accessible names — never dynamic IDs or brittle XPath.</p>
+          </article>
+          <article class="stability-strategy-card" data-testid="strategy-waits">
+            <span class="stability-strategy-icon" aria-hidden="true">◷</span>
+            <h3>Explicit waits</h3>
+            <p>Wait for visibility, hidden state, or stable text — avoid hard-coded <code>sleep(3000)</code>.</p>
+          </article>
+          <article class="stability-strategy-card" data-testid="strategy-retry">
+            <span class="stability-strategy-icon" aria-hidden="true">↻</span>
+            <h3>Smart retry</h3>
+            <p>Playwright auto-retries actions; Cypress retries assertions — configure timeouts, not retries blindly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenarios" class="features features--compact" aria-labelledby="scenarios-heading" data-testid="stability-scenarios-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Lab scenarios</p>
+          <h2 id="scenarios-heading">What you'll practice</h2>
+          <p class="section-subtitle">
+            Each pattern breaks in a predictable way — open the <a href="/stability/lab.html">lab</a> section
+            and write a test that survives the instability.
+          </p>
+        </div>
+        <div class="stability-scenario-grid" data-testid="scenario-grid">
+          <a href="/stability/lab.html#delayed-button" class="stability-scenario-card" data-testid="scenario-delayed-button">
+            <span class="stability-scenario-num">01</span>
+            <h3>Delayed appearance</h3>
+            <p>Button renders after a random 2–4s delay — use explicit wait, not fixed sleep.</p>
+            <div class="stability-strategy-tags">
+              <span>waitForSelector</span><span>expect.poll</span><span>cy.get timeout</span>
+            </div>
+            <code class="stability-scenario-testid">data-testid="delayed-action-btn"</code>
+            <span class="stability-scenario-link">Open in lab →</span>
+          </a>
+          <a href="/stability/lab.html#dynamic-id" class="stability-scenario-card" data-testid="scenario-dynamic-id">
+            <span class="stability-scenario-num">02</span>
+            <h3>Dynamic element ID</h3>
+            <p>Target ID changes on every page load — prefer <code>data-testid</code> or role locators.</p>
+            <div class="stability-strategy-tags">
+              <span>data-testid</span><span>getByRole</span><span>CSS attribute</span>
+            </div>
+            <code class="stability-scenario-testid">data-testid="dynamic-target"</code>
+            <span class="stability-scenario-link">Open in lab →</span>
+          </a>
+          <a href="/stability/lab.html#overlay" class="stability-scenario-card" data-testid="scenario-overlay">
+            <span class="stability-scenario-num">03</span>
+            <h3>Blocking overlay</h3>
+            <p>Full-screen overlay blocks clicks for 3s — wait for detachment or invisibility.</p>
+            <div class="stability-strategy-tags">
+              <span>waitFor hidden</span><span>isVisible</span><span>overlay handler</span>
+            </div>
+            <code class="stability-scenario-testid">data-testid="overlay-action-btn"</code>
+            <span class="stability-scenario-link">Open in lab →</span>
+          </a>
+          <a href="/stability/lab.html#skeleton" class="stability-scenario-card" data-testid="scenario-skeleton">
+            <span class="stability-scenario-num">04</span>
+            <h3>Skeleton → content</h3>
+            <p>Placeholder skeleton replaced by real content after fetch simulation.</p>
+            <div class="stability-strategy-tags">
+              <span>stable text</span><span>networkidle</span><span>final state</span>
+            </div>
+            <code class="stability-scenario-testid">data-testid="skeleton-content"</code>
+            <span class="stability-scenario-link">Open in lab →</span>
+          </a>
+          <a href="/stability/lab.html#stale" class="stability-scenario-card" data-testid="scenario-stale">
+            <span class="stability-scenario-num">05</span>
+            <h3>Stale element replace</h3>
+            <p>Click re-renders the button node — classic stale element reference.</p>
+            <div class="stability-strategy-tags">
+              <span>re-query locator</span><span>auto-retry</span><span>fresh reference</span>
+            </div>
+            <code class="stability-scenario-testid">data-testid="stale-btn"</code>
+            <span class="stability-scenario-link">Open in lab →</span>
+          </a>
+          <a href="/stability/lab.html#duplicate" class="stability-scenario-card" data-testid="scenario-duplicate">
+            <span class="stability-scenario-num">06</span>
+            <h3>Duplicate flash</h3>
+            <p>Two identical submit buttons briefly coexist — enforce strict / unique locators.</p>
+            <div class="stability-strategy-tags">
+              <span>first()</span><span>filter visible</span><span>unique testid</span>
+            </div>
+            <code class="stability-scenario-testid">data-testid="duplicate-submit"</code>
+            <span class="stability-scenario-link">Open in lab →</span>
+          </a>
+          <a href="/stability/lab.html#animated" class="stability-scenario-card" data-testid="scenario-animated">
+            <span class="stability-scenario-num">07</span>
+            <h3>Moving target</h3>
+            <p>Button animates position — click may miss without actionability checks.</p>
+            <div class="stability-strategy-tags">
+              <span>scrollIntoView</span><span>actionability</span><span>wait stable</span>
+            </div>
+            <code class="stability-scenario-testid">data-testid="animated-btn"</code>
+            <span class="stability-scenario-link">Open in lab →</span>
+          </a>
+          <a href="/stability/lab.html#race" class="stability-scenario-card" data-testid="scenario-race">
+            <span class="stability-scenario-num">08</span>
+            <h3>Race condition fetch</h3>
+            <p>Multiple API responses arrive out of order — assert on final stable value.</p>
+            <div class="stability-strategy-tags">
+              <span>waitForResponse</span><span>mock order</span><span>retry assertion</span>
+            </div>
+            <code class="stability-scenario-testid">data-testid="race-counter"</code>
+            <span class="stability-scenario-link">Open in lab →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="stability-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Stability portal endpoints</h2>
+          <p class="section-subtitle">
+            Scenario metadata for dynamic test generation — interactive UI at
+            <a href="/stability/lab.html">/stability/lab.html</a>.
+          </p>
+        </div>
+        <div class="stability-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/stability/meta</span>
+            </div>
+            <p>Portal metadata — scenario list, <code>testId</code> anchors, and recommended strategies.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/stability/lab.html</span>
+            </div>
+            <p>Interactive lab — eight sections with deep-link anchors like <code>#delayed-button</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-health">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/health</span>
+            </div>
+            <p>Smoke gate before E2E — verify sandbox is up before flaky scenario runs.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-web">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/web/</span>
+            </div>
+            <p>Transfer skills — real app navigation with stable selectors after lab practice.</p>
+          </article>
+        </div>
+        <p class="stability-formats-note stability-formats-note--center">
+          Lab UI: <strong><a href="/stability/lab.html">/stability/lab.html</a></strong> —
+          trigger each pattern manually before writing automation.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="stability-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">From manual exploration to stable CI runs.</p>
+        </div>
+        <div class="stability-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/stability/lab.html">Explore manually</a></h4>
+            <p>Open the lab and trigger each scenario by hand — note timing and DOM changes.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Write a failing test</h4>
+            <p>Start with a naive locator or fixed sleep — watch it flake on CI.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Apply the fix</h4>
+            <p>Swap to <code>data-testid</code>, add explicit waits, and use framework retry.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Pair with Web portal</h4>
+            <p>Transfer skills to <a href="/web/">/web/</a> E2E flows with real app navigation.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/stability/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open flaky lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="stability-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Survive the flaky lab</h2>
+          <p class="section-subtitle">
+            Copy these patterns for delayed buttons and race conditions — run against
+            <code>/stability/lab.html</code> in your E2E suite.
+          </p>
+        </div>
+        <div class="stability-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-playwright">
+            <div class="snippet-card-header">Playwright — delayed button</div>
+            <pre>await page.goto('/stability/lab.html#delayed-button')
+
+const btn = page.getByTestId('delayed-action-btn')
+await expect(btn).toBeVisible({ timeout: 5000 })
+await btn.click()
+
+await expect(page.getByTestId('delayed-result'))
+  .toContainText('Action confirmed')</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-cypress">
+            <div class="snippet-card-header">Cypress — race condition</div>
+            <pre>cy.visit('/stability/lab.html#race')
+cy.get('[data-testid="race-trigger-btn"]').click()
+
+cy.get('[data-testid="race-counter"]', { timeout: 8000 })
+  .should('contain', 'Counter: 42')</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-selenium">
+            <div class="snippet-card-header">Selenium — overlay wait</div>
+            <pre>driver.get(baseUrl + "/stability/lab.html#overlay")
+wait = WebDriverWait(driver, 10)
+wait.until(EC.invisibility_of_element_located(
+    (By.CSS_SELECTOR, '[data-testid="blocking-overlay"]')
+))
+driver.find_element(
+    By.CSS_SELECTOR, '[data-testid="overlay-action-btn"]').click()</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="stability-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Flakiness is intentional here</h2>
+          <p>
+            Eight controlled instability patterns — practice waits and retries in the
+            <a href="/stability/lab.html">flaky UI lab</a> before debugging real CI failures.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/stability/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open flaky lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="stability-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">FL</span>
+        TestFlow Stability
+      </div>
+      <p class="landing-footer-meta">
+        Scenarios: <code>GET /api/stability/meta</code> · Lab: <code>/stability/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/stability/lab.html">Flaky UI lab</a>
+        <a href="/api/stability/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

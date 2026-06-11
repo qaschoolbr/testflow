@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perf Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/perf/css/landing.css" />
+  <link rel="stylesheet" href="/perf/css/perf.css" />
+</head>
+<body data-page="perf-lab" class="landing-page perf-portal perf-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header perf-lab-header" data-testid="perf-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/perf/" class="portal-back-link" data-testid="nav-back-perf" aria-label="Back to Perf portal">←</a>
+        <a href="/perf/" class="logo" data-testid="perf-logo">
+          <span class="logo-mark" aria-hidden="true">PF</span>
+          TestFlow Perf
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Perf lab navigation">
+        <a href="/perf/" data-testid="nav-portal">Portal</a>
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Lab</span>
+        <a href="/api/perf/meta" class="btn btn-primary landing-nav-cta" data-testid="nav-meta" target="_blank" rel="noopener noreferrer">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="perf-lab-main">
+    <div class="perf-lab-toolbar">
+      <div class="perf-lab-toolbar-inner">
+        <div class="perf-lab-intro">
+          <p class="perf-lab-eyebrow" data-testid="lab-eyebrow">
+            <span class="perf-lab-eyebrow-dot"></span>
+            Load testing surface · <code>/perf/lab.html</code>
+          </p>
+          <h1 class="perf-lab-title" data-testid="lab-title">Performance lab</h1>
+          <p class="perf-lab-lead" data-testid="lab-lead">
+            Run delay, payload, spike, pagination, concurrent, and chunked scenarios against
+            <code>/api/perf/*</code> — ideal for k6, Artillery, and Playwright timing checks.
+          </p>
+        </div>
+        <div class="perf-lab-stats" aria-label="Lab highlights" data-testid="lab-stats">
+          <div class="perf-lab-stat"><strong>6</strong><span>Scenarios</span></div>
+          <div class="perf-lab-stat"><strong>k6</strong><span>Ready</span></div>
+          <div class="perf-lab-stat"><strong>Live</strong><span>Timing</span></div>
+        </div>
+      </div>
+
+      <nav class="perf-scenario-nav" aria-label="Quick scenario select" data-testid="scenario-nav">
+        <button type="button" class="perf-scenario-chip is-active" data-scenario="delay" data-testid="scenario-chip-delay">Delay</button>
+        <button type="button" class="perf-scenario-chip" data-scenario="payload" data-testid="scenario-chip-payload">Payload</button>
+        <button type="button" class="perf-scenario-chip" data-scenario="spike" data-testid="scenario-chip-spike">Spike</button>
+        <button type="button" class="perf-scenario-chip" data-scenario="paged" data-testid="scenario-chip-paged">Paged</button>
+        <button type="button" class="perf-scenario-chip" data-scenario="concurrent" data-testid="scenario-chip-concurrent">Concurrent</button>
+        <button type="button" class="perf-scenario-chip" data-scenario="chunked" data-testid="scenario-chip-chunked">Chunked</button>
+      </nav>
+
+      <div class="perf-stats" data-testid="stats-bar" role="status" aria-live="polite" aria-atomic="true">
+        <div class="perf-stats-inner">
+          <p class="perf-stats-label">
+            <span class="perf-stats-dot" aria-hidden="true"></span>
+            Live stats
+          </p>
+          <dl class="perf-stats-metrics">
+            <div class="perf-stats-metric">
+              <dt>Requests</dt>
+              <dd data-testid="stats-requests">—</dd>
+            </div>
+            <div class="perf-stats-metric">
+              <dt>Bytes sent</dt>
+              <dd data-testid="stats-bytes">—</dd>
+            </div>
+            <div class="perf-stats-metric">
+              <dt>Session started</dt>
+              <dd data-testid="stats-started"><time datetime="">—</time></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="perf-lab-shell">
+      <aside class="perf-sidebar" data-testid="perf-sidebar">
+        <div class="perf-control-panel">
+          <div class="perf-control-head">
+            <h2>Scenario runner</h2>
+            <p>Pick a scenario and measure client-side response time.</p>
+          </div>
+
+          <label class="perf-field">
+            <span class="perf-field-label">Scenario</span>
+            <select data-testid="scenario-select" aria-label="Performance scenario">
+              <option value="delay">Delay (500ms)</option>
+              <option value="payload">Payload (2KB)</option>
+              <option value="spike">Latency spike</option>
+              <option value="paged">Paginated list</option>
+              <option value="concurrent">Concurrent load</option>
+              <option value="chunked">Chunked stream</option>
+            </select>
+          </label>
+
+          <p class="perf-endpoint-hint" data-testid="scenario-endpoint" aria-live="polite">
+            <span class="perf-method perf-method-get" data-testid="scenario-method">GET</span>
+            <code>/api/perf/delay?ms=500</code>
+          </p>
+
+          <button type="button" class="btn btn-primary btn-block" data-testid="run-btn">Run scenario</button>
+          <button type="button" class="btn btn-secondary btn-block" data-testid="reset-btn">Reset stats</button>
+
+          <div class="perf-run-status-wrap">
+            <span class="perf-run-status-label">Last run</span>
+            <span class="perf-run-status" data-testid="run-status">Ready</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="perf-panel" data-testid="perf-result-panel" aria-labelledby="perf-panel-heading">
+        <div class="perf-panel-header">
+          <h2 id="perf-panel-heading">Response</h2>
+          <span class="perf-panel-meta">JSON · client timing included</span>
+        </div>
+        <pre class="perf-output" data-testid="result-output">Select a scenario and run.</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="landing-footer perf-lab-footer" data-testid="perf-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">PF</span>
+        <span>TestFlow Perf · Lab</span>
+      </div>
+      <p class="landing-footer-meta">
+        Scenarios: <code>/api/perf/*</code> · Reset: <code>POST /api/perf/reset</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/perf/">Perf portal</a>
+        <a href="/api/perf/meta">API meta JSON</a>
+        <a href="/roadmap/">QA roadmap</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/perf/js/lab.js"></script>
+</body>
+</html>

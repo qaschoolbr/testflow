@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="QA training hub illustration">
+  <defs>
+    <linearGradient id="hub-bg-l" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b82f6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#eef2ff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="hub-accent-l" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="hub-shadow-l" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#hub-bg-l)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="44" y="44" width="56" height="10" rx="5" fill="#ef4444" opacity="0.85"/>
+  <rect x="108" y="44" width="56" height="10" rx="5" fill="#f59e0b" opacity="0.85"/>
+  <rect x="172" y="44" width="56" height="10" rx="5" fill="#22c55e" opacity="0.85"/>
+  <text x="60" y="74" fill="#1d4ed8" font-family="ui-monospace,monospace" font-size="11">automation sandbox &#183; QA hub</text>
+  <g filter="url(#hub-shadow-l)" transform="translate(240 178) scale(1.18) translate(-240 -178)">
+    <circle cx="240" cy="178" r="58" fill="#f8fafc" stroke="url(#hub-accent-l)" stroke-width="2.5"/>
+    <text x="240" y="172" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="16" font-weight="800">QA</text>
+    <text x="240" y="192" text-anchor="middle" fill="#2563eb" font-family="system-ui,sans-serif" font-size="10" font-weight="600">Sandbox</text>
+    <circle cx="118" cy="118" r="26" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="118" y="123" text-anchor="middle" fill="#1d4ed8" font-size="9" font-family="system-ui,sans-serif" font-weight="700">WEB</text>
+    <circle cx="362" cy="118" r="26" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="362" y="123" text-anchor="middle" fill="#047857" font-size="9" font-family="system-ui,sans-serif" font-weight="700">API</text>
+    <circle cx="92" cy="248" r="26" fill="#ecfeff" stroke="#06b6d4" stroke-width="2"/>
+    <text x="92" y="253" text-anchor="middle" fill="#0e7490" font-size="9" font-family="system-ui,sans-serif" font-weight="700">WS</text>
+    <circle cx="388" cy="248" r="26" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="388" y="253" text-anchor="middle" fill="#b45309" font-size="9" font-family="system-ui,sans-serif" font-weight="700">KF</text>
+    <circle cx="240" cy="272" r="26" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>
+    <text x="240" y="277" text-anchor="middle" fill="#be185d" font-size="9" font-family="system-ui,sans-serif" font-weight="700">MOB</text>
+    <line x1="144" y1="132" x2="188" y2="158" stroke="#3b82f6" stroke-width="2" opacity="0.45"/>
+    <line x1="336" y1="132" x2="292" y2="158" stroke="#10b981" stroke-width="2" opacity="0.45"/>
+    <line x1="118" y1="228" x2="192" y2="198" stroke="#06b6d4" stroke-width="2" opacity="0.45"/>
+    <line x1="362" y1="228" x2="288" y2="198" stroke="#f59e0b" stroke-width="2" opacity="0.45"/>
+    <line x1="240" y1="234" x2="240" y2="246" stroke="#ec4899" stroke-width="2" opacity="0.45"/>
+  </g>
+  <rect x="44" y="296" width="392" height="28" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="60" y="314" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">Cypress &#183; Playwright &#183; pytest &#183; Appium &#183; k6</text>
+</svg>

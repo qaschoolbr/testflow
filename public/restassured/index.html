@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow REST Assured — API Testing Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/restassured/css/landing.css" />
+</head>
+<body data-page="restassured-landing" class="landing-page restassured-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="restassured-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/restassured/" class="logo" data-testid="restassured-logo">
+          <span class="logo-mark" aria-hidden="true">RA</span>
+          TestFlow REST Assured
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow REST Assured navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#lessons" data-testid="nav-lessons">Lessons</a>
+        <a href="#patterns" data-testid="nav-patterns">Patterns</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/restassured/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="restassured-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="restassured-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            REST Assured training portal · <code>/restassured/</code>
+          </p>
+          <h1>Learn REST Assured API testing,<br /><span class="hero-gradient-text">Given · When · Then</span></h1>
+          <p class="hero-lead">
+            Interactive playground with 13 guided lessons — practice <code>given()</code>, <code>.statusCode()</code>,
+            <code>.body()</code>, <code>.extract().path()</code>, and Bearer auth against live REST endpoints.
+            Then point your real Java test suite at this sandbox.
+          </p>
+          <div class="hero-actions">
+            <a href="/restassured/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open spec playground</a>
+            <a href="/pyramid/" class="btn btn-secondary btn-lg" data-testid="hero-pyramid-btn">Explore test pyramid</a>
+          </div>
+          <div class="hero-credentials" data-testid="restassured-credentials">
+            <span class="hero-credentials-label">Real API target</span>
+            <code>RestAssured.baseURI = http://localhost:5050</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="restassured-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/restassured/img/hero-restassured.svg"
+              data-hero-dark="/restassured/img/hero-restassured.svg"
+              data-hero-light="/restassured/img/hero-restassured-light.svg"
+              alt="Illustration of REST Assured specs calling REST API endpoints"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--ra-1" data-testid="restassured-hero-badge-lessons">13 lessons</div>
+            <div class="hero-preview-badge hero-preview-badge--ra-2" data-testid="restassured-hero-badge-playground">Live API</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow REST Assured highlights" data-testid="restassured-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-lessons"><strong>13</strong><span>Guided lessons</span></div>
+        <div class="stat-item" data-testid="stat-categories"><strong>6</strong><span>Topic categories</span></div>
+        <div class="stat-item" data-testid="stat-bdd"><strong>BDD</strong><span>Given / When / Then</span></div>
+        <div class="stat-item" data-testid="stat-hamcrest"><strong>Hamcrest</strong><span>JSON matchers</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="restassured-ecosystem-heading" data-testid="restassured-ecosystem-section">
+      <div class="section-inner">
+        <p id="restassured-ecosystem-heading" class="section-eyebrow">Practice REST Assured with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-junit">JUnit 5</span>
+          <span class="framework-badge" data-testid="fw-testng">TestNG</span>
+          <span class="framework-badge" data-testid="fw-hamcrest">Hamcrest</span>
+          <span class="framework-badge" data-testid="fw-jsonpath">JsonPath</span>
+          <span class="framework-badge" data-testid="fw-maven">Maven</span>
+          <span class="framework-badge" data-testid="fw-github">GitHub Actions</span>
+        </div>
+        <p class="restassured-formats-note">
+          Lessons served via <code>GET /api/restassured/lessons</code> — practice in the
+          <a href="/restassured/lab.html">playground</a>, then run against <a href="/api/">TestFlow REST API</a> or any sandbox portal.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features restassured-pages-map" aria-labelledby="pages-heading" data-testid="restassured-pages-section">
+      <div class="section-inner restassured-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow REST Assured</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/restassured/</code> —
+            lessons and metadata via <code>/api/restassured/*</code>.
+          </p>
+        </div>
+
+        <div class="restassured-pages-row" data-testid="restassured-pages-row">
+          <a href="/restassured/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="restassured-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>REST Assured home</h3>
+            <p>BDD workflow, lesson catalog, Hamcrest patterns, API reference, and training path.</p>
+            <code class="page-path">/restassured/</code>
+          </a>
+          <a href="/restassured/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="restassured-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">▶</div>
+            <h3>Spec playground</h3>
+            <p>Edit Java specs, run against live REST endpoints, read the assertion log — 13 interactive lessons.</p>
+            <code class="page-path">/restassured/lab.html</code>
+          </a>
+          <a href="/pytest/" class="feature-card feature-card--link" data-testid="page-pytest">
+            <span class="restassured-page-tag" data-testid="pages-group-pytest">Python</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">PY</div>
+            <h3>Pytest portal</h3>
+            <p>Same API layer, Python stack — compare pytest + httpx with REST Assured syntax.</p>
+            <code class="page-path">/pytest/</code>
+          </a>
+        </div>
+
+        <p class="pages-note restassured-pages-note" data-testid="pages-note">
+          Deep-link a lesson: <code>/restassured/lab.html?lesson=auth-login</code> — pair with
+          <a href="/api/docs.html">Swagger UI</a> for OpenAPI exploration and
+          <a href="/contracts/">Contracts portal</a> for schema validation.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="restassured-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Given → When → Then</h2>
+          <p class="section-subtitle">
+            REST Assured reads like BDD — setup request context, execute HTTP call, assert response with Hamcrest.
+          </p>
+        </div>
+
+        <div class="restassured-workflow-panel" data-testid="workflow-panel">
+          <div class="restassured-flow-steps" data-testid="workflow-steps">
+            <article class="restassured-flow-step" data-testid="flow-given">
+              <span class="step-num">1</span>
+              <h4>Given</h4>
+              <p>Setup — <code>.contentType(JSON)</code>, <code>.header()</code>, <code>.queryParam()</code>, <code>.body()</code>.</p>
+            </article>
+            <article class="restassured-flow-step" data-testid="flow-when">
+              <span class="step-num">2</span>
+              <h4>When</h4>
+              <p>Execute — <code>.get()</code>, <code>.post()</code>, <code>.put()</code>, <code>.delete()</code>.</p>
+            </article>
+            <article class="restassured-flow-step" data-testid="flow-then">
+              <span class="step-num">3</span>
+              <h4>Then</h4>
+              <p>Assert — <code>.statusCode(200)</code>, <code>.body("path", equalTo(...))</code>.</p>
+            </article>
+          </div>
+          <div class="chip-grid">
+            <div class="chip" data-testid="chip-given"><strong>Given</strong><span>given().contentType(JSON)</span></div>
+            <div class="chip" data-testid="chip-when"><strong>When</strong><span>.get("/api/users")</span></div>
+            <div class="chip" data-testid="chip-then"><strong>Then</strong><span>.statusCode(200)</span></div>
+            <div class="chip" data-testid="chip-extract"><strong>Extract</strong><span>.extract().path("token")</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons" class="features features--compact" aria-labelledby="lessons-heading" data-testid="restassured-lessons-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Playground catalog</p>
+          <h2 id="lessons-heading">Interactive lessons by category</h2>
+          <p class="section-subtitle">
+            13 lessons across 6 categories — each hits live endpoints in the
+            <a href="/restassured/lab.html">playground</a>.
+          </p>
+        </div>
+
+        <div class="lesson-grid" data-testid="lesson-grid">
+          <article class="lesson-card" data-testid="lesson-cat-basics">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Basics &amp; Assertions</span>
+                <span class="lesson-difficulty">4 lessons</span>
+              </div>
+              <h3>BDD flow and HTTP checks</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-gwt">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">BDD</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">given().when().get().then()</code>
+                  <span class="lesson-cmd-desc">Given / When / Then structure</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-status">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.statusCode(200)</code>
+                  <span class="lesson-cmd-desc">Verify HTTP status codes</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-body">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.body("users", not(empty()))</code>
+                  <span class="lesson-cmd-desc">JsonPath + Hamcrest matchers</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-error">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">NEG</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.statusCode(401)</code>
+                  <span class="lesson-cmd-desc">Negative tests — expect failures</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/restassured/lab.html?lesson=given-when-then" class="lesson-play-link" data-testid="basics-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-crud">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">CRUD</span>
+                <span class="lesson-difficulty">4 lessons</span>
+              </div>
+              <h3>REST resource lifecycle</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-get">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">GET</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.when().get("/api/users")</code>
+                  <span class="lesson-cmd-desc">List resources</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-post">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">POST</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.body(json).post("/api/users")</code>
+                  <span class="lesson-cmd-desc">Create with JSON body</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-query">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">QRY</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.queryParam("role", "admin")</code>
+                  <span class="lesson-cmd-desc">Filter with query params</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-delete">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">DEL</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.delete("/api/users/" + id)</code>
+                  <span class="lesson-cmd-desc">Remove and verify 404</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/restassured/lab.html?lesson=get-users" class="lesson-play-link" data-testid="crud-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-auth">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Auth &amp; Extraction</span>
+                <span class="lesson-difficulty">3 lessons</span>
+              </div>
+              <h3>Tokens and chained calls</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-login">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">AUTH</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.post("/api/auth/login")</code>
+                  <span class="lesson-cmd-desc">Capture JWT token</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-bearer">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">AUTH</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.header("Authorization", "Bearer " + token)</code>
+                  <span class="lesson-cmd-desc">Protected routes</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-extract">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">EXT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.extract().path("user.id")</code>
+                  <span class="lesson-cmd-desc">Reuse IDs across requests</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/restassured/lab.html?lesson=auth-login" class="lesson-play-link" data-testid="auth-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-advanced">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Advanced</span>
+                <span class="lesson-difficulty lesson-difficulty--advanced">2 lessons</span>
+              </div>
+              <h3>Content-Type and full flows</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-json">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">CT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">.contentType(JSON)</code>
+                  <span class="lesson-cmd-desc">JSON request bodies</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-crud-flow">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">FLW</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">POST → GET → PUT in one @Test</code>
+                  <span class="lesson-cmd-desc">Full CRUD mini scenario</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/restassured/lab.html?lesson=crud-flow" class="lesson-play-link" data-testid="advanced-play-link">Open in playground →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="patterns" class="features features--compact" aria-labelledby="patterns-heading" data-testid="restassured-patterns-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Test patterns</p>
+          <h2 id="patterns-heading">REST Assured vs pytest</h2>
+          <p class="section-subtitle">
+            Both target the integration layer — Java BDD syntax with Hamcrest vs Python plain asserts with httpx.
+          </p>
+        </div>
+
+        <div class="restassured-schema-compare" data-testid="pattern-compare">
+          <article class="schema-card schema-card--good" data-testid="pattern-ra">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">REST Assured</span>
+              <span class="schema-label">Java / BDD</span>
+            </div>
+            <pre>given()
+  .when().get("/api/users")
+  .then()
+    .statusCode(200)
+    .body("total", greaterThan(0));</pre>
+          </article>
+          <span class="schema-vs" aria-hidden="true">vs</span>
+          <article class="schema-card schema-card--good" data-testid="pattern-pytest">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">pytest</span>
+              <span class="schema-label">Python</span>
+            </div>
+            <pre>def test_users(client):
+    r = client.get("/api/users")
+    assert r.status_code == 200
+    assert r.json()["total"] >= 1</pre>
+          </article>
+        </div>
+
+        <div class="command-grid" data-testid="command-grid">
+          <span class="command-chip" data-testid="cmd-given">given()</span>
+          <span class="command-chip" data-testid="cmd-when">when()</span>
+          <span class="command-chip" data-testid="cmd-then">then()</span>
+          <span class="command-chip" data-testid="cmd-status">statusCode()</span>
+          <span class="command-chip" data-testid="cmd-body">body()</span>
+          <span class="command-chip" data-testid="cmd-header">header()</span>
+          <span class="command-chip" data-testid="cmd-query">queryParam()</span>
+          <span class="command-chip" data-testid="cmd-extract">extract().path()</span>
+          <span class="command-chip" data-testid="cmd-equal">equalTo()</span>
+          <span class="command-chip" data-testid="cmd-hamcrest">Hamcrest</span>
+        </div>
+
+        <p class="selector-note" data-testid="pattern-note">
+          Compare with the <a href="/pytest/">Pytest portal</a> for the same endpoints in Python —
+          both sit in the integration layer of the <a href="/pyramid/">test pyramid</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="restassured-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">REST Assured portal endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/restassured</code>. Try them in the
+            <a href="/restassured/lab.html">playground</a> or fetch from your test suite.
+          </p>
+        </div>
+        <div class="restassured-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/restassured/meta</span>
+            </div>
+            <p>Portal metadata — categories, lesson list, command index, and lab URL.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lessons">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/restassured/lessons</span>
+            </div>
+            <p>All lessons with Java code samples and API target info for the playground.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lesson-id">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/restassured/lessons/:id</span>
+            </div>
+            <p>Single lesson — e.g. <code>auth-login</code>, <code>crud-flow</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/restassured/lab.html</span>
+            </div>
+            <p>Interactive playground — edit, run, and deep-link with <code>?lesson=</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="restassured-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">Run each step in the playground or wire into your real Maven/Gradle project.</p>
+        </div>
+        <div class="restassured-journey-steps" data-testid="restassured-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/restassured/lab.html?lesson=given-when-then">Given / When / Then</a></h4>
+            <p>Start with the BDD chain — <code>given().when().get().then().statusCode()</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4><a href="/restassured/lab.html?lesson=json-body">JSON assertions</a></h4>
+            <p>Practice <code>.body()</code> with Hamcrest — equalTo, not(empty()), greaterThan.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/restassured/lab.html?lesson=auth-bearer">Auth + extract</a></h4>
+            <p>Login, <code>.extract().path("token")</code>, call protected routes.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/api/">Real suite on TestFlow API</a></h4>
+            <p>Set <code>RestAssured.baseURI</code> to <code>localhost:5050</code> — wire CI from <a href="/cicd/">CI/CD portal</a>.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/restassured/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open spec playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="automation" class="features features--compact" aria-labelledby="automation-heading" data-testid="restassured-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Run against this sandbox</h2>
+          <p class="section-subtitle">Copy these patterns into your Java project — set base URI to this hub.</p>
+        </div>
+        <div class="restassured-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-setup">
+            <div class="snippet-card-header">@BeforeAll — base URI</div>
+            <pre>@BeforeAll
+static void setup() {
+    RestAssured.baseURI = "http://localhost:5050";
+    RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
+}</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-users">
+            <div class="snippet-card-header">UsersApiTest.java</div>
+            <pre>@Test
+void listUsers() {
+    given()
+    .when()
+        .get("/api/users")
+    .then()
+        .statusCode(200)
+        .body("users", not(empty()));
+}</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-auth">
+            <div class="snippet-card-header">Login + Bearer</div>
+            <pre>String token =
+    given()
+        .contentType(JSON)
+        .body(Map.of(
+            "email", "demo@automation.io",
+            "password", "Demo123!"
+        ))
+    .when()
+        .post("/api/auth/login")
+    .then()
+        .statusCode(200)
+        .extract().path("token");</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="restassured-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to practice REST Assured specs?</h2>
+          <p>
+            13 interactive lessons with live REST endpoints — then point your Java project at
+            <code>http://localhost:5050</code> and run against <a href="/api/">TestFlow REST API</a>.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/restassured/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="restassured-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">RA</span>
+        TestFlow REST Assured
+      </div>
+      <p class="landing-footer-meta">
+        Lessons: <code>GET /api/restassured/lessons</code> · Lab: <code>/restassured/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/pytest/">Pytest portal</a>
+        <a href="/restassured/lab.html">Spec playground</a>
+        <a href="/api/restassured/meta">API meta JSON</a>
+        <a href="https://rest-assured.io/" rel="noopener noreferrer">REST Assured docs</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

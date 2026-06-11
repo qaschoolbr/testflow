@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow OAuth — Auth & Token Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/oauth/css/landing.css" />
+</head>
+<body data-page="oauth-landing" class="landing-page oauth-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="oauth-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/oauth/" class="logo" data-testid="oauth-logo">
+          <span class="logo-mark" aria-hidden="true">OA</span>
+          TestFlow OAuth
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow OAuth navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#flow" data-testid="nav-flow">Auth flow</a>
+        <a href="#grants" data-testid="nav-grants">Grants</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/oauth/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="oauth-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="oauth-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            OAuth &amp; token training portal · <code>/oauth/</code>
+          </p>
+          <h1>Practice auth flows,<br /><span class="hero-gradient-text">multiple token types</span></h1>
+          <p class="hero-lead">
+            Authorization code, client credentials, refresh token, and legacy password grant —
+            with JWT, opaque Bearer, API key, and Basic auth on protected resources.
+          </p>
+          <div class="hero-actions">
+            <a href="/oauth/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open OAuth lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="oauth-demo-credentials">
+            <span class="hero-credentials-label">Demo user</span>
+            <code>demo@automation.io</code>
+            <span class="hero-credentials-sep">/</span>
+            <code>Demo123!</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="oauth-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/oauth/img/hero-oauth.svg"
+              data-hero-dark="/oauth/img/hero-oauth.svg"
+              data-hero-light="/oauth/img/hero-oauth-light.svg"
+              alt="Illustration of OAuth authorize and token exchange flow"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--oauth" data-testid="oauth-hero-badge-oauth">OAuth 2.0</div>
+            <div class="hero-preview-badge hero-preview-badge--token" data-testid="oauth-hero-badge-tokens">4 token types</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow OAuth highlights" data-testid="oauth-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-grants"><strong>4</strong><span>Grant types</span></div>
+        <div class="stat-item" data-testid="stat-tokens"><strong>4</strong><span>Token types</span></div>
+        <div class="stat-item" data-testid="stat-clients"><strong>5</strong><span>OAuth clients</span></div>
+        <div class="stat-item" data-testid="stat-endpoints"><strong>7</strong><span>API endpoints</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="oauth-tools-heading" data-testid="oauth-tools-section">
+      <div class="section-inner">
+        <p id="oauth-tools-heading" class="section-eyebrow">Automate OAuth with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-restassured">REST Assured</span>
+          <span class="framework-badge" data-testid="fw-postman">Postman</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+        </div>
+        <p class="oauth-formats-note">
+          Five registered clients with different grant and token combinations — discover via
+          <code>GET /api/oauth/meta</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features oauth-pages-map" aria-labelledby="pages-heading" data-testid="oauth-pages-section">
+      <div class="section-inner oauth-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow OAuth</h2>
+          <p class="section-subtitle">
+            Portal docs and auth flow UI under <code>/oauth/</code> —
+            token exchange and resource APIs on server routes below.
+          </p>
+        </div>
+
+        <div class="oauth-pages-row" data-testid="oauth-pages-row">
+          <a href="/oauth/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="oauth-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>OAuth home</h3>
+            <p>Grant types, token schemes, client registry, API reference, and training path.</p>
+            <code class="page-path">/oauth/</code>
+          </a>
+          <a href="/oauth/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="oauth-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--auth" aria-hidden="true">🔐</div>
+            <h3>OAuth lab</h3>
+            <p>Run all grant types, PKCE toggle, call protected/userinfo/introspect, reset lab state.</p>
+            <code class="page-path">/oauth/lab.html</code>
+          </a>
+          <a href="/oauth/authorize.html" class="feature-card feature-card--link" data-testid="page-authorize">
+            <span class="oauth-page-tag" data-testid="pages-group-flow">Flow</span>
+            <div class="feature-icon feature-icon--forms" aria-hidden="true">✓</div>
+            <h3>Consent screen</h3>
+            <p>Simulated authorize UI — reached via <code>GET /oauth/authorize</code> redirect.</p>
+            <code class="page-path">/oauth/authorize.html</code>
+          </a>
+          <a href="/oauth/callback.html" class="feature-card feature-card--link" data-testid="page-callback">
+            <span class="oauth-page-tag" data-testid="pages-group-callback">Callback</span>
+            <div class="feature-icon feature-icon--async" aria-hidden="true">↩</div>
+            <h3>Callback</h3>
+            <p>Receives auth code from redirect — forwards to lab for token exchange.</p>
+            <code class="page-path">/oauth/callback.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note oauth-pages-note" data-testid="pages-note">
+          Auth code flow: <code>GET /oauth/authorize</code> → consent → callback with <code>code</code> →
+          <code>POST /oauth/token</code>. Reset with <code>POST /api/oauth/reset</code> between runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="flow" class="features features--compact" aria-labelledby="flow-heading" data-testid="oauth-flow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Auth code flow</p>
+          <h2 id="flow-heading">Authorize → token → protected</h2>
+          <p class="section-subtitle">
+            The most common OAuth pattern — consent screen issues a code, token endpoint returns
+            credentials, protected resource validates the scheme.
+          </p>
+        </div>
+
+        <div class="oauth-workflow-panel" data-testid="workflow-panel">
+          <div class="oauth-flow-grid">
+            <article class="oauth-flow-card" data-testid="flow-step-1">
+              <span class="oauth-flow-step">1</span>
+              <h3>Authorize</h3>
+              <p><code>GET /oauth/authorize</code> with <code>client_id</code>, <code>redirect_uri</code>, and <code>scope</code>.</p>
+              <p class="oauth-flow-response">Redirects to consent — returns <code>code</code> on approval.</p>
+            </article>
+            <article class="oauth-flow-card" data-testid="flow-step-2">
+              <span class="oauth-flow-step">2</span>
+              <h3>Exchange code</h3>
+              <p><code>POST /oauth/token</code> with <code>grant_type=authorization_code</code> and the auth code.</p>
+              <p class="oauth-flow-response">Returns <code>access_token</code>, optional <code>refresh_token</code> and <code>id_token</code>.</p>
+            </article>
+            <article class="oauth-flow-card" data-testid="flow-step-3">
+              <span class="oauth-flow-step">3</span>
+              <h3>Call protected</h3>
+              <p><code>GET /api/oauth/protected</code> with Bearer, API key, or Basic auth header.</p>
+              <p class="oauth-flow-response">Validates JWT, opaque token, API key, or Basic credentials.</p>
+            </article>
+          </div>
+          <div class="oauth-chip-grid">
+            <div class="oauth-chip" data-testid="chip-authorize"><strong>Authorize</strong><span>GET /oauth/authorize</span></div>
+            <div class="oauth-chip" data-testid="chip-token"><strong>Token</strong><span>POST /oauth/token</span></div>
+            <div class="oauth-chip" data-testid="chip-protected"><strong>Protected</strong><span>GET /api/oauth/protected</span></div>
+            <div class="oauth-chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/oauth/reset</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="grants" class="features features--compact" aria-labelledby="grants-heading" data-testid="oauth-grants-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">OAuth 2.0 flows</p>
+          <h2 id="grants-heading">Grant types</h2>
+          <p class="section-subtitle">
+            Each registered client supports specific grants and returns a configured token format.
+          </p>
+        </div>
+
+        <div class="oauth-token-compare" data-testid="token-compare">
+          <article class="oauth-step-card oauth-step-card--1" data-testid="token-step-authorize">
+            <div class="oauth-step-card-head">
+              <span class="oauth-step-badge">Authorize</span>
+              <code class="oauth-step-endpoint">GET /oauth/authorize</code>
+            </div>
+            <pre>?client_id=sandbox-web
+&amp;redirect_uri=…/callback
+&amp;response_type=code
+&amp;scope=openid profile</pre>
+            <p class="oauth-step-desc">User approves scopes on the consent screen.</p>
+          </article>
+          <span class="oauth-step-vs" aria-hidden="true">→</span>
+          <article class="oauth-step-card oauth-step-card--2" data-testid="token-step-exchange">
+            <div class="oauth-step-card-head">
+              <span class="oauth-step-badge oauth-step-badge--success">Token</span>
+              <code class="oauth-step-endpoint">POST /oauth/token</code>
+            </div>
+            <pre>{
+  "access_token": "eyJhbG…",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "sandbox-rt-…"
+}</pre>
+            <p class="oauth-step-desc">Exchange code for tokens — format depends on client.</p>
+          </article>
+        </div>
+
+        <div class="grant-grid">
+          <article class="grant-card" data-testid="grant-auth-code">
+            <span class="grant-badge">Auth code</span>
+            <h3>Authorization code (+ PKCE)</h3>
+            <p>Consent screen → code → token exchange. Client <code>sandbox-spa</code> requires PKCE.</p>
+          </article>
+          <article class="grant-card" data-testid="grant-client-credentials">
+            <span class="grant-badge grant-badge--m2m">M2M</span>
+            <h3>Client credentials</h3>
+            <p>Machine-to-machine with <code>sandbox-service</code> — returns API key format.</p>
+          </article>
+          <article class="grant-card" data-testid="grant-refresh">
+            <span class="grant-badge grant-badge--refresh">Refresh</span>
+            <h3>Refresh token</h3>
+            <p>Rotate access tokens without re-authenticating the user.</p>
+          </article>
+          <article class="grant-card" data-testid="grant-password">
+            <span class="grant-badge grant-badge--legacy">Legacy</span>
+            <h3>Resource owner password</h3>
+            <p>Legacy grant via <code>sandbox-legacy</code> — for testing deprecated flows only.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tokens" class="features features--compact" aria-labelledby="tokens-heading" data-testid="oauth-tokens-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Authentication schemes</p>
+          <h2 id="tokens-heading">Token types</h2>
+          <p class="section-subtitle">Protected resource accepts all schemes — test each in the <a href="/oauth/lab.html">lab</a>.</p>
+        </div>
+
+        <div class="token-type-grid">
+          <article class="token-type-card" data-testid="token-jwt">
+            <span class="token-type-label">Bearer</span>
+            <h3>JWT</h3>
+            <p>HS256-signed access token with <code>sub</code>, <code>scope</code>, <code>exp</code>. Optional <code>id_token</code>.</p>
+            <code>Authorization: Bearer eyJhbG…</code>
+          </article>
+          <article class="token-type-card" data-testid="token-opaque">
+            <span class="token-type-label">Bearer</span>
+            <h3>Opaque</h3>
+            <p>Server-side token in memory. Introspect via <code>POST /api/oauth/introspect</code>.</p>
+            <code>Authorization: Bearer sandbox-at-…</code>
+          </article>
+          <article class="token-type-card" data-testid="token-api-key">
+            <span class="token-type-label">Header</span>
+            <h3>API Key</h3>
+            <p>Returned by client_credentials grant. Send as header or Bearer.</p>
+            <code>X-API-Key: sandbox-api-key-…</code>
+          </article>
+          <article class="token-type-card" data-testid="token-basic">
+            <span class="token-type-label">Basic</span>
+            <h3>Basic Auth</h3>
+            <p>Direct email:password base64 — no token exchange required.</p>
+            <code>Authorization: Basic base64(email:pass)</code>
+          </article>
+        </div>
+
+        <div class="oauth-clients-panel" data-testid="clients-panel">
+          <h3 class="oauth-clients-heading" data-testid="clients-heading">Registered clients</h3>
+          <div class="client-table-wrap">
+            <table class="client-table" data-testid="oauth-clients-table">
+              <thead>
+                <tr><th>Client ID</th><th>Grants</th><th>Token</th><th>PKCE</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>sandbox-web</code></td><td>auth_code, refresh</td><td>jwt</td><td>No</td></tr>
+                <tr><td><code>sandbox-spa</code></td><td>auth_code, refresh</td><td>opaque</td><td>Required</td></tr>
+                <tr><td><code>sandbox-service</code></td><td>client_credentials</td><td>api_key</td><td>—</td></tr>
+                <tr><td><code>sandbox-legacy</code></td><td>password, refresh</td><td>jwt</td><td>—</td></tr>
+                <tr><td><code>sandbox-mobile</code></td><td>auth_code, refresh</td><td>opaque</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="oauth-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">OAuth portal endpoints</h2>
+          <p class="section-subtitle">
+            Scoped to this portal — try them in the <a href="/oauth/lab.html">lab</a> or from your test suite.
+          </p>
+        </div>
+        <div class="oauth-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-authorize">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/oauth/authorize</span>
+            </div>
+            <p>Start auth code flow — redirects to consent when <code>approved</code> is missing.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-token">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/oauth/token</span>
+            </div>
+            <p>Exchange code, run client_credentials, password, or refresh grant.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/oauth/meta</span>
+            </div>
+            <p>Issuer, endpoints, demo user, clients, grant and token types.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-protected">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/oauth/protected</span>
+            </div>
+            <p>Protected resource — JWT, opaque, API key, or Basic auth.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-userinfo">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/oauth/userinfo</span>
+            </div>
+            <p>User profile for valid Bearer tokens.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-introspect">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/oauth/introspect</span>
+            </div>
+            <p>Token metadata — active flag, scopes, expiry.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/oauth/reset</span>
+            </div>
+            <p>Clear issued codes and tokens — use between test runs.</p>
+          </article>
+        </div>
+        <p class="oauth-formats-note oauth-formats-note--center">
+          Interactive UI: <strong><a href="/oauth/lab.html">/oauth/lab.html</a></strong> —
+          PKCE toggle and live token introspection in the dev tools panel.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="oauth-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From client pick to refresh</h2>
+          <p class="section-subtitle">Walk each grant in the lab, then codify token exchange in your suite.</p>
+        </div>
+        <div class="oauth-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/oauth/lab.html">Pick client</a></h4>
+            <p>Choose a client — JWT, opaque, or API key output format.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Run grant</h4>
+            <p>Auth code, client credentials, or password grant in the lab.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Get token</h4>
+            <p>Capture <code>access_token</code> and optional <code>refresh_token</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Call /protected</h4>
+            <p>Verify the auth scheme works on <code>GET /api/oauth/protected</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-5">
+            <span class="journey-step-num">5</span>
+            <h4>Introspect</h4>
+            <p>Check opaque token metadata via <code>POST /api/oauth/introspect</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-6">
+            <span class="journey-step-num">6</span>
+            <h4>Refresh</h4>
+            <p>Rotate access token without re-login using the refresh grant.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/oauth/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open OAuth lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="oauth-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Automate from your test suite</h2>
+          <p class="section-subtitle">
+            Copy these patterns into Playwright, pytest, or REST Assured — reset with
+            <code>POST /api/oauth/reset</code> in teardown.
+          </p>
+        </div>
+        <div class="oauth-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright-oauth">
+            <div class="snippet-card-header">Playwright — client credentials</div>
+            <pre>const token = await request.post('/oauth/token', {
+  data: {
+    grant_type: 'client_credentials',
+    client_id: 'sandbox-service',
+    client_secret: 'service-secret-demo',
+  },
+})
+const { access_token } = await token.json()
+const res = await request.get('/api/oauth/protected', {
+  headers: { 'X-API-Key': access_token },
+})
+expect(res.ok()).toBeTruthy()</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest-oauth">
+            <div class="snippet-card-header">pytest — password grant</div>
+            <pre>def test_password_grant(client):
+    r = client.post("/oauth/token", json={
+        "grant_type": "password",
+        "client_id": "sandbox-legacy",
+        "client_secret": "legacy-secret-demo",
+        "username": "demo@automation.io",
+        "password": "Demo123!",
+    })
+    token = r.json()["access_token"]
+    me = client.get("/api/oauth/userinfo",
+        headers={"Authorization": f"Bearer {token}"})
+    assert me.json()["email"] == "demo@automation.io"</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-restassured-oauth">
+            <div class="snippet-card-header">REST Assured — introspect</div>
+            <pre>given()
+    .contentType("application/json")
+    .body(Map.of("token", accessToken))
+.when()
+    .post("/api/oauth/introspect")
+.then()
+    .statusCode(200)
+    .body("active", equalTo(true))</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="oauth-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No OAuth provider setup required</h2>
+          <p>
+            In-memory token broker starts with <code>npm start</code> — practice grants in the
+            <a href="/oauth/lab.html">OAuth lab</a> then wire into CI.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/oauth/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open OAuth lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="oauth-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">OA</span>
+        TestFlow OAuth
+      </div>
+      <p class="landing-footer-meta">
+        Token: <code>POST /oauth/token</code> · Lab: <code>/oauth/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/oauth/lab.html">OAuth lab</a>
+        <a href="/api/oauth/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

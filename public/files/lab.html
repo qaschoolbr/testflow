@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Files Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/files/css/landing.css" />
+  <link rel="stylesheet" href="/files/css/lab.css" />
+</head>
+<body data-page="files-lab" class="landing-page files-portal files-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+  <header class="landing-header" data-testid="files-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/files/" class="portal-back-link" data-testid="nav-back" aria-label="Back to Files portal">←</a>
+        <a href="/files/" class="logo" data-testid="files-logo">
+          <span class="logo-mark" aria-hidden="true">FL</span>
+          TestFlow Files
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Files lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Upload lab</span>
+        <a href="/api/files/list" data-testid="nav-list">API list</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="files-lab-main">
+    <p class="files-lab-banner" data-testid="lab-banner">Multipart upload training — max 5MB · txt, csv, json, pdf, png, jpg, zip</p>
+    <div class="files-body">
+      <aside class="files-sidebar">
+        <div class="files-dropzone" data-testid="dropzone">Drop file here or click to upload</div>
+        <input type="file" data-testid="file-input" hidden aria-label="File upload" />
+        <button type="button" class="btn btn-secondary" data-testid="reset-btn">Reset uploads</button>
+        <h3 class="files-sidebar-title">Uploaded files</h3>
+        <ul class="files-list" data-testid="files-list"></ul>
+      </aside>
+      <section class="files-panel">
+        <div class="files-panel-header">Upload response</div>
+        <pre class="files-output" data-testid="upload-output">Upload a file to see response.</pre>
+      </section>
+    </div>
+  </main>
+  <footer class="landing-footer" data-testid="files-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">FL</span> TestFlow Files</div>
+      <p class="landing-footer-meta">Base path: <code>/api/files</code> · Lab: <code>/files/lab.html</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/files/">Files portal</a>
+        <a href="/api/files/list">API list JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/files/js/lab.js"></script>
+</body>
+</html>

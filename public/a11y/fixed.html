@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A11y Lab — Fixed Version</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/a11y/css/landing.css" />
+  <link rel="stylesheet" href="/a11y/css/lab.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js"></script>
+</head>
+<body data-page="lab-fixed" class="landing-page a11y-portal a11y-lab-page a11y-lab-fixed">
+  <a href="#main-content" class="a11y-skip-link-fixed" data-testid="skip-to-content">Skip to main content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header a11y-lab-header" data-testid="a11y-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/a11y/" class="portal-back-link" data-testid="nav-back" aria-label="Back to A11y portal">←</a>
+        <a href="/a11y/" class="logo" data-testid="a11y-logo">
+          <span class="logo-mark" aria-hidden="true">A11y</span>
+          TestFlow A11y
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow A11y lab navigation">
+        <a href="/a11y/" data-testid="nav-portal">Portal</a>
+        <a href="/a11y/lab.html" data-testid="nav-lab-issues">Issues lab</a>
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-fixed">Fixed version</span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="a11y-lab-main">
+    <div class="a11y-lab-toolbar" role="region" aria-label="Lab overview">
+      <div class="a11y-lab-toolbar-inner">
+        <div class="a11y-lab-intro">
+          <p class="a11y-lab-eyebrow" data-testid="lab-eyebrow">
+            <span class="a11y-lab-eyebrow-dot a11y-lab-eyebrow-dot--success"></span>
+            Corrected patterns · <code>/a11y/fixed.html</code>
+          </p>
+          <h1 class="a11y-lab-title" data-testid="lab-title">Fixed version</h1>
+          <p class="a11y-lab-lead" data-testid="lab-lead">
+            Accessible implementations of the same scenarios — proper labels, contrast, keyboard support, and ARIA.
+            Compare side-by-side with the
+            <a href="/a11y/lab.html">issues lab</a> and verify with axe.
+          </p>
+        </div>
+        <div class="a11y-lab-stats" aria-label="Lab stats" data-testid="lab-stats">
+          <div class="a11y-lab-stat a11y-lab-stat--success"><strong>8</strong><span>Sections</span></div>
+          <div class="a11y-lab-stat a11y-lab-stat--success"><strong>0</strong><span>Target violations</span></div>
+          <div class="a11y-lab-stat a11y-lab-stat--success"><strong>axe</strong><span>Verify</span></div>
+        </div>
+      </div>
+
+      <div class="a11y-lab-banner fixed" data-testid="lab-banner" role="status">
+        <span class="a11y-lab-banner-icon" aria-hidden="true">✓</span>
+        <span>This page demonstrates <strong>corrected accessibility patterns</strong>. Compare with the <a href="/a11y/lab.html">issues lab</a>.</span>
+      </div>
+
+      <nav class="a11y-section-nav" aria-label="Jump to lab section" data-testid="lab-section-nav">
+        <a href="#images" class="a11y-section-nav-link" data-section="images">Images</a>
+        <a href="#forms" class="a11y-section-nav-link" data-section="forms">Forms</a>
+        <a href="#contrast" class="a11y-section-nav-link" data-section="contrast">Contrast</a>
+        <a href="#keyboard" class="a11y-section-nav-link" data-section="keyboard">Keyboard</a>
+        <a href="#headings" class="a11y-section-nav-link" data-section="headings">Headings</a>
+        <a href="#links" class="a11y-section-nav-link" data-section="links">Links</a>
+        <a href="#tables" class="a11y-section-nav-link" data-section="tables">Tables</a>
+        <a href="#modal" class="a11y-section-nav-link" data-section="modal">Modal</a>
+      </nav>
+    </div>
+
+    <div class="a11y-lab-shell">
+      <aside class="a11y-lab-sidebar" aria-label="Verification tools" data-testid="lab-sidebar">
+        <div class="axe-results-panel axe-results-panel--fixed" data-testid="axe-panel">
+          <div class="axe-panel-head">
+            <h2>Verify with axe</h2>
+            <p>Should report zero or minimal WCAG violations on this page.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-block a11y-good-focus" data-testid="run-axe-btn" id="fixed-axe-btn">Run axe scan</button>
+          <div class="axe-results-body" data-testid="axe-results-fixed">
+            <p class="axe-empty">Click “Run axe scan” to verify this page.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main-content" class="a11y-lab-content" data-testid="main-content">
+        <section class="a11y-section a11y-section--fixed" aria-labelledby="fixed-images-heading" data-testid="section-images-fixed" id="images">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num a11y-section-num--success" aria-hidden="true">01</span>
+            <div class="a11y-section-heading">
+              <h2 id="fixed-images-heading">Images</h2>
+              <p>Proper alt text and decorative handling</p>
+            </div>
+            <span class="a11y-rule-tag a11y-rule-tag--pass">image-alt ✓</span>
+          </div>
+          <div class="a11y-demo-well a11y-demo-well--good">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect fill='%23a855f7' width='120' height='80'/%3E%3C/svg%3E"
+                 alt="Purple placeholder banner for product showcase" width="120" height="80" data-testid="good-img-alt" />
+            <div class="a11y-demo-row">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle fill='%23c084fc' cx='12' cy='12' r='10'/%3E%3C/svg%3E"
+                   alt="" role="presentation" width="24" height="24" data-testid="good-img-decorative" />
+              <p class="a11y-hint a11y-hint--good a11y-hint--inline">Decorative image uses empty <code>alt=""</code></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="a11y-section a11y-section--fixed" aria-labelledby="fixed-forms-heading" data-testid="section-forms-fixed" id="forms">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num a11y-section-num--success" aria-hidden="true">02</span>
+            <div class="a11y-section-heading">
+              <h2 id="fixed-forms-heading">Forms</h2>
+              <p>Labels, errors, and required fields</p>
+            </div>
+            <span class="a11y-rule-tag a11y-rule-tag--pass">label ✓</span>
+          </div>
+          <div class="a11y-demo-well a11y-demo-well--good">
+            <form class="a11y-good-form" data-testid="good-form" novalidate>
+              <div class="a11y-field-group">
+                <label for="good-name" class="a11y-required">Full name</label>
+                <input type="text" id="good-name" class="a11y-demo-input a11y-good-focus" data-testid="good-input-name" aria-required="true" />
+              </div>
+              <div class="a11y-field-group">
+                <label for="good-email" class="a11y-required">Email address</label>
+                <input type="email" id="good-email" class="a11y-demo-input a11y-good-focus" data-testid="good-input-email" aria-required="true"
+                       aria-describedby="good-email-error" aria-invalid="false" />
+                <span id="good-email-error" class="a11y-error-msg" role="alert" data-testid="good-error-linked" hidden></span>
+              </div>
+              <button type="submit" class="btn btn-primary a11y-good-focus" data-testid="good-form-submit">Submit</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="a11y-section a11y-section--fixed" aria-labelledby="fixed-contrast-heading" data-testid="section-contrast-fixed" id="contrast">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num a11y-section-num--success" aria-hidden="true">03</span>
+            <div class="a11y-section-heading">
+              <h2 id="fixed-contrast-heading">Color &amp; contrast</h2>
+              <p>Sufficient contrast and text labels</p>
+            </div>
+            <span class="a11y-rule-tag a11y-rule-tag--pass">color-contrast ✓</span>
+          </div>
+          <div class="a11y-demo-well a11y-demo-well--good">
+            <p class="a11y-good-contrast" data-testid="good-contrast">
+              This text meets WCAG AA contrast requirements.
+            </p>
+            <p class="a11y-demo-label">Order status:</p>
+            <ul class="a11y-status-list" data-testid="good-status-labels">
+              <li><span class="a11y-color-dot red" aria-hidden="true"></span> <span>Failed — payment declined</span></li>
+              <li><span class="a11y-color-dot green" aria-hidden="true"></span> <span>Success — order confirmed</span></li>
+            </ul>
+            <p class="a11y-hint a11y-hint--good">Status includes text labels, not color alone</p>
+          </div>
+        </section>
+
+        <section class="a11y-section a11y-section--fixed" aria-labelledby="fixed-keyboard-heading" data-testid="section-keyboard-fixed" id="keyboard">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num a11y-section-num--success" aria-hidden="true">04</span>
+            <div class="a11y-section-heading">
+              <h2 id="fixed-keyboard-heading">Keyboard</h2>
+              <p>Proper buttons and focus styles</p>
+            </div>
+            <span class="a11y-rule-tag a11y-rule-tag--pass">keyboard ✓</span>
+          </div>
+          <div class="a11y-demo-well a11y-demo-well--good">
+            <div class="a11y-demo-row">
+              <button type="button" class="btn btn-primary a11y-good-focus" data-testid="good-button">Real button (keyboard accessible)</button>
+              <button type="button" class="a11y-icon-btn-good a11y-good-focus" data-testid="good-icon-button" aria-label="Open settings">⚙</button>
+            </div>
+            <p class="a11y-hint a11y-hint--good">Native buttons with visible focus and accessible names</p>
+          </div>
+        </section>
+
+        <section class="a11y-section a11y-section--fixed" aria-labelledby="fixed-headings-heading" data-testid="section-headings-fixed" id="headings">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num a11y-section-num--success" aria-hidden="true">05</span>
+            <div class="a11y-section-heading">
+              <h2 id="fixed-headings-heading">Heading structure</h2>
+              <p>Sequential heading levels</p>
+            </div>
+            <span class="a11y-rule-tag a11y-rule-tag--pass">heading-order ✓</span>
+          </div>
+          <div class="a11y-demo-well a11y-demo-well--good">
+            <h3 data-testid="good-heading-order">Proper h3 under h2</h3>
+            <p class="a11y-hint a11y-hint--good">Heading hierarchy is sequential (h2 → h3)</p>
+          </div>
+        </section>
+
+        <section class="a11y-section a11y-section--fixed" aria-labelledby="fixed-links-heading" data-testid="section-links-fixed" id="links">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num a11y-section-num--success" aria-hidden="true">06</span>
+            <div class="a11y-section-heading">
+              <h2 id="fixed-links-heading">Links</h2>
+              <p>Descriptive link text</p>
+            </div>
+            <span class="a11y-rule-tag a11y-rule-tag--pass">link-name ✓</span>
+          </div>
+          <div class="a11y-demo-well a11y-demo-well--good">
+            <p class="a11y-demo-text">
+              <a href="#" data-testid="good-link-text" class="a11y-good-focus">Read the full accessibility report (PDF)</a>
+            </p>
+          </div>
+        </section>
+
+        <section class="a11y-section a11y-section--fixed" aria-labelledby="fixed-tables-heading" data-testid="section-tables-fixed" id="tables">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num a11y-section-num--success" aria-hidden="true">07</span>
+            <div class="a11y-section-heading">
+              <h2 id="fixed-tables-heading">Tables</h2>
+              <p>Headers with scope</p>
+            </div>
+            <span class="a11y-rule-tag a11y-rule-tag--pass">th-has-data-cells ✓</span>
+          </div>
+          <div class="a11y-demo-well a11y-demo-well--good">
+            <table class="a11y-table-good" data-testid="good-table">
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Widget</td><td>$9.99</td></tr>
+                <tr><td>Gadget</td><td>$14.99</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="a11y-section a11y-section--fixed" aria-labelledby="fixed-modal-heading" data-testid="section-modal-fixed" id="modal">
+          <div class="a11y-section-header">
+            <span class="a11y-section-num a11y-section-num--success" aria-hidden="true">08</span>
+            <div class="a11y-section-heading">
+              <h2 id="fixed-modal-heading">Modal dialog</h2>
+              <p>ARIA, focus trap, and Escape key</p>
+            </div>
+            <span class="a11y-rule-tag a11y-rule-tag--pass">aria-dialog-name ✓</span>
+          </div>
+          <div class="a11y-demo-well a11y-demo-well--good">
+            <button type="button" class="btn btn-secondary a11y-good-focus" data-testid="good-modal-open">Open accessible modal</button>
+            <p class="a11y-hint a11y-hint--good">Modal uses <code>role="dialog"</code>, focus trap, and Escape to close</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="landing-footer a11y-lab-footer" data-testid="a11y-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">A11y</span> TestFlow A11y</div>
+      <p class="landing-footer-meta">Fixed lab: <code>/a11y/fixed.html</code> · Issues: <code>/a11y/lab.html</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/a11y/">A11y portal</a>
+        <a href="/a11y/lab.html">Issues lab</a>
+        <a href="/roadmap/">QA roadmap</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="a11y-modal-backdrop" data-testid="good-modal-backdrop" hidden aria-hidden="true">
+    <div class="a11y-modal" role="dialog" aria-modal="true" aria-labelledby="good-modal-title" data-testid="good-modal">
+      <h2 id="good-modal-title">Accessible modal</h2>
+      <p>Focus is trapped. Press Escape to close.</p>
+      <div class="a11y-modal-actions">
+        <button type="button" class="btn btn-primary a11y-good-focus" data-testid="good-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/a11y/js/a11y-lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow BDD — Gherkin Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/bdd/css/landing.css" />
+</head>
+<body data-page="bdd-landing" class="landing-page bdd-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="bdd-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/bdd/" class="logo" data-testid="bdd-logo">
+          <span class="logo-mark" aria-hidden="true">BD</span>
+          TestFlow BDD
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow BDD navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#features" data-testid="nav-features">Features</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/bdd/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="bdd-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="bdd-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            BDD training portal · <code>/bdd/</code>
+          </p>
+          <h1>Practice Gherkin scenarios,<br /><span class="hero-gradient-text">mapped to sandbox portals</span></h1>
+          <p class="hero-lead">
+            Ready-to-copy <code>.feature</code> files for Cucumber, Behave, SpecFlow, and pytest-bdd —
+            each scenario targets a real portal route in this sandbox (e.g. <code>/web/</code>, <code>/api/</code>).
+          </p>
+          <div class="hero-actions">
+            <a href="/bdd/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open feature lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="bdd-credentials">
+            <span class="hero-credentials-label">Syntax</span>
+            <code>Given · When · Then</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="bdd-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/bdd/img/hero-bdd.svg"
+              data-hero-dark="/bdd/img/hero-bdd.svg"
+              data-hero-light="/bdd/img/hero-bdd-light.svg"
+              alt="Illustration of a Gherkin feature file with Given When Then steps"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--bdd-1" data-testid="bdd-hero-badge-features">6 features</div>
+            <div class="hero-preview-badge hero-preview-badge--bdd-2" data-testid="bdd-hero-badge-gherkin">Gherkin</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow BDD highlights" data-testid="bdd-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-features"><strong>6</strong><span>Feature files</span></div>
+        <div class="stat-item" data-testid="stat-portals"><strong>6</strong><span>Portal targets</span></div>
+        <div class="stat-item" data-testid="stat-keywords"><strong>9</strong><span>Gherkin keywords</span></div>
+        <div class="stat-item" data-testid="stat-tags"><strong>@tags</strong><span>Filter scenarios</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="bdd-tools-heading" data-testid="bdd-tools-section">
+      <div class="section-inner">
+        <p id="bdd-tools-heading" class="section-eyebrow">Write step definitions with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-cucumber">Cucumber</span>
+          <span class="framework-badge" data-testid="fw-behave">Behave</span>
+          <span class="framework-badge" data-testid="fw-specflow">SpecFlow</span>
+          <span class="framework-badge" data-testid="fw-pytest-bdd">pytest-bdd</span>
+          <span class="framework-badge" data-testid="fw-cypress-cucumber">Cypress Cucumber</span>
+          <span class="framework-badge" data-testid="fw-playwright-bdd">Playwright BDD</span>
+        </div>
+        <p class="bdd-formats-note">
+          Features served via <code>GET /api/bdd/features</code> — copy from the
+          <a href="/bdd/lab.html">lab</a> and wire step definitions in your framework.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features bdd-pages-map" aria-labelledby="pages-heading" data-testid="bdd-pages-section">
+      <div class="section-inner bdd-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow BDD</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive lab under <code>/bdd/</code> —
+            feature files mapped to sandbox portals.
+          </p>
+        </div>
+
+        <div class="bdd-pages-row" data-testid="bdd-pages-row">
+          <a href="/bdd/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="bdd-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>BDD home</h3>
+            <p>Feature catalog, Gherkin syntax, API reference, snippets, and training path.</p>
+            <code class="page-path">/bdd/</code>
+          </a>
+          <a href="/bdd/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="bdd-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">📋</div>
+            <h3>Feature lab</h3>
+            <p>Browse all features, copy Gherkin source, filter by tags, and jump to target portals.</p>
+            <code class="page-path">/bdd/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note bdd-pages-note" data-testid="pages-note">
+          Deep-link a feature: <code>/bdd/lab.html?feature=web-login</code> — pair with
+          <a href="/cicd/lab.html">CI/CD lab</a> for pipeline integration examples.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="bdd-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">BDD workflow</p>
+          <h2 id="workflow-heading">Feature → steps → run</h2>
+          <p class="section-subtitle">
+            Readable Gherkin scenarios bridge business language and automation —
+            each feature targets a live sandbox portal.
+          </p>
+        </div>
+
+        <div class="bdd-workflow-panel" data-testid="workflow-panel">
+          <div class="bdd-flow-grid">
+            <article class="bdd-flow-card" data-testid="flow-step-1">
+              <span class="bdd-flow-step">1</span>
+              <h3>Pick a feature</h3>
+              <p>Browse the catalog or fetch via <code>GET /api/bdd/features</code>.</p>
+              <p class="bdd-flow-response">Each entry includes tags, portal path, and framework hints.</p>
+            </article>
+            <article class="bdd-flow-card" data-testid="flow-step-2">
+              <span class="bdd-flow-step">2</span>
+              <h3>Wire step definitions</h3>
+              <p>Map <code>Given</code>, <code>When</code>, <code>Then</code> to Playwright, Cypress, or API calls.</p>
+              <p class="bdd-flow-response">Reuse stable <code>data-testid</code> selectors from target portals.</p>
+            </article>
+            <article class="bdd-flow-card" data-testid="flow-step-3">
+              <span class="bdd-flow-step">3</span>
+              <h3>Run &amp; filter by tags</h3>
+              <p>Execute with <code>@smoke</code>, <code>@auth</code>, or portal tags like <code>@web</code>.</p>
+              <p class="bdd-flow-response">Tag filters isolate scenarios per portal or risk level in CI.</p>
+            </article>
+          </div>
+          <div class="bdd-chip-grid">
+            <div class="bdd-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/bdd/meta</span></div>
+            <div class="bdd-chip" data-testid="chip-features"><strong>Features</strong><span>GET /api/bdd/features</span></div>
+            <div class="bdd-chip" data-testid="chip-feature-id"><strong>Feature</strong><span>GET /api/bdd/features/:id</span></div>
+            <div class="bdd-chip" data-testid="chip-lab"><strong>Lab</strong><span>/bdd/lab.html</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="syntax" class="features features--compact" aria-labelledby="syntax-heading" data-testid="bdd-syntax-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Gherkin syntax</p>
+          <h2 id="syntax-heading">Feature → Scenario → steps</h2>
+          <p class="section-subtitle">
+            Business-readable structure — keywords color-coded in the lab editor.
+          </p>
+        </div>
+
+        <div class="bdd-gherkin-compare" data-testid="gherkin-compare">
+          <article class="bdd-step-card bdd-step-card--feature" data-testid="gherkin-feature">
+            <div class="bdd-step-card-head">
+              <span class="bdd-step-badge">Feature</span>
+              <code class="bdd-step-endpoint">features/web/login.feature</code>
+            </div>
+            <pre>Feature: TestFlow Web login
+  As a QA engineer
+  I want to authenticate on the web app
+  So that I can practice E2E flows</pre>
+            <p class="bdd-step-desc">User story header — describes intent and value.</p>
+          </article>
+          <span class="bdd-step-vs" aria-hidden="true">→</span>
+          <article class="bdd-step-card bdd-step-card--scenario" data-testid="gherkin-scenario">
+            <div class="bdd-step-card-head">
+              <span class="bdd-step-badge bdd-step-badge--scenario">Scenario</span>
+              <code class="bdd-step-endpoint">@web @auth @smoke</code>
+            </div>
+            <pre>  Scenario: Successful login
+    Given I open "/web/"
+    When I fill "[data-testid=email-input]" …
+    And I click "[data-testid=login-submit]"
+    Then I should see the dashboard</pre>
+            <p class="bdd-step-desc">Executable steps — map each line to a step definition.</p>
+          </article>
+        </div>
+
+        <div class="gherkin-flow" data-testid="gherkin-flow">
+          <span class="gherkin-step gherkin-step--given">Given</span>
+          <span class="gherkin-arrow" aria-hidden="true">→</span>
+          <span class="gherkin-step gherkin-step--when">When</span>
+          <span class="gherkin-arrow" aria-hidden="true">→</span>
+          <span class="gherkin-step gherkin-step--then">Then</span>
+          <span class="gherkin-arrow" aria-hidden="true">→</span>
+          <span class="gherkin-step gherkin-step--and">And</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features features--compact" aria-labelledby="features-heading" data-testid="bdd-features-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Feature catalog</p>
+          <h2 id="features-heading">Sandbox scenarios</h2>
+          <p class="section-subtitle">
+            Each feature maps to a portal — open in the <a href="/bdd/lab.html">lab</a> and wire step definitions.
+          </p>
+        </div>
+        <div class="bdd-feature-grid">
+          <a href="/bdd/lab.html?feature=web-login" class="bdd-feature-card" data-testid="feature-web-login">
+            <div class="bdd-feature-card-top">
+              <span class="bdd-feature-portal">/web/</span>
+              <span class="bdd-feature-framework">Cucumber / Playwright</span>
+            </div>
+            <h3>Web user login</h3>
+            <code class="bdd-feature-file">features/web/login.feature</code>
+            <p class="bdd-feature-desc">Happy-path login on TestFlow Web with demo credentials and dashboard assertion.</p>
+            <div class="bdd-feature-tags">
+              <span class="bdd-feature-tag">@web</span>
+              <span class="bdd-feature-tag">@auth</span>
+              <span class="bdd-feature-tag">@smoke</span>
+            </div>
+            <span class="bdd-feature-link">Open in lab →</span>
+          </a>
+          <a href="/bdd/lab.html?feature=api-health" class="bdd-feature-card" data-testid="feature-api-health">
+            <div class="bdd-feature-card-top">
+              <span class="bdd-feature-portal">/api/</span>
+              <span class="bdd-feature-framework">Behave / REST Assured</span>
+            </div>
+            <h3>API health gate</h3>
+            <code class="bdd-feature-file">features/api/health.feature</code>
+            <p class="bdd-feature-desc">Verify /health and /api/meta before running deeper API scenarios.</p>
+            <div class="bdd-feature-tags">
+              <span class="bdd-feature-tag">@api</span>
+              <span class="bdd-feature-tag">@smoke</span>
+              <span class="bdd-feature-tag">@contract</span>
+            </div>
+            <span class="bdd-feature-link">Open in lab →</span>
+          </a>
+          <a href="/bdd/lab.html?feature=files-upload" class="bdd-feature-card" data-testid="feature-files-upload">
+            <div class="bdd-feature-card-top">
+              <span class="bdd-feature-portal">/files/</span>
+              <span class="bdd-feature-framework">Cucumber / pytest-bdd</span>
+            </div>
+            <h3>File upload</h3>
+            <code class="bdd-feature-file">features/files/upload.feature</code>
+            <p class="bdd-feature-desc">Multipart upload, list registry, and download by id via /api/files/*.</p>
+            <div class="bdd-feature-tags">
+              <span class="bdd-feature-tag">@files</span>
+              <span class="bdd-feature-tag">@api</span>
+              <span class="bdd-feature-tag">@regression</span>
+            </div>
+            <span class="bdd-feature-link">Open in lab →</span>
+          </a>
+          <a href="/bdd/lab.html?feature=oauth-token" class="bdd-feature-card" data-testid="feature-oauth-token">
+            <div class="bdd-feature-card-top">
+              <span class="bdd-feature-portal">/oauth/</span>
+              <span class="bdd-feature-framework">SpecFlow / Supertest</span>
+            </div>
+            <h3>OAuth token flow</h3>
+            <code class="bdd-feature-file">features/oauth/token.feature</code>
+            <p class="bdd-feature-desc">Client credentials grant, protected resource, and token introspection.</p>
+            <div class="bdd-feature-tags">
+              <span class="bdd-feature-tag">@oauth</span>
+              <span class="bdd-feature-tag">@auth</span>
+              <span class="bdd-feature-tag">@api</span>
+            </div>
+            <span class="bdd-feature-link">Open in lab →</span>
+          </a>
+          <a href="/bdd/lab.html?feature=mfa-challenge" class="bdd-feature-card" data-testid="feature-mfa-challenge">
+            <div class="bdd-feature-card-top">
+              <span class="bdd-feature-portal">/mfa/</span>
+              <span class="bdd-feature-framework">Behave / Cucumber</span>
+            </div>
+            <h3>MFA challenge</h3>
+            <code class="bdd-feature-file">features/mfa/totp.feature</code>
+            <p class="bdd-feature-desc">Two-step login with TOTP code from the test-code API endpoint.</p>
+            <div class="bdd-feature-tags">
+              <span class="bdd-feature-tag">@mfa</span>
+              <span class="bdd-feature-tag">@auth</span>
+              <span class="bdd-feature-tag">@2fa</span>
+            </div>
+            <span class="bdd-feature-link">Open in lab →</span>
+          </a>
+          <a href="/bdd/lab.html?feature=widgets-catalog" class="bdd-feature-card" data-testid="feature-widgets-catalog">
+            <div class="bdd-feature-card-top">
+              <span class="bdd-feature-portal">/widgets/</span>
+              <span class="bdd-feature-framework">Cypress Cucumber</span>
+            </div>
+            <h3>Widget catalog</h3>
+            <code class="bdd-feature-file">features/widgets/catalog.feature</code>
+            <p class="bdd-feature-desc">Navigate widget catalog and assert stable data-testid anchors.</p>
+            <div class="bdd-feature-tags">
+              <span class="bdd-feature-tag">@widgets</span>
+              <span class="bdd-feature-tag">@ui</span>
+              <span class="bdd-feature-tag">@selectors</span>
+            </div>
+            <span class="bdd-feature-link">Open in lab →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="bdd-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">BDD portal endpoints</h2>
+          <p class="section-subtitle">
+            Feature metadata and Gherkin source — try them in the <a href="/bdd/lab.html">lab</a> or from your test runner.
+          </p>
+        </div>
+        <div class="bdd-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/bdd/meta</span>
+            </div>
+            <p>Portal metadata — feature list, frameworks, tags, and lab URL.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-features">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/bdd/features</span>
+            </div>
+            <p>All features with id, name, tags, portal path, and full Gherkin body.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-feature-id">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/bdd/features/:id</span>
+            </div>
+            <p>Single feature by id — e.g. <code>web-login</code>, <code>mfa-challenge</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/bdd/lab.html</span>
+            </div>
+            <p>Interactive lab — browse, copy, and deep-link features with <code>?feature=</code>.</p>
+          </article>
+        </div>
+        <p class="bdd-formats-note bdd-formats-note--center">
+          Interactive UI: <strong><a href="/bdd/lab.html">/bdd/lab.html</a></strong> —
+          syntax-highlighted Gherkin with line numbers and tag filters.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="bdd-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">From reading features to running tagged scenarios in CI.</p>
+        </div>
+        <div class="bdd-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/bdd/lab.html">Browse the lab</a></h4>
+            <p>Read Gherkin source for each feature and note portal targets and tags.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Pick a portal feature</h4>
+            <p>Start with <code>@smoke</code> scenarios like web login or API health.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Wire step definitions</h4>
+            <p>Map steps to Playwright, Cypress, or httpx using sandbox selectors.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Run in CI</h4>
+            <p>Filter by tags in your pipeline — see the <a href="/cicd/lab.html">CI/CD lab</a> for YAML templates.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/bdd/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open feature lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="bdd-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Wire step definitions</h2>
+          <p class="section-subtitle">
+            Copy these patterns into Cucumber, pytest-bdd, or Behave — features from
+            <code>GET /api/bdd/features</code>.
+          </p>
+        </div>
+        <div class="bdd-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-cucumber">
+            <div class="snippet-card-header">Cucumber — Playwright steps</div>
+            <pre>Given('I open {string}', async (path) => {
+  await page.goto(BASE + path)
+})
+
+When('I fill {string} with {string}', async (sel, val) => {
+  await page.locator(sel).fill(val)
+})
+
+Then('I should see the dashboard', async () => {
+  await expect(page).toHaveURL(/dashboard/)
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-pytest-bdd">
+            <div class="snippet-card-header">pytest-bdd — API health</div>
+            <pre>@scenario("features/api/health.feature",
+          "Health endpoint returns OK")
+def test_health():
+    pass
+
+@given(parsers.parse('the API base URL is "{url}"'))
+def api_base(url, client):
+    client.base_url = url
+
+@when(parsers.parse('I send a GET request to "{path}"'))
+def get_request(path, client, context):
+    context.response = client.get(path)</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-behave">
+            <div class="snippet-card-header">Behave — tag filter</div>
+            <pre># Run smoke scenarios only:
+# behave --tags=@smoke features/
+
+@given('the sandbox is running at "{base}"')
+def step_sandbox(context, base):
+    context.base = base
+
+@when('I send a GET request to "{path}"')
+def step_get(context, path):
+    context.response = requests.get(
+        context.base + path)</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="bdd-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No feature file boilerplate required</h2>
+          <p>
+            Six ready-made scenarios ship with the sandbox — practice in the
+            <a href="/bdd/lab.html">feature lab</a> then copy into your BDD suite.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/bdd/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open feature lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="bdd-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">BD</span>
+        TestFlow BDD
+      </div>
+      <p class="landing-footer-meta">
+        Features: <code>GET /api/bdd/features</code> · Lab: <code>/bdd/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/bdd/lab.html">Feature lab</a>
+        <a href="/api/bdd/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

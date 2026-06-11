@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Files — Upload &amp; Download Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/files/css/landing.css" />
+</head>
+<body data-page="files-landing" class="landing-page files-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="files-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/files/" class="logo" data-testid="files-logo">
+          <span class="logo-mark" aria-hidden="true">FL</span>
+          TestFlow Files
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Files navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#formats" data-testid="nav-formats">Formats</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/files/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="files-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="files-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            File upload training portal · <code>/files/</code>
+          </p>
+          <h1>Practice file automation,<br /><span class="hero-gradient-text">upload, download &amp; validate</span></h1>
+          <p class="hero-lead">
+            Multipart upload, drag-and-drop UI, download by ID, metadata inspection, and delete —
+            ideal for E2E upload flows and API contract checks against <code>/api/files/*</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="/files/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open upload lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="files-credentials">
+            <span class="hero-credentials-label">Limits</span>
+            <code>5 MB</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>multipart field: file</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>GET /api/files/meta</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="files-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/files/img/hero-upload.svg"
+              data-hero-dark="/files/img/hero-upload.svg"
+              data-hero-light="/files/img/hero-upload-light.svg"
+              alt="Illustration of a file upload drop zone with uploaded documents"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--files-1" data-testid="files-hero-badge-size">Max 5 MB</div>
+            <div class="hero-preview-badge hero-preview-badge--files-2" data-testid="files-hero-badge-types">8 MIME types</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Files highlights" data-testid="files-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-endpoints">
+          <strong>6</strong>
+          <span>API endpoints</span>
+        </div>
+        <div class="stat-item" data-testid="stat-max-size">
+          <strong>5 MB</strong>
+          <span>Max file size</span>
+        </div>
+        <div class="stat-item" data-testid="stat-lab">
+          <strong>Lab</strong>
+          <span>Drag &amp; drop UI</span>
+        </div>
+        <div class="stat-item" data-testid="stat-reset">
+          <strong>Reset</strong>
+          <span>Deterministic state</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="files-tools-heading" data-testid="files-tools-section">
+      <div class="section-inner">
+        <p id="files-tools-heading" class="section-eyebrow">Automate uploads with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-restassured">REST Assured</span>
+          <span class="framework-badge" data-testid="fw-selenium">Selenium</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+        </div>
+        <p class="files-formats-note">
+          Multipart field <code>file</code> on <code>POST /api/files/upload</code> — reset with
+          <code>POST /api/files/reset</code> between test runs for deterministic state.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features files-pages-map" aria-labelledby="pages-heading" data-testid="files-pages-section">
+      <div class="section-inner files-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Files</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive lab under <code>/files/</code> —
+            upload and download via <code>/api/files/*</code> from UI or test suite.
+          </p>
+        </div>
+
+        <div class="files-pages-row" data-testid="files-pages-row">
+          <a href="/files/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="files-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Files home</h3>
+            <p>Upload workflow, MIME formats, API reference, snippets, and training path.</p>
+            <code class="page-path">/files/</code>
+          </a>
+          <a href="/files/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="files-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--widgets" aria-hidden="true">📁</div>
+            <h3>Upload lab</h3>
+            <p>Drag-and-drop UI, file list, download links, metadata panel, and delete actions.</p>
+            <code class="page-path">/files/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note files-pages-note" data-testid="pages-note">
+          Registry resets on <code>POST /api/files/reset</code> — re-seeds a demo file for repeatable assertions.
+          Pair with <a href="/visual/">Visual regression</a> for upload UI screenshots.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="files-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Upload workflow</p>
+          <h2 id="workflow-heading">Upload → list → download → reset</h2>
+          <p class="section-subtitle">
+            Practice the full file lifecycle — multipart POST, metadata inspection, byte download, and teardown reset.
+          </p>
+        </div>
+
+        <div class="files-workflow-panel" data-testid="workflow-panel">
+          <div class="files-flow-grid">
+            <article class="files-flow-card" data-testid="flow-step-1">
+              <span class="files-flow-step">1</span>
+              <h3>Upload</h3>
+              <p><code>POST /api/files/upload</code> with multipart field <code>file</code>.</p>
+              <p class="files-flow-response">Returns id, name, mimeType, and size in JSON.</p>
+            </article>
+            <article class="files-flow-card" data-testid="flow-step-2">
+              <span class="files-flow-step">2</span>
+              <h3>List &amp; inspect</h3>
+              <p><code>GET /api/files/list</code> and <code>GET /api/files/:id/meta</code>.</p>
+              <p class="files-flow-response">Assert registry contents and metadata shape in tests.</p>
+            </article>
+            <article class="files-flow-card" data-testid="flow-step-3">
+              <span class="files-flow-step">3</span>
+              <h3>Download &amp; reset</h3>
+              <p><code>GET /api/files/:id/download</code> — verify bytes and headers.</p>
+              <p class="files-flow-response">Teardown with <code>POST /api/files/reset</code> between runs.</p>
+            </article>
+          </div>
+          <div class="files-chip-grid">
+            <div class="files-chip" data-testid="chip-upload"><strong>Upload</strong><span>POST /api/files/upload</span></div>
+            <div class="files-chip" data-testid="chip-list"><strong>List</strong><span>GET /api/files/list</span></div>
+            <div class="files-chip" data-testid="chip-download"><strong>Download</strong><span>GET /api/files/:id/download</span></div>
+            <div class="files-chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/files/reset</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="features features--compact" aria-labelledby="compare-heading" data-testid="files-compare-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Upload vs download</p>
+          <h2 id="compare-heading">Two sides of file transfer</h2>
+          <p class="section-subtitle">Practice multipart POST uploads and binary GET downloads with distinct assertions.</p>
+        </div>
+
+        <div class="files-transfer-compare" data-testid="transfer-compare">
+          <article class="files-transfer-card files-transfer-card--upload" data-testid="transfer-upload">
+            <div class="files-transfer-card-head">
+              <span class="files-transfer-badge">Upload</span>
+              <code class="files-transfer-endpoint">POST multipart</code>
+            </div>
+            <pre>POST /api/files/upload
+Content-Type: multipart/form-data
+field: file
+
+→ { id, name, mimeType, size }
+→ 413 if &gt; 5 MB</pre>
+            <p class="files-transfer-desc">Assert JSON shape, MIME validation, and size limits in API tests.</p>
+          </article>
+          <span class="files-transfer-vs" aria-hidden="true">↔</span>
+          <article class="files-transfer-card files-transfer-card--download" data-testid="transfer-download">
+            <div class="files-transfer-card-head">
+              <span class="files-transfer-badge files-transfer-badge--download">Download</span>
+              <code class="files-transfer-endpoint">GET binary</code>
+            </div>
+            <pre>GET /api/files/:id/download
+
+→ Content-Disposition: attachment
+→ raw file bytes
+→ 404 when id missing</pre>
+            <p class="files-transfer-desc">Verify Content-Type, byte equality, and attachment headers after upload.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats" class="frameworks" aria-labelledby="formats-heading" data-testid="files-formats-section">
+      <div class="section-inner">
+        <p id="formats-heading" class="section-eyebrow">Accepted formats</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fmt-txt">text/plain</span>
+          <span class="framework-badge" data-testid="fmt-csv">text/csv</span>
+          <span class="framework-badge" data-testid="fmt-json">application/json</span>
+          <span class="framework-badge" data-testid="fmt-pdf">application/pdf</span>
+          <span class="framework-badge" data-testid="fmt-png">image/png</span>
+          <span class="framework-badge" data-testid="fmt-jpg">image/jpeg</span>
+          <span class="framework-badge" data-testid="fmt-zip">application/zip</span>
+        </div>
+        <p class="files-formats-note files-formats-note--center">
+          Automate with <strong>Cypress</strong> <code>cy.fixture()</code>, <strong>Playwright</strong> <code>setInputFiles</code>,
+          or <strong>pytest</strong> <code>files=</code> multipart payloads.
+        </p>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="files-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Files portal endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/files</code>. Try them in the
+            <a href="/files/lab.html">upload lab</a> or from your test suite with multipart requests.
+          </p>
+        </div>
+
+        <div class="files-endpoint-grid">
+          <article class="endpoint-card" data-testid="ep-upload">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/files/upload</span>
+            </div>
+            <p>Multipart upload — form field <code>file</code>, returns id &amp; metadata</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-list">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/files/list</span>
+            </div>
+            <p>List all uploaded files with id, name, mimeType, and size</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-download">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/files/:id/download</span>
+            </div>
+            <p>Download file bytes — <code>Content-Disposition</code> attachment header</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/files/:id/meta</span>
+            </div>
+            <p>JSON metadata for a single file — 404 when id is missing</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-delete">
+            <div>
+              <span class="endpoint-method method-delete">DELETE</span>
+              <span class="endpoint-path">/api/files/:id</span>
+            </div>
+            <p>Remove file from registry and disk — 204 on success</p>
+          </article>
+          <article class="endpoint-card" data-testid="ep-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/files/reset</span>
+            </div>
+            <p>Clear all uploads and re-seed demo file for deterministic tests</p>
+          </article>
+        </div>
+        <p class="files-formats-note files-formats-note--center">
+          Interactive UI: <strong><a href="/files/lab.html">/files/lab.html</a></strong> —
+          drag-and-drop upload without writing multipart code by hand.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="files-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From lab upload to CI automation</h2>
+          <p class="section-subtitle">Run each step in the lab or wire into your test suite with HTTP requests.</p>
+        </div>
+        <div class="files-journey-steps" data-testid="files-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/files/lab.html">Upload in lab</a></h4>
+            <p>Drag a CSV or PNG into the drop zone — inspect the returned id and metadata.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Download &amp; verify bytes</h4>
+            <p>Fetch <code>GET /api/files/:id/download</code> — assert Content-Type and file contents.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Automate multipart</h4>
+            <p>Use Playwright <code>setInputFiles</code> or pytest <code>files=</code> in API tests.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Reset &amp; teardown</h4>
+            <p>Call <code>POST /api/files/reset</code> in afterEach to restore seed demo file.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/files/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="files-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Automate from your test suite</h2>
+          <p class="section-subtitle">Copy these patterns into Playwright, Cypress, or pytest — reset with <code>POST /api/files/reset</code>.</p>
+        </div>
+        <div class="files-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright — upload &amp; download</div>
+            <pre>const res = await request.post('/api/files/upload', {
+  multipart: { file: { name: 'data.csv', mimeType: 'text/csv', buffer: csvBuf } },
+})
+const { id } = await res.json()
+
+const dl = await request.get(`/api/files/${id}/download`)
+expect(dl.headers()['content-type']).toContain('text/csv')
+
+await request.post('/api/files/reset')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-cypress">
+            <div class="snippet-card-header">Cypress — fixture upload</div>
+            <pre>cy.fixture('report.csv', 'binary').then((file) => {
+  const blob = Cypress.Blob.binaryStringToBlob(file, 'text/csv')
+  const form = new FormData()
+  form.append('file', blob, 'report.csv')
+  cy.request({ method: 'POST', url: '/api/files/upload', body: form })
+    .its('body.id').as('fileId')
+})
+
+cy.get('@fileId').then((id) => {
+  cy.request(`/api/files/${id}/meta`).its('body.mimeType').should('eq', 'text/csv')
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest">
+            <div class="snippet-card-header">pytest + httpx — multipart</div>
+            <pre>def test_upload_download(client, sample_csv):
+    res = client.post("/api/files/upload", files={"file": sample_csv})
+    file_id = res.json()["id"]
+
+    meta = client.get(f"/api/files/{file_id}/meta").json()
+    assert meta["mimeType"] == "text/csv"
+
+    dl = client.get(f"/api/files/{file_id}/download")
+    assert dl.content == sample_csv[1]
+
+def test_teardown(client):
+    client.post("/api/files/reset")</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="files-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No S3 or cloud storage required</h2>
+          <p>
+            Local file registry starts with <code>npm start</code> — practice uploads from the
+            <a href="/files/lab.html">upload lab</a> or wire multipart tests into your CI pipeline.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/files/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="files-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm" aria-hidden="true">FL</span>
+        <span>TestFlow Files · Upload training</span>
+      </div>
+      <p class="landing-footer-meta">
+        Base path: <code>/api/files</code> · Lab: <code>/files/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/files/lab.html">Upload lab</a>
+        <a href="/api/files/list">API list JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

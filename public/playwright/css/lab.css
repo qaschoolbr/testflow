@@ -1,0 +1,528 @@
+.playwright-lab-main {
+  padding-block: 2.5rem;
+}
+
+.playwright-lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.playwright-lab-toolbar-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.playwright-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.playwright-stat strong {
+  font-size: 0.95rem;
+  color: #818cf8;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="light"] .playwright-stat strong {
+  color: #3730a3;
+}
+
+.pw-run-status,
+.playwright-run-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pw-run-status--ready {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-muted);
+}
+
+.pw-run-status--pass {
+  background: rgba(34, 197, 94, 0.15);
+  color: #a5b4fc;
+}
+
+.pw-run-status--fail {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.playwright-locator-pill {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.playwright-locator-pill code {
+  color: #818cf8;
+}
+
+.playwright-banner {
+  margin: 0 0 1rem;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(129, 140, 248, 0.2);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.playwright-banner kbd {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+
+.playwright-banner--error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.pw-nav-error {
+  margin: 0;
+  padding: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #fca5a5;
+}
+
+.playwright-lab-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .playwright-lab-layout {
+    grid-template-columns: 200px 1fr;
+  }
+  .playwright-sandbox-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .playwright-lab-layout { grid-template-columns: 1fr; }
+}
+
+.playwright-sidebar {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  max-height: calc(100vh - 12rem);
+  overflow-y: auto;
+}
+
+.playwright-sidebar-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.pw-nav-group {
+  margin-bottom: 1rem;
+}
+
+.pw-nav-group-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pw-lesson-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.25rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.pw-lesson-btn:hover {
+  background: rgba(129, 140, 248, 0.08);
+}
+
+.pw-lesson-btn.is-active {
+  background: rgba(129, 140, 248, 0.15);
+  border-left: 2px solid #818cf8;
+}
+
+.pw-lesson-btn strong {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.pw-lesson-btn span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.playwright-editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.playwright-lesson-header {
+  padding: 0.5rem 0;
+}
+
+.playwright-difficulty-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(129, 140, 248, 0.12);
+  color: #818cf8;
+  margin-bottom: 0.35rem;
+}
+
+.playwright-lesson-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.playwright-lesson-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.playwright-editor-window {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0f0d1e;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  max-height: 68vh;
+}
+
+.playwright-editor-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: #1e1b4b;
+  border-bottom: 1px solid #3730a3;
+}
+
+.playwright-editor-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #484f58;
+}
+
+.playwright-editor-dot:nth-child(1) { background: #ff5f57; }
+.playwright-editor-dot:nth-child(2) { background: #febc2e; }
+.playwright-editor-dot:nth-child(3) { background: #28c840; }
+
+.playwright-editor-filename {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
+  color: #8b949e;
+  font-family: ui-monospace, monospace;
+}
+
+.playwright-editor-lang {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: #484f58;
+}
+
+.playwright-editor-body {
+  display: grid;
+  grid-template: 1fr / 1fr;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #0f0d1e;
+}
+
+.playwright-code-editor,
+.playwright-code-preview {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  border: none;
+}
+
+.playwright-code-editor {
+  resize: none;
+  overflow: auto;
+  background: transparent;
+  color: transparent;
+  caret-color: #818cf8;
+  z-index: 2;
+  align-self: stretch;
+  max-width: none;
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
+.playwright-code-preview {
+  overflow: visible;
+  pointer-events: none;
+  color: #e6edf3;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.playwright-code-preview code {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hl-comment { color: #8b949e; }
+.hl-str { color: #a5d6ff; }
+.hl-page { color: #818cf8; font-weight: 600; }
+.hl-expect { color: #c4b5fd; font-weight: 600; }
+.hl-chain { color: #d2a8ff; }
+
+[data-theme="light"] .playwright-editor-window {
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.08);
+}
+
+[data-theme="light"] .playwright-editor-titlebar {
+  background: rgba(99, 102, 241, 0.08);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .playwright-editor-filename {
+  color: #4f46e5;
+}
+
+[data-theme="light"] .playwright-editor-lang {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .playwright-editor-body {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .playwright-code-editor {
+  background: transparent;
+  color: transparent;
+  caret-color: #4f46e5;
+}
+
+[data-theme="light"] .playwright-code-preview {
+  color: #134e4a;
+}
+
+[data-theme="light"] .hl-comment { color: #64748b; }
+[data-theme="light"] .hl-str { color: #0369a1; }
+[data-theme="light"] .hl-page { color: #4f46e5; }
+[data-theme="light"] .hl-expect { color: #6d28d9; }
+[data-theme="light"] .hl-chain { color: #7c3aed; }
+
+.playwright-tip-card {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  font-size: 0.78rem;
+}
+
+.playwright-tip-card strong {
+  color: #818cf8;
+  margin-right: 0.35rem;
+}
+
+.playwright-tip-card p {
+  display: inline;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.playwright-log-panel {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.playwright-log-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.playwright-log {
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+}
+
+.pw-log-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.pw-log-row--pass .pw-log-text { color: #a5b4fc; }
+.pw-log-row--fail .pw-log-text { color: #fca5a5; }
+.pw-log-row--info .pw-log-text { color: var(--text-muted); }
+
+.pw-log-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  text-align: center;
+}
+
+.playwright-sandbox-panel {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-height: 400px;
+}
+
+.playwright-sandbox-heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.playwright-sandbox {
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px dashed rgba(129, 140, 248, 0.25);
+  min-height: 320px;
+}
+
+.pw-sandbox-card {
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.pw-sandbox-card h3,
+.pw-sandbox-card h4 {
+  margin: 0 0 0.5rem;
+}
+
+.pw-sandbox-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pw-sandbox-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.pw-sandbox-form input {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+}
+
+.pw-sandbox-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.pw-alert {
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #a5b4fc;
+  font-size: 0.85rem;
+}
+
+.pw-muted {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.pw-user-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pw-nav-demo code {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+}
+
+.pw-highlight {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+  transition: outline 0.3s;
+}
+
+.pw-dashboard {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(129, 140, 248, 0.08);
+  border: 1px solid rgba(129, 140, 248, 0.2);
+}
+
+.playwright-sandbox .hidden {
+  display: none !important;
+}

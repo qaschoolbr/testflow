@@ -1,0 +1,379 @@
+/* Light theme — hero preview illustrations & mocks (all portals) */
+
+/* Shared window chrome */
+[data-theme="light"] .hero-preview-url {
+  color: var(--muted);
+}
+
+[data-theme="light"] .hero-preview-badge {
+  background: var(--surface);
+}
+
+/* Web / API JSON mock */
+[data-theme="light"] .hero-preview-json {
+  color: #334155;
+}
+
+[data-theme="light"] .hero-preview-json .key { color: #047857; }
+[data-theme="light"] .hero-preview-json .str { color: #b45309; }
+[data-theme="light"] .hero-preview-json .num { color: #7c3aed; }
+
+[data-theme="light"] .hero-preview-badge--api {
+  color: #047857;
+  border-color: rgba(4, 120, 87, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--openapi {
+  color: #0e7490;
+  border-color: rgba(14, 116, 144, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--1 {
+  color: #1d4ed8;
+  border-color: rgba(29, 78, 216, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--2 {
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+/* Perf */
+[data-theme="light"] .hero-perf-window .hero-preview-url { color: #6d28d9; }
+
+[data-theme="light"] .hero-perf-body {
+  background: linear-gradient(180deg, #faf5ff 0%, #f5f3ff 100%);
+}
+
+[data-theme="light"] .hero-perf-stat {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(124, 58, 237, 0.22);
+}
+
+[data-theme="light"] .hero-perf-stat strong { color: #5b21b6; }
+[data-theme="light"] .hero-perf-stat--p95 strong { color: #15803d; }
+
+[data-theme="light"] .hero-perf-chart {
+  background: #ffffff;
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+[data-theme="light"] .hero-perf-chart-bar {
+  background: linear-gradient(180deg, #a78bfa, #7c3aed);
+}
+
+[data-theme="light"] .hero-perf-threshold { color: #15803d; }
+
+[data-theme="light"] .landing-page.perf-portal .hero-preview-badge--scenarios {
+  color: #6d28d9;
+  border-color: rgba(109, 40, 217, 0.35);
+}
+
+[data-theme="light"] .landing-page.perf-portal .hero-preview-badge--metrics {
+  color: #7c3aed;
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+/* Docker */
+[data-theme="light"] .hero-docker-preview {
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.25);
+  color: #334155;
+}
+
+[data-theme="light"] .hero-docker-preview .cmd { color: #1d4ed8; }
+[data-theme="light"] .hero-docker-preview .key { color: #b45309; }
+[data-theme="light"] .hero-docker-preview .val { color: #15803d; }
+[data-theme="light"] .hero-docker-preview .ok { color: #16a34a; }
+
+/* MFA */
+[data-theme="light"] .hero-mfa-preview {
+  background: #faf5ff;
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #3b0764;
+}
+
+[data-theme="light"] .hero-mfa-preview .code { color: #b45309; }
+
+/* Contracts */
+[data-theme="light"] .hero-contracts-preview {
+  background: #ecfdf5;
+  border-color: rgba(22, 163, 74, 0.25);
+  color: #14532d;
+}
+
+[data-theme="light"] .hero-contracts-preview .ok { color: #16a34a; }
+[data-theme="light"] .hero-contracts-preview .fail { color: #dc2626; }
+
+/* OAuth */
+[data-theme="light"] .hero-oauth-preview {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #44403c;
+}
+
+[data-theme="light"] .hero-oauth-preview .method { color: #b45309; }
+[data-theme="light"] .hero-oauth-preview .path { color: #c2410c; }
+[data-theme="light"] .hero-oauth-preview .key { color: #0e7490; }
+[data-theme="light"] .hero-oauth-preview .str { color: #15803d; }
+
+[data-theme="light"] .landing-page.oauth-portal .hero-preview-badge--oauth {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  border-color: rgba(180, 83, 9, 0.35);
+}
+
+[data-theme="light"] .landing-page.oauth-portal .hero-preview-badge--token {
+  background: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+/* Redis */
+[data-theme="light"] .hero-redis-preview {
+  background: #fef2f2;
+  border-color: rgba(220, 38, 38, 0.25);
+  color: #7f1d1d;
+}
+
+[data-theme="light"] .hero-redis-preview .cmd { color: #b91c1c; }
+[data-theme="light"] .hero-redis-preview .key { color: #0e7490; }
+[data-theme="light"] .hero-redis-preview .val { color: #15803d; }
+
+[data-theme="light"] .landing-page.redis-portal .hero-preview-badge--cmds {
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.35);
+}
+
+[data-theme="light"] .landing-page.redis-portal .hero-preview-badge--auth {
+  color: #991b1b;
+  border-color: rgba(153, 27, 27, 0.35);
+}
+
+/* MongoDB */
+[data-theme="light"] .hero-mongo-preview {
+  background: #ecfdf5;
+  border-color: rgba(5, 150, 105, 0.28);
+  color: #334155;
+}
+
+[data-theme="light"] .hero-mongo-preview .fn { color: #047857; }
+[data-theme="light"] .hero-mongo-preview .col { color: #15803d; }
+[data-theme="light"] .hero-mongo-preview .key { color: #0e7490; }
+[data-theme="light"] .hero-mongo-preview .str { color: #b45309; }
+
+[data-theme="light"] .hero-preview-badge--mongo {
+  color: #047857;
+  border-color: rgba(4, 120, 87, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--memory {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+/* GraphQL */
+[data-theme="light"] .hero-gql-preview .kw { color: #be185d; }
+[data-theme="light"] .hero-gql-preview .type { color: #7c3aed; }
+[data-theme="light"] .hero-gql-preview .field { color: #1d4ed8; }
+[data-theme="light"] .hero-gql-preview .str { color: #b45309; }
+
+[data-theme="light"] .hero-preview-badge--gql {
+  color: #be185d;
+  border-color: rgba(190, 24, 93, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--graphiql {
+  color: #6d28d9;
+  border-color: rgba(109, 40, 217, 0.35);
+}
+
+/* i18n */
+[data-theme="light"] .hero-locale-preview .locale-row strong {
+  color: #0f766e;
+}
+
+[data-theme="light"] .hero-preview-badge--i18n {
+  color: #0f766e;
+  border-color: rgba(15, 118, 110, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--rtl {
+  color: #0e7490;
+  border-color: rgba(14, 116, 144, 0.35);
+}
+
+/* A11y */
+[data-theme="light"] .hero-a11y-preview .violation { color: #dc2626; }
+[data-theme="light"] .hero-a11y-preview .pass { color: #15803d; }
+[data-theme="light"] .hero-a11y-preview .rule { color: #6d28d9; }
+
+[data-theme="light"] .hero-preview-badge--axe {
+  color: #6d28d9;
+  border-color: rgba(109, 40, 217, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--wcag {
+  color: #4338ca;
+  border-color: rgba(67, 56, 202, 0.35);
+}
+
+/* Visual */
+[data-theme="light"] .hero-preview-badge--baseline {
+  color: #1d4ed8;
+  border-color: rgba(29, 78, 216, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--diff {
+  color: #be123c;
+  border-color: rgba(190, 18, 60, 0.35);
+}
+
+[data-theme="light"] .landing-page.visual-portal .hero-preview-badge--baseline {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.visual-portal .hero-preview-badge--diff {
+  color: #be123c;
+}
+
+/* Mobile */
+[data-theme="light"] .hero-phone-frame {
+  box-shadow: 0 24px 48px var(--shadow);
+}
+
+[data-theme="light"] .hero-phone-tabs span.active {
+  color: #c2410c;
+}
+
+[data-theme="light"] .hero-phone-card strong {
+  color: #c2410c;
+}
+
+[data-theme="light"] .hero-preview-badge--appium {
+  color: #c2410c;
+  border-color: rgba(194, 65, 12, 0.35);
+}
+
+[data-theme="light"] .hero-preview-badge--touch {
+  color: #a16207;
+  border-color: rgba(161, 98, 7, 0.35);
+}
+
+/* Files / WS badges (SVG illustrations) */
+[data-theme="light"] .hero-preview-badge--files-1,
+[data-theme="light"] .hero-preview-badge--files-2,
+[data-theme="light"] .hero-preview-badge--docker-1,
+[data-theme="light"] .hero-preview-badge--docker-2,
+[data-theme="light"] .hero-preview-badge--ws-1,
+[data-theme="light"] .hero-preview-badge--ws-2,
+[data-theme="light"] .hero-preview-badge--flaky-1,
+[data-theme="light"] .hero-preview-badge--flaky-2,
+[data-theme="light"] .hero-preview-badge--cicd-1,
+[data-theme="light"] .hero-preview-badge--cicd-2,
+[data-theme="light"] .hero-preview-badge--bdd-1,
+[data-theme="light"] .hero-preview-badge--bdd-2,
+[data-theme="light"] .hero-preview-badge--hub-1,
+[data-theme="light"] .hero-preview-badge--hub-2 {
+  background: var(--surface);
+}
+
+/* Kafka */
+[data-theme="light"] .hero-kafka-window {
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 24px 48px var(--shadow),
+    0 0 60px rgba(6, 182, 212, 0.1);
+}
+
+[data-theme="light"] .hero-kafka-window .hero-preview-url { color: #0e7490; }
+
+[data-theme="light"] .hero-kafka-body {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ecfeff 100%);
+}
+
+[data-theme="light"] .hero-kafka-topic-name { color: #0e7490; }
+
+[data-theme="light"] .hero-kafka-partition {
+  background: rgba(8, 145, 178, 0.08);
+  border-color: rgba(14, 116, 144, 0.22);
+}
+
+[data-theme="light"] .hero-kafka-partition--active {
+  background: rgba(6, 182, 212, 0.16);
+  border-color: rgba(8, 145, 178, 0.38);
+}
+
+[data-theme="light"] .hero-kafka-partition i {
+  background: linear-gradient(135deg, #0891b2, #0e7490);
+  box-shadow: 0 0 4px rgba(8, 145, 178, 0.35);
+}
+
+[data-theme="light"] .hero-kafka-log {
+  background: #ffffff;
+  border-color: rgba(14, 116, 144, 0.22);
+}
+
+[data-theme="light"] .hero-kafka-log-line { color: #334155; }
+[data-theme="light"] .hero-kafka-log-line--muted { color: #64748b; }
+[data-theme="light"] .hero-kafka-log-line .dir { color: #0e7490; }
+[data-theme="light"] .hero-kafka-log-line .method { color: #0891b2; }
+[data-theme="light"] .hero-kafka-log-line .path { color: #b45309; }
+[data-theme="light"] .hero-kafka-log-line .payload { color: #64748b; }
+[data-theme="light"] .hero-kafka-log-line .status { color: #0e7490; }
+[data-theme="light"] .hero-kafka-log-line .status--ok { color: #15803d; }
+[data-theme="light"] .hero-kafka-footer { color: #15803d; }
+
+[data-theme="light"] .landing-page.kafka-portal .hero-preview-badge--topics {
+  color: #0e7490;
+  border-color: rgba(14, 116, 144, 0.35);
+}
+
+[data-theme="light"] .landing-page.kafka-portal .hero-preview-badge--groups {
+  color: #0891b2;
+  border-color: rgba(8, 145, 178, 0.35);
+}
+
+[data-theme="light"] .landing-page.cicd-portal .hero-preview-badge--cicd-1 {
+  color: #3730a3;
+  border-color: rgba(55, 48, 163, 0.4);
+}
+
+[data-theme="light"] .landing-page.cicd-portal .hero-preview-badge--cicd-2 {
+  color: #4338ca;
+  border-color: rgba(67, 56, 202, 0.4);
+}
+
+[data-theme="light"] .landing-page.bdd-portal .hero-preview-badge--bdd-1 {
+  color: #047857;
+  border-color: rgba(4, 120, 87, 0.4);
+}
+
+[data-theme="light"] .landing-page.bdd-portal .hero-preview-badge--bdd-2 {
+  color: #059669;
+  border-color: rgba(5, 150, 105, 0.4);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-preview-badge--py-1 {
+  color: #006699;
+  background: #eff6ff;
+  border-color: rgba(0, 119, 179, 0.4);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-preview-badge--py-2 {
+  color: #0077b3;
+  background: #f0f9ff;
+  border-color: rgba(0, 159, 227, 0.38);
+}
+
+[data-theme="light"] .landing-page.restassured-portal .hero-preview-badge--ra-1 {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: rgba(22, 163, 74, 0.4);
+}
+
+[data-theme="light"] .landing-page.restassured-portal .hero-preview-badge--ra-2 {
+  color: #166534;
+  background: #ecfdf5;
+  border-color: rgba(21, 128, 61, 0.38);
+}

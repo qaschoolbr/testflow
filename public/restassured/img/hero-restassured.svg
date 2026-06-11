@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="REST Assured API test playground illustration">
+  <defs>
+    <linearGradient id="ra-bg" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16a34a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#15803d" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="ra-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#ra-bg)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#051408" stroke="#15803d" stroke-width="1.5"/>
+  <text x="44" y="52" fill="#86efac" font-family="ui-monospace,monospace" font-size="11">REST Assured lab &#183; /restassured/lab.html</text>
+  <g filter="url(#ra-shadow)">
+    <rect x="56" y="72" width="160" height="120" rx="10" fill="#0a1a0f" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="72" y="96" fill="#4ade80" font-family="system-ui,sans-serif" font-size="10" font-weight="700">UsersApiTest.java</text>
+    <text x="72" y="114" fill="#86efac" font-family="ui-monospace,monospace" font-size="8">given()</text>
+    <text x="72" y="132" fill="#bbf7d0" font-family="ui-monospace,monospace" font-size="8">  .when().get(&quot;/api/users&quot;)</text>
+    <text x="72" y="150" fill="#bbf7d0" font-family="ui-monospace,monospace" font-size="8">  .then().statusCode(200)</text>
+    <text x="72" y="172" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="8">  .body(&quot;total&quot;, greaterThan(0))</text>
+    <rect x="264" y="72" width="160" height="120" rx="10" fill="#0a1a0f" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="280" y="96" fill="#4ade80" font-family="system-ui,sans-serif" font-size="10" font-weight="700">API response</text>
+    <text x="280" y="118" fill="#86efac" font-family="ui-monospace,monospace" font-size="8">GET /api/users &#8594; 200</text>
+    <text x="280" y="136" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="7">{ &quot;users&quot;: [...], &quot;total&quot;: 3 }</text>
+    <rect x="148" y="208" width="184" height="88" rx="10" fill="#050d08" stroke="#15803d" stroke-width="1.5"/>
+    <text x="164" y="232" fill="#86efac" font-family="ui-monospace,monospace" font-size="9">Assertion log</text>
+    <text x="164" y="252" fill="#4ade80" font-family="ui-monospace,monospace" font-size="8">&#10003; GET /api/users</text>
+    <text x="164" y="270" fill="#4ade80" font-family="ui-monospace,monospace" font-size="8">&#10003; statusCode(200)</text>
+    <text x="164" y="288" fill="#4ade80" font-family="ui-monospace,monospace" font-size="8">&#10003; body(&quot;total&quot;, greaterThan(0))</text>
+    <rect x="56" y="308" width="368" height="28" rx="6" fill="#030a06" stroke="#166534"/>
+    <text x="72" y="326" fill="#4ade80" font-family="ui-monospace,monospace" font-size="8">13 lessons &#183; Given/When/Then &#183; GET /api/restassured/lessons</text>
+  </g>
+</svg>

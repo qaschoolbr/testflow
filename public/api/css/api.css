@@ -1,0 +1,444 @@
+/* API portal — theme overrides on shared landing layout */
+
+.landing-page.api-portal .logo-mark,
+.landing-page.api-portal .logo-mark--sm {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+}
+
+.landing-page.api-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #34d399 0%, #22d3ee 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.api-portal .hero-eyebrow {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+
+.landing-page.api-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, #10b981 0%, transparent 70%);
+}
+
+.landing-page.api-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+}
+
+.landing-page.api-portal .section-eyebrow {
+  color: #34d399;
+}
+
+.landing-page.api-portal .stat-item strong {
+  background: linear-gradient(135deg, #e8edf4, #6ee7b7);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.api-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.08) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Swagger docs page — landing shell */
+.api-docs-page .landing-nav-current {
+  color: var(--swagger-accent, #10b981);
+  font-size: 0.875rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: var(--swagger-accent-soft, rgba(16, 185, 129, 0.12));
+  border: 1px solid var(--swagger-accent-border, rgba(16, 185, 129, 0.25));
+}
+
+.api-docs-page .landing-footer-meta a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.api-docs-page .landing-footer-meta a:hover {
+  text-decoration: underline;
+}
+
+.swagger-docs-main {
+  padding: 0 1.5rem 5rem;
+}
+
+.docs-intro {
+  padding: 2rem 0 1.25rem;
+}
+
+.docs-intro-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.docs-intro-eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.docs-intro h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.docs-intro-lead {
+  margin: 0 0 1rem;
+  max-width: 52rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.docs-intro-lead strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.docs-intro-credentials {
+  margin-top: 0;
+}
+
+.api-docs-page {
+  --swagger-accent: #10b981;
+  --swagger-accent-soft: rgba(16, 185, 129, 0.12);
+  --swagger-accent-border: rgba(16, 185, 129, 0.3);
+  --swagger-type: #0891b2;
+  --swagger-prop-type: #7c3aed;
+  --swagger-execute-bg: #10b981;
+  --swagger-execute-text: #ffffff;
+}
+
+[data-theme="light"] .api-docs-page {
+  --swagger-type: #0e7490;
+  --swagger-prop-type: #6d28d9;
+  --swagger-execute-text: #ffffff;
+}
+
+.swagger-panel {
+  max-width: 1120px;
+  margin: 0 auto 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px var(--shadow);
+}
+
+.swagger-wrap {
+  padding: 0.5rem 1rem 2rem;
+}
+
+/* Swagger UI — theme-aware overrides (loads after swagger-ui.css) */
+.api-docs-page .swagger-ui {
+  filter: none;
+  background: transparent;
+  font-family: inherit;
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .topbar {
+  display: none;
+}
+
+.api-docs-page .swagger-ui .wrapper,
+.api-docs-page .swagger-ui .information-container.wrapper {
+  background: transparent;
+  padding: 0;
+}
+
+.api-docs-page .swagger-ui .info {
+  margin: 1rem 0 1.5rem;
+}
+
+.api-docs-page .swagger-ui .info .title {
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.api-docs-page .swagger-ui .info .title small {
+  background: var(--swagger-accent-soft);
+  color: var(--swagger-accent);
+  border-radius: 4px;
+  padding: 0.2rem 0.45rem;
+}
+
+.api-docs-page .swagger-ui .info .base-url,
+.api-docs-page .swagger-ui .info p,
+.api-docs-page .swagger-ui .info li {
+  color: var(--muted);
+}
+
+.api-docs-page .swagger-ui .info a {
+  color: var(--primary);
+}
+
+.api-docs-page .swagger-ui .scheme-container {
+  background: var(--surface-2);
+  box-shadow: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.api-docs-page .swagger-ui .filter .operation-filter-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.api-docs-page .swagger-ui .opblock-tag,
+.api-docs-page .swagger-ui .opblock-tag-section,
+.api-docs-page .swagger-ui .opblock,
+.api-docs-page .swagger-ui .model-box,
+.api-docs-page .swagger-ui section.models,
+.api-docs-page .swagger-ui table thead tr td,
+.api-docs-page .swagger-ui table thead tr th,
+.api-docs-page .swagger-ui .parameter__name,
+.api-docs-page .swagger-ui .response-col_status,
+.api-docs-page .swagger-ui .markdown p,
+.api-docs-page .swagger-ui .opblock-summary-path,
+.api-docs-page .swagger-ui .opblock-summary-description,
+.api-docs-page .swagger-ui .tab li,
+.api-docs-page .swagger-ui label,
+.api-docs-page .swagger-ui .model-title,
+.api-docs-page .swagger-ui .prop-name,
+.api-docs-page .swagger-ui .model,
+.api-docs-page .swagger-ui .opblock-summary-path__deprecated,
+.api-docs-page .swagger-ui .response-col_links,
+.api-docs-page .swagger-ui .opblock-summary-operation-id,
+.api-docs-page .swagger-ui .opblock-summary-operation-id + span {
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .opblock-tag {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.api-docs-page .swagger-ui .opblock-tag small {
+  color: var(--muted);
+}
+
+.api-docs-page .swagger-ui .opblock {
+  border-radius: 8px;
+  margin-bottom: 0.65rem;
+  box-shadow: none;
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.api-docs-page .swagger-ui .opblock .opblock-summary {
+  border-color: inherit;
+}
+
+.api-docs-page .swagger-ui .opblock .opblock-section-header {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.api-docs-page .swagger-ui .opblock .opblock-section-header h4 {
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .opblock-body,
+.api-docs-page .swagger-ui .opblock-body pre.microlight,
+.api-docs-page .swagger-ui .highlight-code,
+.api-docs-page .swagger-ui .highlight-code > .microlight,
+.api-docs-page .swagger-ui textarea,
+.api-docs-page .swagger-ui input[type=text],
+.api-docs-page .swagger-ui input[type=password],
+.api-docs-page .swagger-ui input[type=search],
+.api-docs-page .swagger-ui input[type=email],
+.api-docs-page .swagger-ui select {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  border-radius: 6px;
+}
+
+.api-docs-page .swagger-ui .responses-inner h4,
+.api-docs-page .swagger-ui .responses-inner h5,
+.api-docs-page .swagger-ui .opblock-description-wrapper p,
+.api-docs-page .swagger-ui .opblock-external-docs-wrapper p,
+.api-docs-page .swagger-ui .opblock-title_normal p,
+.api-docs-page .swagger-ui .response-col_description__inner div.markdown p {
+  color: var(--muted);
+}
+
+.api-docs-page .swagger-ui .parameter__type,
+.api-docs-page .swagger-ui .parameter__in {
+  color: var(--swagger-type);
+}
+
+.api-docs-page .swagger-ui .prop-type {
+  color: var(--swagger-prop-type);
+}
+
+.api-docs-page .swagger-ui table tbody tr td {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.api-docs-page .swagger-ui .btn {
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .btn.authorize {
+  border-color: var(--swagger-accent-border);
+  color: var(--swagger-accent);
+  background: var(--surface);
+}
+
+.api-docs-page .swagger-ui .btn.authorize svg {
+  fill: var(--swagger-accent);
+}
+
+.api-docs-page .swagger-ui .btn.execute {
+  background: var(--swagger-execute-bg);
+  border-color: var(--swagger-execute-bg);
+  color: var(--swagger-execute-text);
+}
+
+.api-docs-page .swagger-ui .btn.cancel {
+  border-color: var(--border);
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.api-docs-page .swagger-ui section.models {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  margin-top: 1.5rem;
+}
+
+.api-docs-page .swagger-ui section.models h4 {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .model-box {
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+.api-docs-page .swagger-ui .model-box-control {
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .dialog-ux .modal-ux {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.api-docs-page .swagger-ui .dialog-ux .modal-ux-header {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.api-docs-page .swagger-ui .dialog-ux .modal-ux-header h3 {
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .dialog-ux .modal-ux-content {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .dialog-ux .modal-ux-content p,
+.api-docs-page .swagger-ui .dialog-ux .modal-ux-content label {
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .auth-container input[type=text],
+.api-docs-page .swagger-ui .auth-container input[type=password] {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .opblock.opblock-get {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.api-docs-page .swagger-ui .opblock.opblock-get .opblock-summary {
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.api-docs-page .swagger-ui .opblock.opblock-post {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.api-docs-page .swagger-ui .opblock.opblock-post .opblock-summary {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.api-docs-page .swagger-ui .opblock.opblock-put {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.api-docs-page .swagger-ui .opblock.opblock-put .opblock-summary {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.api-docs-page .swagger-ui .opblock.opblock-delete {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.api-docs-page .swagger-ui .opblock.opblock-delete .opblock-summary {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.api-docs-page .swagger-ui .opblock-summary-method {
+  color: #fff;
+}
+
+.api-docs-page .swagger-ui .tab li button.tablinks {
+  color: var(--muted);
+}
+
+.api-docs-page .swagger-ui .tab li button.tablinks.active {
+  color: var(--text);
+}
+
+.api-docs-page .swagger-ui .response-control-media-type__accept-message {
+  color: var(--muted);
+}
+
+.api-docs-page .swagger-ui .loading-container .loading {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .swagger-docs-main {
+    padding: 0 1rem 3.5rem;
+  }
+
+  .swagger-panel {
+    margin-bottom: 2rem;
+  }
+
+  .swagger-wrap {
+    padding: 0.25rem 0.5rem 1rem;
+  }
+
+  .api-docs-page .landing-nav-current {
+    display: none;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "TestFlow Mobile",
+  "short_name": "TestFlow",
+  "description": "Mobile automation training PWA for Appium, Maestro, Playwright and more",
+  "start_url": "/mobile/",
+  "display": "standalone",
+  "background_color": "#0f1419",
+  "theme_color": "#f97316",
+  "orientation": "portrait"
+}

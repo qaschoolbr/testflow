@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Docker — Container Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/docker/css/landing.css" />
+</head>
+<body data-page="docker-landing" class="landing-page docker-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="docker-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/docker/" class="logo" data-testid="docker-logo">
+          <span class="logo-mark" aria-hidden="true">DK</span>
+          TestFlow Docker
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Docker navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#commands" data-testid="nav-commands">Commands</a>
+        <a href="#compose" data-testid="nav-compose">Stacks</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/docker/playground.html" class="btn btn-primary landing-nav-cta" data-testid="nav-playground">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="docker-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="docker-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Docker training portal · <code>/docker/</code>
+          </p>
+          <h1>Practice container workflows,<br /><span class="hero-gradient-text">no daemon required</span></h1>
+          <p class="hero-lead">
+            In-memory Docker CLI simulator — images, run, ps, logs, exec, compose up/down.
+            Ideal for CI pipelines, Testcontainers concepts, and API-driven container tests
+            via <code>POST /api/docker/run</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="/docker/playground.html" class="btn btn-primary btn-lg" data-testid="hero-playground-btn">Open playground</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="docker-credentials">
+            <span class="hero-credentials-label">Engine</span>
+            <code>sandbox-docker-engine://in-memory</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="docker-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/docker/img/hero-docker.svg"
+              data-hero-dark="/docker/img/hero-docker.svg"
+              data-hero-light="/docker/img/hero-docker-light.svg"
+              alt="Illustration of Docker compose stack with nginx, redis, and node containers"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--docker-1" data-testid="docker-hero-badge-commands">16 commands</div>
+            <div class="hero-preview-badge hero-preview-badge--docker-2" data-testid="docker-hero-badge-stacks">2 compose stacks</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Docker highlights" data-testid="docker-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-commands"><strong>16</strong><span>CLI commands</span></div>
+        <div class="stat-item" data-testid="stat-images"><strong>6</strong><span>Seed images</span></div>
+        <div class="stat-item" data-testid="stat-stacks"><strong>2</strong><span>Compose stacks</span></div>
+        <div class="stat-item" data-testid="stat-daemon"><strong>Zero</strong><span>Docker install</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="docker-tools-heading" data-testid="docker-tools-section">
+      <div class="section-inner">
+        <p id="docker-tools-heading" class="section-eyebrow">Automate containers with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-testcontainers">Testcontainers</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-compose">Docker Compose</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+          <span class="framework-badge" data-testid="fw-restassured">REST Assured</span>
+        </div>
+        <p class="docker-formats-note">
+          All commands go through a single REST endpoint — perfect for pipeline smoke tests
+          and learning container lifecycle without a local Docker Desktop install.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features docker-pages-map" aria-labelledby="pages-heading" data-testid="docker-pages-section">
+      <div class="section-inner docker-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Docker</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/docker/</code> —
+            execute CLI commands via <code>POST /api/docker/run</code> from tests or the UI.
+          </p>
+        </div>
+
+        <div class="docker-pages-row" data-testid="docker-pages-row">
+          <a href="/docker/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="docker-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Docker home</h3>
+            <p>Command catalog, compose stacks, image registry, API reference, and training path.</p>
+            <code class="page-path">/docker/</code>
+          </a>
+          <a href="/docker/playground.html" class="feature-card feature-card--link" data-testid="page-playground">
+            <span class="docker-page-tag" data-testid="pages-group-lab">Playground</span>
+            <div class="feature-icon feature-icon--widgets" aria-hidden="true">🐳</div>
+            <h3>Playground</h3>
+            <p>Run any command from the UI — live JSON output, container list, and compose controls.</p>
+            <code class="page-path">/docker/playground.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note docker-pages-note" data-testid="pages-note">
+          Simulator resets on <code>POST /api/docker/reset</code> — restores seed images and the
+          <code>sandbox-nginx</code> container. Pair with <a href="/cicd/">CI/CD templates</a> for pipeline drills.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="docker-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Container workflow</p>
+          <h2 id="workflow-heading">Pull → run → inspect → teardown</h2>
+          <p class="section-subtitle">
+            Practice the full container lifecycle through a single REST endpoint — no shell or Docker socket required.
+          </p>
+        </div>
+
+        <div class="docker-workflow-panel" data-testid="workflow-panel">
+          <div class="docker-flow-grid">
+            <article class="docker-flow-card" data-testid="flow-step-1">
+              <span class="docker-flow-step">1</span>
+              <h3>Images</h3>
+              <p><code>IMAGES</code> lists seed catalog — <code>PULL</code> adds new tags.</p>
+              <p class="docker-flow-response">Assert image count and tag names in API tests.</p>
+            </article>
+            <article class="docker-flow-card" data-testid="flow-step-2">
+              <span class="docker-flow-step">2</span>
+              <h3>Run &amp; inspect</h3>
+              <p><code>RUN</code> with <code>--name</code> and <code>-p</code> — then <code>LOGS</code> / <code>INSPECT</code>.</p>
+              <p class="docker-flow-response">Verify container state, ports, and log output.</p>
+            </article>
+            <article class="docker-flow-card" data-testid="flow-step-3">
+              <span class="docker-flow-step">3</span>
+              <h3>Compose &amp; reset</h3>
+              <p><code>COMPOSE_UP</code> a stack — <code>COMPOSE_DOWN</code> in teardown.</p>
+              <p class="docker-flow-response">Reset with <code>POST /api/docker/reset</code> between runs.</p>
+            </article>
+          </div>
+          <div class="docker-chip-grid">
+            <div class="docker-chip" data-testid="chip-run"><strong>Run</strong><span>POST /api/docker/run</span></div>
+            <div class="docker-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/docker/meta</span></div>
+            <div class="docker-chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/docker/reset</span></div>
+            <div class="docker-chip" data-testid="chip-playground"><strong>Playground</strong><span>/docker/playground.html</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="features features--compact" aria-labelledby="compare-heading" data-testid="docker-compare-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">RUN vs COMPOSE</p>
+          <h2 id="compare-heading">Single container vs multi-service stack</h2>
+          <p class="section-subtitle">Practice ad-hoc <code>RUN</code> for one-off containers and <code>COMPOSE_UP</code> for orchestrated stacks.</p>
+        </div>
+
+        <div class="docker-mode-compare" data-testid="mode-compare">
+          <article class="docker-mode-card docker-mode-card--run" data-testid="mode-run">
+            <div class="docker-mode-card-head">
+              <span class="docker-mode-badge">RUN</span>
+              <code class="docker-mode-endpoint">single container</code>
+            </div>
+            <pre>POST /api/docker/run
+{ command: "RUN", args: [
+  "nginx:alpine", "--name", "web", "-p", "8080:80"
+]}
+
+→ one container, named + port-mapped
+→ ideal for Testcontainers-style tests</pre>
+            <p class="docker-mode-desc">Assert container name, port bindings, and lifecycle (STOP, RM) in isolation.</p>
+          </article>
+          <span class="docker-mode-vs" aria-hidden="true">vs</span>
+          <article class="docker-mode-card docker-mode-card--compose" data-testid="mode-compose">
+            <div class="docker-mode-card-head">
+              <span class="docker-mode-badge docker-mode-badge--compose">COMPOSE</span>
+              <code class="docker-mode-endpoint">multi-service</code>
+            </div>
+            <pre>POST /api/docker/run
+{ command: "COMPOSE_UP", args: ["qa-stack"] }
+
+→ 3 services: api, redis, nginx
+→ COMPOSE_PS / COMPOSE_DOWN lifecycle</pre>
+            <p class="docker-mode-desc">Practice stack orchestration, service count assertions, and teardown patterns.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands" class="features features--compact" aria-labelledby="commands-heading" data-testid="docker-commands-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Command catalog</p>
+          <h2 id="commands-heading">Supported operations</h2>
+          <p class="section-subtitle">Send any command as JSON to <code>POST /api/docker/run</code> with <code>{ command, args }</code>.</p>
+        </div>
+        <div class="command-grid">
+          <article class="command-card" data-testid="cmd-images">
+            <h3>Images</h3>
+            <div class="command-card-cmds">
+              <span class="command-pill">IMAGES</span>
+              <span class="command-pill">PULL</span>
+            </div>
+            <p>List local images or simulate pulling from a registry into the in-memory store.</p>
+          </article>
+          <article class="command-card" data-testid="cmd-containers">
+            <h3>Containers</h3>
+            <div class="command-card-cmds">
+              <span class="command-pill">RUN</span>
+              <span class="command-pill">PS</span>
+              <span class="command-pill">STOP</span>
+              <span class="command-pill">START</span>
+              <span class="command-pill">RM</span>
+            </div>
+            <p>Create containers with <code>--name</code> and <code>-p</code> flags, list running/exited, and manage lifecycle.</p>
+          </article>
+          <article class="command-card" data-testid="cmd-runtime">
+            <h3>Runtime</h3>
+            <div class="command-card-cmds">
+              <span class="command-pill">LOGS</span>
+              <span class="command-pill">EXEC</span>
+              <span class="command-pill">INSPECT</span>
+            </div>
+            <p>Tail logs with <code>--tail</code>, run exec commands, and inspect container JSON metadata.</p>
+          </article>
+          <article class="command-card" data-testid="cmd-compose">
+            <h3>Compose</h3>
+            <div class="command-card-cmds">
+              <span class="command-pill">COMPOSE_UP</span>
+              <span class="command-pill">COMPOSE_PS</span>
+              <span class="command-pill">COMPOSE_DOWN</span>
+            </div>
+            <p>Spin up multi-service stacks, list compose-managed containers, and tear down by project name.</p>
+          </article>
+          <article class="command-card" data-testid="cmd-network">
+            <h3>Networking</h3>
+            <div class="command-card-cmds">
+              <span class="command-pill">NETWORK</span>
+            </div>
+            <p>Returns bridge, host, and sandbox-net drivers — useful for network assertion training.</p>
+          </article>
+          <article class="command-card" data-testid="cmd-volumes">
+            <h3>Volumes</h3>
+            <div class="command-card-cmds">
+              <span class="command-pill">VOLUME</span>
+            </div>
+            <p>Lists named volumes for persistence scenarios in compose and Testcontainers-style tests.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compose" class="features features--compact" aria-labelledby="compose-heading" data-testid="docker-compose-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Compose stacks</p>
+          <h2 id="compose-heading">Pre-built multi-service stacks</h2>
+          <p class="section-subtitle">Run <code>COMPOSE_UP</code> with a stack name to start all services in one call — seed includes one running nginx container.</p>
+        </div>
+        <div class="stack-grid">
+          <article class="stack-card" data-testid="stack-qa">
+            <div class="stack-card-header">
+              <h3>qa-stack</h3>
+              <span class="stack-card-count">3 services</span>
+            </div>
+            <div class="stack-services">
+              <div class="stack-service">
+                <span class="stack-service-name">api</span>
+                <span class="stack-service-image">node:20-alpine</span>
+                <span class="stack-service-ports">3000:3000</span>
+              </div>
+              <div class="stack-service">
+                <span class="stack-service-name">redis</span>
+                <span class="stack-service-image">redis:7.4.6</span>
+                <span class="stack-service-ports">6379:6379</span>
+              </div>
+              <div class="stack-service">
+                <span class="stack-service-name">nginx</span>
+                <span class="stack-service-image">nginx:alpine</span>
+                <span class="stack-service-ports">8080:80</span>
+              </div>
+            </div>
+          </article>
+          <article class="stack-card" data-testid="stack-sandbox">
+            <div class="stack-card-header">
+              <h3>sandbox-stack</h3>
+              <span class="stack-card-count">1 service</span>
+            </div>
+            <div class="stack-services">
+              <div class="stack-service">
+                <span class="stack-service-name">app</span>
+                <span class="stack-service-image">automation-sandbox:latest</span>
+                <span class="stack-service-ports">5050:5050</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="images" class="features features--compact" aria-labelledby="images-heading" data-testid="docker-images-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Image catalog</p>
+          <h2 id="images-heading">Available images</h2>
+          <p class="section-subtitle">Pre-seeded in the simulator — pull unknown tags with <code>PULL</code> before <code>RUN</code>.</p>
+        </div>
+        <div class="image-catalog" data-testid="image-catalog">
+          <article class="image-card image-card--nginx" data-testid="image-nginx" data-size-mb="43" style="--layers: 7">
+            <div class="image-card-header">
+              <span class="image-card-icon" aria-hidden="true">NG</span>
+              <div class="image-card-title">
+                <span class="image-card-repo">nginx</span>
+                <span class="image-card-tag">alpine</span>
+              </div>
+              <span class="image-card-badge image-card-badge--seed">Seeded</span>
+            </div>
+            <div class="image-card-stats">
+              <span class="image-card-stat"><strong>43</strong> MB</span>
+              <span class="image-card-stat"><strong>7</strong> layers</span>
+            </div>
+            <div class="image-card-size" aria-hidden="true">
+              <div class="image-card-size-fill"></div>
+            </div>
+            <div class="image-card-layers" aria-hidden="true"></div>
+            <p class="image-card-role">Web proxy · <code>qa-stack</code> · seed container <code>sandbox-nginx</code></p>
+          </article>
+
+          <article class="image-card image-card--redis" data-testid="image-redis" data-size-mb="117" style="--layers: 8">
+            <div class="image-card-header">
+              <span class="image-card-icon" aria-hidden="true">RD</span>
+              <div class="image-card-title">
+                <span class="image-card-repo">redis</span>
+                <span class="image-card-tag">7.4.6</span>
+              </div>
+              <span class="image-card-badge image-card-badge--seed">Seeded</span>
+            </div>
+            <div class="image-card-stats">
+              <span class="image-card-stat"><strong>117</strong> MB</span>
+              <span class="image-card-stat"><strong>8</strong> layers</span>
+            </div>
+            <div class="image-card-size" aria-hidden="true">
+              <div class="image-card-size-fill"></div>
+            </div>
+            <div class="image-card-layers" aria-hidden="true"></div>
+            <p class="image-card-role">Cache · <code>qa-stack</code> service <code>redis</code></p>
+          </article>
+
+          <article class="image-card image-card--node" data-testid="image-node" data-size-mb="134" style="--layers: 5">
+            <div class="image-card-header">
+              <span class="image-card-icon" aria-hidden="true">ND</span>
+              <div class="image-card-title">
+                <span class="image-card-repo">node</span>
+                <span class="image-card-tag">20-alpine</span>
+              </div>
+              <span class="image-card-badge image-card-badge--seed">Seeded</span>
+            </div>
+            <div class="image-card-stats">
+              <span class="image-card-stat"><strong>134</strong> MB</span>
+              <span class="image-card-stat"><strong>5</strong> layers</span>
+            </div>
+            <div class="image-card-size" aria-hidden="true">
+              <div class="image-card-size-fill"></div>
+            </div>
+            <div class="image-card-layers" aria-hidden="true"></div>
+            <p class="image-card-role">Runtime · <code>qa-stack</code> service <code>api</code></p>
+          </article>
+
+          <article class="image-card image-card--mongo" data-testid="image-mongo" data-size-mb="738" style="--layers: 10">
+            <div class="image-card-header">
+              <span class="image-card-icon" aria-hidden="true">DB</span>
+              <div class="image-card-title">
+                <span class="image-card-repo">mongo</span>
+                <span class="image-card-tag">7</span>
+              </div>
+              <span class="image-card-badge image-card-badge--seed">Seeded</span>
+            </div>
+            <div class="image-card-stats">
+              <span class="image-card-stat"><strong>738</strong> MB</span>
+              <span class="image-card-stat"><strong>10</strong> layers</span>
+            </div>
+            <div class="image-card-size" aria-hidden="true">
+              <div class="image-card-size-fill"></div>
+            </div>
+            <div class="image-card-layers" aria-hidden="true"></div>
+            <p class="image-card-role">Database · largest image · good for size assertion tests</p>
+          </article>
+
+          <article class="image-card image-card--ryuk" data-testid="image-ryuk" data-size-mb="15" style="--layers: 3">
+            <div class="image-card-header">
+              <span class="image-card-icon" aria-hidden="true">RY</span>
+              <div class="image-card-title">
+                <span class="image-card-repo">testcontainers/ryuk</span>
+                <span class="image-card-tag">0.7.0</span>
+              </div>
+              <span class="image-card-badge image-card-badge--tc">Testcontainers</span>
+            </div>
+            <div class="image-card-stats">
+              <span class="image-card-stat"><strong>15</strong> MB</span>
+              <span class="image-card-stat"><strong>3</strong> layers</span>
+            </div>
+            <div class="image-card-size" aria-hidden="true">
+              <div class="image-card-size-fill"></div>
+            </div>
+            <div class="image-card-layers" aria-hidden="true"></div>
+            <p class="image-card-role">Sidecar cleanup · Testcontainers / Ryuk training</p>
+          </article>
+
+          <article class="image-card image-card--sandbox" data-testid="image-sandbox" data-size-mb="89" style="--layers: 12">
+            <div class="image-card-header">
+              <span class="image-card-icon" aria-hidden="true">SB</span>
+              <div class="image-card-title">
+                <span class="image-card-repo">automation-sandbox</span>
+                <span class="image-card-tag">latest</span>
+              </div>
+              <span class="image-card-badge image-card-badge--app">App</span>
+            </div>
+            <div class="image-card-stats">
+              <span class="image-card-stat"><strong>89</strong> MB</span>
+              <span class="image-card-stat"><strong>12</strong> layers</span>
+            </div>
+            <div class="image-card-size" aria-hidden="true">
+              <div class="image-card-size-fill"></div>
+            </div>
+            <div class="image-card-layers" aria-hidden="true"></div>
+            <p class="image-card-role">Sandbox app · <code>sandbox-stack</code> service <code>app</code></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="docker-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Docker simulator endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/docker</code>. Try them in the
+            <a href="/docker/playground.html">playground</a> or from your test suite with HTTP requests.
+          </p>
+        </div>
+        <div class="docker-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/docker/meta</span>
+            </div>
+            <p>Portal metadata — command catalog, compose stacks, and seed images</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-run">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/docker/run</span>
+            </div>
+            <p>Execute a CLI command — body <code>{ command, args }</code>, returns JSON result</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/docker/reset</span>
+            </div>
+            <p>Reset simulator to seed state — containers, images, and compose stacks</p>
+          </article>
+        </div>
+        <p class="docker-formats-note docker-formats-note--center">
+          Interactive UI: <strong><a href="/docker/playground.html">/docker/playground.html</a></strong> —
+          no shell access required in CI runners.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="docker-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">Run each step in the playground or via HTTP from your test suite.</p>
+        </div>
+        <div class="docker-journey-steps" data-testid="docker-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/docker/playground.html">List images</a></h4>
+            <p>Run <code>IMAGES</code> in the playground to see the seed catalog.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Inspect seed container</h4>
+            <p>Check <code>sandbox-nginx</code> with <code>LOGS</code> and <code>INSPECT</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Compose up</h4>
+            <p>Start <code>qa-stack</code> and verify 3 services via <code>COMPOSE_PS</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Wire into CI</h4>
+            <p>Use snippets in your pipeline — pair with <a href="/cicd/">/cicd/</a> templates.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/docker/playground.html" class="btn btn-primary btn-lg" data-testid="journey-playground-btn">Open playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="docker-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Automate from your test suite</h2>
+          <p class="section-subtitle">Copy these patterns into Playwright, pytest, or any HTTP client — reset state with <code>POST /api/docker/reset</code>.</p>
+        </div>
+        <div class="docker-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-run">
+            <div class="snippet-card-header">Playwright — run &amp; assert</div>
+            <pre>const run = await request.post('/api/docker/run', {
+  data: { command: 'RUN', args: ['nginx:alpine', '--name', 'web', '-p', '8080:80'] },
+})
+expect(run.ok()).toBeTruthy()
+
+const ps = await request.post('/api/docker/run', {
+  data: { command: 'PS', args: [] },
+})
+const list = (await ps.json()).result
+expect(list.some(c => c.name === 'web')).toBeTruthy()</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-compose">
+            <div class="snippet-card-header">Compose stack lifecycle</div>
+            <pre>await request.post('/api/docker/run', {
+  data: { command: 'COMPOSE_UP', args: ['qa-stack'] },
+})
+const stack = await request.post('/api/docker/run', {
+  data: { command: 'COMPOSE_PS', args: ['qa-stack'] },
+})
+expect((await stack.json()).result.length).toBe(3)
+
+await request.post('/api/docker/run', {
+  data: { command: 'COMPOSE_DOWN', args: ['qa-stack'] },
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-pytest">
+            <div class="snippet-card-header">pytest + httpx — inspect logs</div>
+            <pre>def test_container_logs(client):
+    res = client.post("/api/docker/run", json={
+        "command": "LOGS", "args": ["sandbox-nginx", "--tail", "5"],
+    })
+    assert res.status_code == 200
+    assert "nginx" in res.json()["result"].lower()
+
+def test_teardown(client):
+    client.post("/api/docker/reset")</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="docker-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No Docker Desktop required</h2>
+          <p>
+            In-memory engine starts with <code>npm start</code> — run container commands from the
+            <a href="/docker/playground.html">playground</a> or wire into your CI pipeline.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/docker/playground.html" class="btn btn-primary btn-lg" data-testid="cta-playground-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="docker-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">DK</span>
+        TestFlow Docker
+      </div>
+      <p class="landing-footer-meta">
+        Commands: <code>POST /api/docker/run</code> · Playground: <code>/docker/playground.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/docker/playground.html">Playground</a>
+        <a href="/api/docker/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

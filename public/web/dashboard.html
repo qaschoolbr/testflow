@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="dashboard">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="site-sidebar" data-testid="site-sidebar">
+      <div class="site-sidebar-brand">
+        <a href="/web/dashboard.html" data-testid="sidebar-logo">
+          <span class="sidebar-logo-mark" aria-hidden="true">TF</span>
+          TestFlow
+        </a>
+        <span>Test management</span>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <span class="site-nav-section">Workspace</span>
+        <a href="/web/dashboard.html" data-nav="dashboard" data-testid="nav-dashboard">Dashboard</a>
+        <a href="/web/team.html" data-nav="team" data-testid="nav-team">Team</a>
+        <a href="/web/settings.html" data-nav="settings" data-testid="nav-settings">Settings</a>
+        <span class="site-nav-section">Practice lab</span>
+        <a href="/web/wizard.html" data-nav="wizard" data-testid="nav-wizard">Wizard</a>
+        <a href="/web/states.html" data-nav="states" data-testid="nav-states">UI States</a>
+        <a href="/web/components.html" data-nav="components" data-testid="nav-components">Components</a>
+        <a href="/web/activity.html" data-nav="activity" data-testid="nav-activity">Activity</a>
+        <a href="/web/widgets.html" data-nav="widgets" data-testid="nav-widgets">Classic Widgets</a>
+        <a href="/web/advanced.html" data-nav="advanced" data-testid="nav-advanced">Advanced</a>
+      </nav>
+      <div class="site-sidebar-foot">
+        <a href="/web/" class="site-sidebar-back" data-testid="nav-web-home">← Web home</a>
+        <a href="/" class="site-sidebar-back" data-testid="nav-catalog">← QA hub</a>
+      </div>
+    </aside>
+    <div class="site-main">
+      <header class="site-topbar" data-testid="site-topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-testid="breadcrumb">
+          <span>Dashboard</span>
+        </nav>
+        <div class="topbar-actions">
+          <div class="notif-wrap" id="notif-wrap">
+            <button type="button" class="notif-bell" id="notif-bell" data-testid="notif-bell"
+                    aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notif-badge" data-testid="notif-badge" aria-hidden="true"></span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown" data-testid="notif-dropdown" hidden>
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="notif-clear-btn" id="notif-mark-all" data-testid="notif-mark-all">Mark all read</button>
+              </div>
+              <ul class="notif-list" id="notif-list" data-testid="notif-list" role="list"></ul>
+            </div>
+          </div>
+          <div class="site-topbar-user">
+            <span class="topbar-avatar" data-testid="topbar-avatar" aria-hidden="true">D</span>
+            <strong data-testid="topbar-user-name">User</strong>
+            · <a href="#" id="nav-logout" data-testid="nav-logout">Log out</a>
+          </div>
+        </div>
+      </header>
+      <main id="main-content" class="site-content" data-testid="page-dashboard">
+        <div class="dash-header" data-testid="dash-header">
+          <div>
+            <h1 id="dash-greeting" data-testid="dash-greeting">Good morning, Demo User</h1>
+            <p class="dash-subtitle" data-testid="dash-subtitle">Here's what's happening with your suite today.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-new-run" data-testid="btn-new-run">+ New test run</button>
+        </div>
+        <div class="kpi-grid" data-testid="kpi-grid">
+          <div class="kpi-card" data-testid="kpi-runs">
+            <span class="kpi-icon" aria-hidden="true">▶</span>
+            <div class="kpi-body">
+              <span class="kpi-label">Test runs today</span>
+              <span class="kpi-value" data-testid="kpi-runs-value">248</span>
+              <span class="kpi-trend kpi-trend--up" data-testid="kpi-runs-trend">↑ 12% vs yesterday</span>
+            </div>
+          </div>
+          <div class="kpi-card" data-testid="kpi-passrate">
+            <span class="kpi-icon kpi-icon--success" aria-hidden="true">✓</span>
+            <div class="kpi-body">
+              <span class="kpi-label">Pass rate</span>
+              <span class="kpi-value" data-testid="kpi-passrate-value">97.3%</span>
+              <span class="kpi-trend kpi-trend--neutral" data-testid="kpi-passrate-trend">→ Stable this week</span>
+            </div>
+          </div>
+          <div class="kpi-card" data-testid="kpi-members">
+            <span class="kpi-icon kpi-icon--purple" aria-hidden="true">👥</span>
+            <div class="kpi-body">
+              <span class="kpi-label">Team members</span>
+              <span class="kpi-value" data-testid="kpi-members-value">6</span>
+              <span class="kpi-trend kpi-trend--up" data-testid="kpi-members-trend">↑ 1 added this week</span>
+            </div>
+          </div>
+          <div class="kpi-card" data-testid="kpi-issues">
+            <span class="kpi-icon kpi-icon--warning" aria-hidden="true">⚠</span>
+            <div class="kpi-body">
+              <span class="kpi-label">Open issues</span>
+              <span class="kpi-value kpi-value--warning" data-testid="kpi-issues-value">3</span>
+              <span class="kpi-trend kpi-trend--down" data-testid="kpi-issues-trend">↓ 1 resolved today</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-grid">
+          <section class="dash-card" data-testid="section-activity">
+            <div class="dash-card-header">
+              <h2>Recent activity</h2>
+              <a href="/web/activity.html" class="link-subtle" data-testid="activity-see-all">See all →</a>
+            </div>
+            <ul class="activity-list" data-testid="activity-list" role="list">
+              <li class="activity-item" data-testid="activity-item-1">
+                <span class="activity-dot activity-dot--success" aria-hidden="true"></span>
+                <div class="activity-body">
+                  <span class="activity-text">Regression suite passed — 248 tests in 4m 12s</span>
+                  <time class="activity-time">2 minutes ago</time>
+                </div>
+              </li>
+              <li class="activity-item" data-testid="activity-item-2">
+                <span class="activity-dot activity-dot--info" aria-hidden="true"></span>
+                <div class="activity-body">
+                  <span class="activity-text"><strong>Eve Engineer</strong> updated team settings</span>
+                  <time class="activity-time">18 minutes ago</time>
+                </div>
+              </li>
+              <li class="activity-item" data-testid="activity-item-3">
+                <span class="activity-dot activity-dot--warning" aria-hidden="true"></span>
+                <div class="activity-body">
+                  <span class="activity-text">3 flaky tests detected in checkout flow</span>
+                  <time class="activity-time">1 hour ago</time>
+                </div>
+              </li>
+              <li class="activity-item" data-testid="activity-item-4">
+                <span class="activity-dot activity-dot--success" aria-hidden="true"></span>
+                <div class="activity-body">
+                  <span class="activity-text">Smoke suite passed — 42 tests in 58s</span>
+                  <time class="activity-time">2 hours ago</time>
+                </div>
+              </li>
+              <li class="activity-item" data-testid="activity-item-5">
+                <span class="activity-dot activity-dot--info" aria-hidden="true"></span>
+                <div class="activity-body">
+                  <span class="activity-text"><strong>Alice QA</strong> invited Dave Dev to the workspace</span>
+                  <time class="activity-time">Yesterday, 4:30 pm</time>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <div class="dash-aside">
+            <section class="dash-card" data-testid="section-suite-health">
+              <div class="dash-card-header">
+                <h2>Suite health</h2>
+                <span class="badge badge--success" data-testid="health-status">Healthy</span>
+              </div>
+              <div class="health-bars" data-testid="health-bars">
+                <div class="health-bar-row">
+                  <span class="health-bar-label">Regression</span>
+                  <div class="health-bar-track" role="progressbar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100" aria-label="Regression 97%">
+                    <div class="health-bar-fill health-bar-fill--success" style="width:97%;" data-testid="health-regression"></div>
+                  </div>
+                  <span class="health-bar-pct" data-testid="health-regression-pct">97%</span>
+                </div>
+                <div class="health-bar-row">
+                  <span class="health-bar-label">Smoke</span>
+                  <div class="health-bar-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Smoke 100%">
+                    <div class="health-bar-fill health-bar-fill--success" style="width:100%;" data-testid="health-smoke"></div>
+                  </div>
+                  <span class="health-bar-pct" data-testid="health-smoke-pct">100%</span>
+                </div>
+                <div class="health-bar-row">
+                  <span class="health-bar-label">E2E</span>
+                  <div class="health-bar-track" role="progressbar" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100" aria-label="E2E 91%">
+                    <div class="health-bar-fill health-bar-fill--warning" style="width:91%;" data-testid="health-e2e"></div>
+                  </div>
+                  <span class="health-bar-pct" data-testid="health-e2e-pct">91%</span>
+                </div>
+              </div>
+            </section>
+            <section class="dash-card" data-testid="section-quick-actions">
+              <div class="dash-card-header"><h2>Quick access</h2></div>
+              <nav class="quick-actions-list" aria-label="Quick access links">
+                <a href="/web/team.html" class="quick-action" data-testid="qa-team">
+                  <span class="quick-action-icon" aria-hidden="true">👥</span>
+                  <span class="quick-action-label">Manage team</span>
+                  <span class="quick-action-meta">6 members</span>
+                </a>
+                <a href="/web/settings.html" class="quick-action" data-testid="qa-settings">
+                  <span class="quick-action-icon" aria-hidden="true">⚙</span>
+                  <span class="quick-action-label">Settings</span>
+                  <span class="quick-action-meta">Profile &amp; security</span>
+                </a>
+                <a href="/web/wizard.html" class="quick-action" data-testid="qa-wizard">
+                  <span class="quick-action-icon" aria-hidden="true">✦</span>
+                  <span class="quick-action-label">Onboarding wizard</span>
+                  <span class="quick-action-meta">3-step form</span>
+                </a>
+                <a href="/api/" class="quick-action" data-testid="qa-api">
+                  <span class="quick-action-icon" aria-hidden="true">⚡</span>
+                  <span class="quick-action-label">API portal</span>
+                  <span class="quick-action-meta">REST + Swagger</span>
+                </a>
+              </nav>
+            </section>
+          </div>
+        </div>
+        <div class="page-actions">
+          <a href="/web/team.html" class="btn btn-primary" data-testid="dashboard-next-btn">Team →</a>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="run-modal" class="modal-overlay" role="dialog" aria-modal="true"
+       aria-labelledby="run-modal-title" aria-hidden="true" data-testid="run-modal-overlay">
+    <div class="modal" data-testid="run-modal-content">
+      <h3 id="run-modal-title">Trigger a test run</h3>
+      <p style="color:var(--muted);font-size:0.875rem;margin:0 0 1rem;">Select a suite and environment.</p>
+      <div class="field-group">
+        <label for="run-suite">Suite</label>
+        <select id="run-suite" data-testid="run-suite">
+          <option value="regression">Regression</option>
+          <option value="smoke">Smoke</option>
+          <option value="e2e">E2E</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="run-env">Environment</label>
+        <select id="run-env" data-testid="run-env">
+          <option value="staging">Staging</option>
+          <option value="prod">Production</option>
+          <option value="local">Local</option>
+        </select>
+      </div>
+      <div class="btn-group" style="margin-top:1rem;">
+        <button type="button" class="btn btn-primary" id="run-modal-confirm" data-testid="run-modal-confirm">Run now</button>
+        <button type="button" class="btn btn-secondary" id="run-modal-cancel" data-testid="run-modal-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

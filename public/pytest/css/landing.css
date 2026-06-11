@@ -1,0 +1,1066 @@
+/* Pytest portal — theme overrides (cypress-portal pattern) */
+
+.landing-page.pytest-portal {
+  --text-muted: var(--muted);
+  --portal-accent: #009fe3;
+  --portal-accent-bright: #5ec4ff;
+  --portal-accent-soft: #99dfff;
+  --portal-accent-bg: rgba(0, 159, 227, 0.12);
+  --portal-accent-border: rgba(0, 159, 227, 0.32);
+  --portal-code-bg: #0a1628;
+  --portal-code-fg: #dbeafe;
+}
+
+[data-theme="light"] .landing-page.pytest-portal {
+  --portal-accent: #006699;
+  --portal-accent-bright: #0077b3;
+  --portal-accent-soft: #0369a1;
+  --portal-accent-bg: rgba(0, 159, 227, 0.1);
+  --portal-accent-border: rgba(0, 102, 153, 0.28);
+  --portal-code-bg: #eff6ff;
+  --portal-code-fg: #0c4a6e;
+}
+
+.landing-page.pytest-portal .logo-mark,
+.landing-page.pytest-portal .logo-mark--sm {
+  background: linear-gradient(135deg, #009fe3, #0077b3);
+  color: #eef2ff;
+}
+
+.landing-page.pytest-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #99dfff, #009fe3 50%, #0077b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.pytest-portal .hero-eyebrow {
+  background: rgba(0, 159, 227, 0.12);
+  border-color: rgba(0, 159, 227, 0.3);
+  color: #99dfff;
+}
+
+.landing-page.pytest-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, #009fe3 0%, transparent 70%);
+}
+
+.landing-page.pytest-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, #0077b3 0%, transparent 70%);
+}
+
+.landing-page.pytest-portal .section-eyebrow {
+  color: #5ec4ff;
+}
+
+.landing-page.pytest-portal .stat-item strong {
+  background: linear-gradient(135deg, #e8edf4, #99dfff);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.pytest-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(0, 159, 227, 0.12) 0%, rgba(0, 119, 179, 0.08) 100%);
+  border-color: rgba(0, 159, 227, 0.3);
+}
+
+.landing-page.pytest-portal .pages-note a,
+.landing-page.pytest-portal .section-subtitle a,
+.landing-page.pytest-portal .cta-banner p a {
+  color: #5ec4ff;
+  text-decoration: none;
+}
+
+.landing-page.pytest-portal .pages-note a:hover,
+.landing-page.pytest-portal .section-subtitle a:hover,
+.landing-page.pytest-portal .cta-banner p a:hover {
+  text-decoration: underline;
+}
+
+.hero-preview-badge--py-1 {
+  border-color: rgba(0, 159, 227, 0.4);
+  color: #99dfff;
+}
+
+.hero-preview-badge--py-2 {
+  border-color: rgba(0, 119, 179, 0.45);
+  color: #5ec4ff;
+}
+
+.pytest-formats-note {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.pytest-formats-note code {
+  color: #5ec4ff;
+  font-size: 0.78rem;
+}
+
+.pytest-formats-note a {
+  color: #5ec4ff;
+  text-decoration: none;
+}
+
+.pytest-formats-note a:hover {
+  text-decoration: underline;
+}
+
+/* Workflow */
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .chip-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .chip-grid { grid-template-columns: 1fr; }
+}
+
+.pytest-workflow-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.pytest-workflow-panel .pytest-flow-steps {
+  margin-bottom: 0;
+}
+
+.pytest-workflow-panel .chip-grid {
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid var(--border);
+  background: rgba(0, 159, 227, 0.04);
+}
+
+.chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.chip:hover {
+  border-color: rgba(0, 159, 227, 0.35);
+  transform: translateY(-1px);
+}
+
+.chip strong {
+  color: #5ec4ff;
+  font-family: ui-monospace, monospace;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.chip span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.pytest-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.pytest-workflow-panel .pytest-flow-step {
+  border-radius: 0;
+  border: none;
+  border-right: 1px solid var(--border);
+}
+
+.pytest-workflow-panel .pytest-flow-step:last-child {
+  border-right: none;
+}
+
+@media (max-width: 720px) {
+  .pytest-workflow-panel .pytest-flow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .pytest-workflow-panel .pytest-flow-step {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pytest-workflow-panel .pytest-flow-step:last-child {
+    border-bottom: none;
+  }
+}
+
+.pytest-flow-step {
+  background: var(--surface);
+  padding: 1rem;
+  text-align: center;
+}
+
+.pytest-flow-step .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(0, 159, 227, 0.15);
+  color: #5ec4ff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.pytest-flow-step h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.pytest-flow-step p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.pytest-flow-step code {
+  font-size: 0.72rem;
+  color: #99dfff;
+}
+
+/* Lesson cards (pact-card pattern) */
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (max-width: 800px) {
+  .lesson-grid { grid-template-columns: 1fr; }
+}
+
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.lesson-card:hover {
+  border-color: rgba(0, 159, 227, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.lesson-card-top {
+  padding: 1rem 1.1rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(0, 159, 227, 0.08) 0%, transparent 100%);
+}
+
+.lesson-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.lesson-category {
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.lesson-difficulty {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(0, 159, 227, 0.2);
+  color: #99dfff;
+}
+
+.lesson-difficulty--advanced {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fcd34d;
+}
+
+.lesson-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.lesson-command-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 1.1rem;
+  flex: 1;
+}
+
+.lesson-command {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.lesson-command:last-child {
+  border-bottom: none;
+}
+
+.lesson-cmd-tag {
+  flex-shrink: 0;
+  min-width: 2.6rem;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.03em;
+  background: rgba(0, 159, 227, 0.2);
+  color: #99dfff;
+}
+
+.lesson-cmd-tag--query {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.lesson-cmd-tag--action {
+  background: rgba(0, 159, 227, 0.2);
+  color: #99dfff;
+}
+
+.lesson-cmd-tag--assert {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+}
+
+.lesson-command-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.lesson-cmd-code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: #99dfff;
+  word-break: break-all;
+}
+
+.lesson-cmd-desc {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.lesson-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: rgba(0, 159, 227, 0.04);
+}
+
+.lesson-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+  color: #5ec4ff;
+}
+
+.lesson-status::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: #009fe3;
+  box-shadow: 0 0 6px rgba(0, 159, 227, 0.6);
+  vertical-align: middle;
+}
+
+.lesson-play-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5ec4ff;
+  text-decoration: none;
+}
+
+.lesson-play-link:hover {
+  color: #99dfff;
+  text-decoration: underline;
+}
+
+/* Selector compare */
+
+.pytest-schema-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .pytest-schema-compare {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .schema-vs { transform: rotate(90deg); }
+}
+
+.schema-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.schema-card--bad {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.schema-card--good {
+  border-color: rgba(0, 159, 227, 0.35);
+}
+
+.schema-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.schema-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+}
+
+.schema-badge--bad {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
+.schema-badge--good {
+  background: rgba(0, 159, 227, 0.18);
+  color: #99dfff;
+}
+
+.schema-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.schema-card pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #e0f2fe;
+  background: #0a1628;
+  white-space: pre-wrap;
+}
+
+.schema-vs {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.selector-note {
+  margin: 1.1rem 0 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(0, 159, 227, 0.06);
+  border: 1px solid rgba(0, 159, 227, 0.18);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.selector-note code {
+  color: #99dfff;
+  font-size: 0.74rem;
+}
+
+.selector-note a {
+  color: #5ec4ff;
+  text-decoration: none;
+}
+
+.selector-note a:hover {
+  text-decoration: underline;
+}
+
+/* Command chips row */
+
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .command-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .command-grid { grid-template-columns: 1fr; }
+}
+
+.command-chip {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid rgba(0, 159, 227, 0.22);
+  font-family: ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: #99dfff;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.command-chip:hover {
+  border-color: rgba(0, 159, 227, 0.45);
+  transform: translateY(-1px);
+}
+
+/* API endpoints */
+
+.pytest-endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.pytest-endpoint-grid .endpoint-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.pytest-endpoint-grid .endpoint-card:hover {
+  border-color: rgba(0, 159, 227, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.pytest-endpoint-grid .endpoint-method {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  margin-right: 0.35rem;
+}
+
+.pytest-endpoint-grid .method-get {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.pytest-endpoint-grid .endpoint-path {
+  font-family: ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.pytest-endpoint-grid .endpoint-card p {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.pytest-endpoint-grid .endpoint-card code {
+  font-size: 0.72rem;
+  color: #99dfff;
+}
+
+@media (max-width: 1000px) {
+  .pytest-endpoint-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .pytest-endpoint-grid { grid-template-columns: 1fr; }
+}
+
+.pytest-formats-note--center {
+  margin-top: 1.25rem;
+}
+
+.pytest-formats-note--center a {
+  color: #5ec4ff;
+  text-decoration: none;
+}
+
+.pytest-formats-note--center a:hover {
+  text-decoration: underline;
+}
+
+/* Snippets */
+
+.pytest-snippet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .pytest-snippet-grid { grid-template-columns: 1fr; }
+}
+
+.pytest-snippet-grid .snippet-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.pytest-snippet-grid .snippet-card-header {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5ec4ff;
+}
+
+.pytest-snippet-grid .snippet-card pre {
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #e0f2fe;
+  background: #0a1628;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+/* Journey */
+
+.pytest-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.pytest-journey-steps .journey-step {
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.pytest-journey-steps .journey-step:hover {
+  border-color: rgba(0, 159, 227, 0.35);
+  transform: translateY(-2px);
+}
+
+.pytest-journey-steps .journey-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgba(0, 159, 227, 0.15);
+  color: #5ec4ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.pytest-journey-steps .journey-step h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.pytest-journey-steps .journey-step h4 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.pytest-journey-steps .journey-step h4 a:hover {
+  color: #5ec4ff;
+}
+
+.pytest-journey-steps .journey-step p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.pytest-journey-steps .journey-step code {
+  font-size: 0.72rem;
+  color: #99dfff;
+}
+
+@media (max-width: 900px) {
+  .pytest-journey-steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .pytest-journey-steps { grid-template-columns: 1fr; }
+}
+
+/* App map */
+
+.pytest-pages-map-inner {
+  text-align: center;
+}
+
+.pytest-pages-row {
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.pytest-pages-row .feature-card {
+  flex: 0 1 340px;
+  width: 340px;
+  max-width: 100%;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.pytest-pages-row .feature-card--link:hover {
+  border-color: rgba(0, 159, 227, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.pytest-page-tag {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5ec4ff;
+  font-family: ui-monospace, monospace;
+}
+
+.pytest-pages-note {
+  max-width: 720px;
+  margin: 1.25rem auto 0;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .pytest-pages-row {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .pytest-pages-row .feature-card {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+.features--compact {
+  padding-top: 0;
+}
+
+.features--compact .section-inner {
+  padding-top: 0;
+}
+
+.landing-page.pytest-portal .hero-credentials {
+  background: rgba(0, 159, 227, 0.08);
+  border-color: rgba(0, 159, 227, 0.22);
+}
+
+.landing-page.pytest-portal .hero-credentials-label {
+  color: #5ec4ff;
+}
+
+.landing-page.pytest-portal .hero-credentials code {
+  color: #99dfff;
+  background: rgba(0, 159, 227, 0.14);
+}
+
+/* Light theme */
+
+[data-theme="light"] .landing-page.pytest-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #0077b3 0%, #009fe3 50%, #004466 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, rgba(0, 159, 227, 0.22) 0%, transparent 70%);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, rgba(0, 119, 179, 0.14) 0%, transparent 70%);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .section-eyebrow {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .stat-item strong {
+  background: linear-gradient(135deg, #0f172a, #0077b3);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(0, 159, 227, 0.14) 0%, rgba(240, 253, 250, 0.9) 100%);
+  border-color: rgba(0, 119, 179, 0.35);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pages-note a,
+[data-theme="light"] .landing-page.pytest-portal .section-subtitle a,
+[data-theme="light"] .landing-page.pytest-portal .cta-banner p a {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-preview-badge--py-1 {
+  color: #3730a3;
+  background: #eff6ff;
+  border-color: rgba(0, 119, 179, 0.4);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-preview-badge--py-2 {
+  color: #0077b3;
+  background: #ecfdf5;
+  border-color: rgba(0, 119, 179, 0.38);
+}
+
+[data-theme="light"] .pytest-formats-note code {
+  color: #0077b3;
+  background: rgba(0, 159, 227, 0.1);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .chip strong {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-card {
+  background: #ffffff;
+  border-color: rgba(0, 119, 179, 0.22);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-card:hover {
+  border-color: rgba(0, 119, 179, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 159, 227, 0.1);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-card-top {
+  background: linear-gradient(180deg, rgba(0, 159, 227, 0.1) 0%, transparent 100%);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-category {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(29, 78, 216, 0.25);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-difficulty {
+  background: rgba(0, 159, 227, 0.14);
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-cmd-tag {
+  background: rgba(0, 159, 227, 0.14);
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-cmd-tag--query {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-cmd-code {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-card-footer {
+  background: #eff6ff;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-status {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-status::before {
+  background: #009fe3;
+  box-shadow: none;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-play-link {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-play-link:hover {
+  color: #3730a3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-workflow-panel {
+  background: #ffffff;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-workflow-panel .chip-grid {
+  background: #eff6ff;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .schema-card pre,
+[data-theme="light"] .landing-page.pytest-portal .pytest-snippet-grid .snippet-card pre {
+  color: var(--portal-code-fg);
+  background: var(--portal-code-bg);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-eyebrow {
+  color: #006699;
+  background: rgba(0, 159, 227, 0.08);
+  border-color: rgba(0, 102, 153, 0.22);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-eyebrow code {
+  color: #004466;
+}
+
+.landing-page.pytest-portal .lesson-cmd-desc {
+  color: #b6c5d8;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .lesson-cmd-desc {
+  color: #475569;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .schema-badge--bad {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .schema-badge--good {
+  background: rgba(0, 159, 227, 0.14);
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .command-chip {
+  color: #0077b3;
+  background: #eff6ff;
+  border-color: rgba(0, 119, 179, 0.25);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-endpoint-grid .endpoint-card:hover {
+  border-color: rgba(0, 119, 179, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 159, 227, 0.08);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-endpoint-grid .endpoint-card code {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-endpoint-grid .method-get {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-snippet-grid .snippet-card-header {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-flow-step .step-num {
+  background: rgba(0, 159, 227, 0.16);
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-flow-step code {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-journey-steps .journey-step-num {
+  color: #0077b3;
+  background: rgba(0, 159, 227, 0.14);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-journey-steps .journey-step h4 a:hover {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-journey-steps .journey-step code {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .pytest-page-tag {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .page-path {
+  color: #0077b3;
+  background: rgba(0, 159, 227, 0.1);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .hero-credentials-label,
+[data-theme="light"] .landing-page.pytest-portal .hero-credentials code {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .selector-note {
+  background: #eff6ff;
+  border-color: rgba(0, 119, 179, 0.2);
+}
+
+[data-theme="light"] .landing-page.pytest-portal .selector-note code {
+  color: #0077b3;
+}
+
+[data-theme="light"] .landing-page.pytest-portal .feature-card--link:hover h3 {
+  color: #0077b3;
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker Playground — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/docker/css/landing.css" />
+  <link rel="stylesheet" href="/docker/css/docker.css" />
+</head>
+<body data-page="docker-playground" class="landing-page docker-portal docker-playground-shell">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="docker-playground-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/docker/" class="portal-back-link" data-testid="nav-back-docker" aria-label="Back to Docker portal">←</a>
+        <a href="/docker/" class="logo" data-testid="docker-logo">
+          <span class="logo-mark" aria-hidden="true">DK</span>
+          TestFlow Docker
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="Docker playground navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-playground-current">Playground</span>
+        <a href="/api/docker/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="docker-meta-bar" data-testid="meta-bar">Loading…</div>
+    <div class="docker-body">
+      <aside class="docker-sidebar" data-testid="docker-sidebar">
+        <h3 class="sidebar-title">Presets</h3>
+        <div data-testid="preset-list"></div>
+        <hr class="sidebar-divider" />
+        <label>
+          Command
+          <select data-testid="command-select" aria-label="Docker command">
+            <option>IMAGES</option><option>PS</option><option>RUN</option><option>STOP</option><option>START</option>
+            <option>RM</option><option>LOGS</option><option>EXEC</option><option>INSPECT</option><option>PULL</option>
+            <option>COMPOSE_UP</option><option>COMPOSE_PS</option><option>COMPOSE_DOWN</option>
+            <option>NETWORK</option><option>VOLUME</option>
+          </select>
+        </label>
+        <label>
+          Args (JSON array)
+          <input data-testid="args-input" value="[]" aria-label="Command arguments as JSON array" />
+        </label>
+        <button type="button" class="btn btn-primary" data-testid="run-btn">Run command</button>
+        <button type="button" class="btn btn-secondary" data-testid="reset-btn">Reset seed</button>
+        <span data-testid="query-status" class="query-status">Ready</span>
+      </aside>
+      <section class="docker-panel">
+        <div class="docker-panel-header">Result</div>
+        <pre class="docker-output" data-testid="result-output">Run a command.</pre>
+      </section>
+      <section class="docker-panel">
+        <div class="docker-panel-header">Containers</div>
+        <pre class="docker-output" data-testid="containers-output">—</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="docker-playground-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">DK</span>
+        TestFlow Docker
+      </div>
+      <p class="landing-footer-meta">
+        Playground: <code>/docker/playground.html</code> · Reset: <code>POST /api/docker/reset</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/docker/">Docker portal</a>
+        <a href="/api/docker/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/docker/js/playground.js"></script>
+</body>
+</html>

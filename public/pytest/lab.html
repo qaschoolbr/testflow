@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pytest Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/pytest/css/landing.css" />
+  <link rel="stylesheet" href="/pytest/css/lab.css" />
+</head>
+<body data-page="pytest-lab" class="landing-page pytest-portal pytest-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="pytest-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/pytest/" class="portal-back-link" data-testid="nav-back-pytest" aria-label="Back to Pytest portal">←</a>
+        <a href="/pytest/" class="logo" data-testid="pytest-logo">
+          <span class="logo-mark" aria-hidden="true">PY</span>
+          TestFlow Pytest
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Pytest lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Test playground</span>
+        <a href="/api/" data-testid="nav-api">REST API</a>
+        <a href="/api/pytest/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="pytest-lab-main">
+    <div class="pytest-lab-toolbar" data-testid="lab-toolbar">
+      <div class="pytest-lab-toolbar-stats">
+        <div class="pytest-stat">
+          <strong data-testid="stat-lessons">13</strong>
+          <span>lessons</span>
+        </div>
+        <span class="pytest-run-status py-run-status--ready" data-testid="run-status">Ready</span>
+        <span class="pytest-locator-pill" data-testid="locator-pill">
+          Target <code>http://localhost:5050</code>
+        </span>
+      </div>
+      <div class="pytest-lab-toolbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-testid="reset-btn">Reset editor</button>
+        <button type="button" class="btn btn-primary btn-sm" data-testid="run-btn">Run ▶</button>
+      </div>
+    </div>
+
+    <p class="pytest-banner" data-testid="lab-banner" role="status">
+      Browser-based pytest simulator — edit test code, run against live REST endpoints, read the assertion log. Shortcut: <kbd>⌘</kbd>+<kbd>Enter</kbd>
+    </p>
+
+    <div class="pytest-lab-layout">
+      <aside class="pytest-sidebar" aria-label="Pytest lessons">
+        <h3 class="pytest-sidebar-title">Lessons</h3>
+        <nav class="pytest-lesson-nav" data-testid="lesson-nav"></nav>
+      </aside>
+
+      <section class="pytest-editor-panel" aria-label="Pytest test editor">
+        <div class="pytest-lesson-header">
+          <div>
+            <span class="pytest-difficulty-pill" data-testid="lesson-difficulty">beginner</span>
+            <h2 class="pytest-lesson-title" data-testid="lesson-title">Loading…</h2>
+            <p class="pytest-lesson-summary" data-testid="lesson-summary"></p>
+          </div>
+        </div>
+
+        <div class="pytest-editor-window">
+          <div class="pytest-editor-titlebar">
+            <span class="pytest-editor-dot"></span>
+            <span class="pytest-editor-dot"></span>
+            <span class="pytest-editor-dot"></span>
+            <span class="pytest-editor-filename">tests/test_lesson.py</span>
+            <span class="pytest-editor-lang">Python</span>
+          </div>
+          <div class="pytest-editor-body">
+            <textarea class="pytest-code-editor" data-testid="code-editor" spellcheck="false" aria-label="Pytest test code"></textarea>
+            <pre class="pytest-code-preview" aria-hidden="true"><code data-testid="code-preview"></code></pre>
+          </div>
+        </div>
+
+        <div class="pytest-tip-card" data-testid="lesson-tip-card">
+          <strong>Tip</strong>
+          <p data-testid="lesson-tip"></p>
+        </div>
+
+        <div class="pytest-log-panel" data-testid="log-panel">
+          <h4 class="pytest-log-heading">Test log</h4>
+          <div class="pytest-log" data-testid="command-log" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="pytest-sandbox-panel" aria-label="API response panel">
+        <h3 class="pytest-sandbox-heading">API sandbox</h3>
+        <div class="pytest-sandbox" data-testid="playground-sandbox">
+          <p class="py-muted">Select a lesson to load the target endpoint.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="pytest-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">PY</span>
+        <span>TestFlow Pytest · Lab</span>
+      </div>
+      <p class="landing-footer-meta">
+        Lessons: <code>/api/pytest/lessons</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/pytest/">Pytest portal</a>
+        <a href="/api/pytest/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/pytest/js/lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Request Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/api/css/landing.css" />
+  <link rel="stylesheet" href="/api/css/lab.css" />
+</head>
+<body data-page="api-lab" class="landing-page api-portal api-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="api-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/api/" class="portal-back-link" data-testid="nav-back-api" aria-label="Back to API portal">←</a>
+        <a href="/api/" class="logo" data-testid="api-logo">
+          <span class="logo-mark" aria-hidden="true">API</span>
+          TestFlow API Lab
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="API request lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Request lab</span>
+        <a href="/api/docs.html" data-testid="nav-swagger">Swagger</a>
+        <a href="/api/api-lab/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="api-lab-main">
+    <div class="api-lab-toolbar" data-testid="lab-toolbar">
+      <div class="api-lab-toolbar-start">
+        <span class="api-lab-toolbar-meta" data-testid="lab-meta"></span>
+        <span class="api-lab-run-status" data-testid="run-status" hidden></span>
+      </div>
+      <div class="api-lab-toolbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-testid="run-collection-btn">Run collection</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-testid="clear-history-btn">Clear history</button>
+        <button type="button" class="btn btn-primary btn-sm" data-testid="send-btn">Send ▶</button>
+      </div>
+    </div>
+
+    <p class="api-lab-banner" data-testid="lab-banner" role="status">
+      Bruno-style REST client for this sandbox — collections, environments, <code>{{variables}}</code>, and response capture. Shortcut: <kbd>⌘</kbd>+<kbd>Enter</kbd>
+    </p>
+
+    <div class="api-lab-layout">
+      <aside class="api-lab-sidebar" aria-label="Request collections">
+        <h3 class="api-lab-sidebar-title">Collections</h3>
+        <nav class="api-lab-collection-nav" data-testid="collection-nav"></nav>
+
+        <details class="api-lab-env-panel" open data-testid="env-panel">
+          <summary>Variables</summary>
+          <div class="api-lab-env-vars" data-testid="env-vars"></div>
+          <button type="button" class="btn btn-secondary btn-sm api-lab-env-save" data-testid="save-env-btn">Save variables</button>
+        </details>
+
+        <details class="api-lab-history-panel" data-testid="history-panel">
+          <summary>Request history</summary>
+          <ul class="api-lab-history-list" data-testid="history-list"></ul>
+        </details>
+      </aside>
+
+      <section class="api-lab-request-panel" aria-label="HTTP request builder">
+        <div class="api-lab-request-header">
+          <h2 class="api-lab-request-name" data-testid="request-name">Select a request</h2>
+          <p class="api-lab-request-desc" data-testid="request-desc"></p>
+        </div>
+
+        <div class="api-lab-url-bar">
+          <select data-testid="method-select" aria-label="HTTP method" class="api-lab-method-select">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PUT</option>
+            <option>PATCH</option>
+            <option>DELETE</option>
+          </select>
+          <input type="text" data-testid="url-input" class="api-lab-url-input" aria-label="Request URL" placeholder="/api/users" spellcheck="false" />
+        </div>
+
+        <div class="api-lab-tabs" role="tablist" aria-label="Request sections">
+          <button type="button" class="api-lab-tab is-active" data-tab="params" data-testid="tab-params" role="tab" aria-selected="true">Params</button>
+          <button type="button" class="api-lab-tab" data-tab="headers" data-testid="tab-headers" role="tab" aria-selected="false">Headers</button>
+          <button type="button" class="api-lab-tab" data-tab="body" data-testid="tab-body" role="tab" aria-selected="false">Body</button>
+        </div>
+
+        <div class="api-lab-tab-panels" data-testid="request-tab-panels">
+          <div class="api-lab-tab-panel is-active" data-panel="params" data-testid="panel-params">
+            <textarea data-testid="params-editor" class="api-lab-editor" rows="8" spellcheck="false" aria-label="Query parameters JSON" placeholder='{ "role": "user" }'></textarea>
+          </div>
+          <div class="api-lab-tab-panel" data-panel="headers" data-testid="panel-headers">
+            <textarea data-testid="headers-editor" class="api-lab-editor" rows="8" spellcheck="false" aria-label="Request headers JSON" placeholder='{ "Authorization": "Bearer {{token}}" }'></textarea>
+          </div>
+          <div class="api-lab-tab-panel" data-panel="body" data-testid="panel-body">
+            <textarea data-testid="body-editor" class="api-lab-editor" rows="8" spellcheck="false" aria-label="Request body JSON" placeholder='{ "email": "{{email}}" }'></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="api-lab-response-panel" aria-label="HTTP response" data-testid="response-panel">
+        <div class="api-lab-response-header">
+          <span class="api-lab-response-label">Response</span>
+          <span class="api-lab-status-badge api-status-badge--idle" data-testid="response-status">—</span>
+          <span class="api-lab-timing" data-testid="response-timing"></span>
+        </div>
+        <div class="api-lab-response-tabs">
+          <button type="button" class="api-lab-res-tab is-active" data-res-tab="body" data-testid="res-tab-body">Body</button>
+          <button type="button" class="api-lab-res-tab" data-res-tab="headers" data-testid="res-tab-headers">Headers</button>
+        </div>
+        <pre class="api-lab-response-output" data-testid="response-body">Send a request to see the response.</pre>
+        <pre class="api-lab-response-output api-lab-response-headers" data-testid="response-headers" hidden></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="api-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">API</span>
+        <span>TestFlow API · Request lab</span>
+      </div>
+      <p class="landing-footer-meta">
+        Collections: <code>GET /api/api-lab/collections</code> · Demo: <code>demo@automation.io</code> / <code>Demo123!</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/api/">API portal</a>
+        <a href="/api/docs.html">Swagger</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/api/js/lab.js"></script>
+</body>
+</html>

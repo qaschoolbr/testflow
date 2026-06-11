@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CI/CD Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/cicd/css/landing.css" />
+  <link rel="stylesheet" href="/cicd/css/lab.css" />
+</head>
+<body data-page="cicd-lab" class="landing-page cicd-portal cicd-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="cicd-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/cicd/" class="portal-back-link" data-testid="nav-back-cicd" aria-label="Back to CI/CD portal">←</a>
+        <a href="/cicd/" class="logo" data-testid="cicd-logo">
+          <span class="logo-mark" aria-hidden="true">CI</span>
+          TestFlow CI/CD
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow CI/CD lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Template lab</span>
+        <a href="/api/cicd/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="cicd-lab-main">
+    <div class="cicd-lab-toolbar" data-testid="lab-toolbar">
+      <div class="cicd-lab-toolbar-stats">
+        <div class="cicd-stat" data-testid="stat-lines-wrap">
+          <strong data-testid="stat-lines">—</strong>
+          <span>lines</span>
+        </div>
+        <div class="cicd-stat">
+          <strong data-testid="stat-providers">6</strong>
+          <span>providers</span>
+        </div>
+        <div class="cicd-stat">
+          <strong data-testid="stat-jobs">—</strong>
+          <span>jobs detected</span>
+        </div>
+        <span class="cicd-health-badge cicd-health-badge--idle" data-testid="health-badge" aria-live="polite">Health: not checked</span>
+      </div>
+      <div class="cicd-lab-toolbar-actions">
+        <label class="cicd-base-url-field">
+          <span>Base URL</span>
+          <input type="url" data-testid="base-url-input" value="http://localhost:5050" aria-label="Sandbox base URL" />
+        </label>
+        <button type="button" class="btn btn-secondary btn-sm" data-testid="health-btn">Run health gate</button>
+      </div>
+    </div>
+
+    <div class="cicd-lab-layout">
+      <aside class="cicd-sidebar" aria-label="CI providers">
+        <h3 class="cicd-sidebar-title">CI providers</h3>
+        <nav class="cicd-provider-nav" data-testid="provider-nav"></nav>
+      </aside>
+
+      <section class="cicd-editor" data-testid="template-panel" aria-label="Pipeline template editor">
+        <div class="cicd-editor-window">
+          <div class="cicd-editor-titlebar">
+            <span class="cicd-editor-dot"></span>
+            <span class="cicd-editor-dot"></span>
+            <span class="cicd-editor-dot"></span>
+            <span class="cicd-editor-filename" data-testid="template-file">.github/workflows/qa-sandbox.yml</span>
+            <span class="cicd-editor-lang">YAML</span>
+          </div>
+
+          <div class="cicd-editor-toolbar">
+            <p class="cicd-editor-summary" data-testid="template-summary">Loading template…</p>
+            <div class="cicd-editor-actions">
+              <span class="cicd-copy-status" data-testid="copy-status" aria-live="polite"></span>
+              <button type="button" class="btn btn-secondary btn-sm" data-testid="download-btn">Download</button>
+              <button type="button" class="btn btn-primary btn-sm" data-testid="copy-btn">Copy YAML</button>
+            </div>
+          </div>
+
+          <div class="cicd-editor-body">
+            <div class="cicd-line-gutter" data-testid="line-gutter" aria-hidden="true"><span class="cicd-line-num">1</span></div>
+            <pre class="cicd-yaml-wrap" tabindex="0" aria-label="YAML template"><code class="cicd-yaml" data-testid="template-yaml">Loading…</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <aside class="cicd-inspector" aria-label="Template inspector">
+        <div class="cicd-inspector-card" data-testid="provider-card">
+          <h4 class="cicd-inspector-heading">Provider</h4>
+          <div class="cicd-provider-hero" data-testid="provider-hero">
+            <span class="cicd-provider-hero-icon" data-testid="provider-icon">GH</span>
+            <div>
+              <strong data-testid="provider-name">GitHub Actions</strong>
+              <span class="cicd-provider-hero-slug" data-testid="provider-slug">github-actions</span>
+            </div>
+          </div>
+          <div class="cicd-panel-tags" data-testid="template-tags"></div>
+        </div>
+
+        <div class="cicd-inspector-card" data-testid="stages-card">
+          <h4 class="cicd-inspector-heading">Pipeline flow</h4>
+          <div class="cicd-pipeline-flow" data-testid="pipeline-stages"></div>
+        </div>
+
+        <div class="cicd-inspector-card cicd-inspector-card--health" data-testid="health-panel">
+          <div class="cicd-inspector-heading-row">
+            <h4 class="cicd-inspector-heading">Health gate</h4>
+            <code class="cicd-inspector-endpoint">GET /health</code>
+          </div>
+          <pre class="cicd-health-output" data-testid="health-output">Run the health gate to verify the sandbox is reachable before your pipeline jobs.</pre>
+        </div>
+
+        <div class="cicd-inspector-card cicd-inspector-card--hint">
+          <h4 class="cicd-inspector-heading">Copy tip</h4>
+          <p class="cicd-hint-text">
+            Changing <strong>Base URL</strong> updates the template preview and copied YAML.
+            Use your staging URL in CI secrets for non-local runs.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="cicd-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">CI</span>
+        <span>TestFlow CI/CD · Lab</span>
+      </div>
+      <p class="landing-footer-meta">
+        Templates: <code>/api/cicd/templates</code> · Health: <code>GET /health</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/cicd/">CI/CD portal</a>
+        <a href="/api/cicd/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/cicd/js/lab.js"></script>
+</body>
+</html>

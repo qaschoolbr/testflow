@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="QA career roadmap illustration">
+  <defs>
+    <linearGradient id="rm-bg-l" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366f1" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#eef2ff" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="rm-path-l" x1="120" y1="60" x2="360" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#rm-bg-l)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="44" y="52" fill="#4338ca" font-family="ui-monospace,monospace" font-size="11">QA roadmap &#183; /roadmap/</text>
+  <path d="M100 280 L100 240 L180 240 L180 200 L260 200 L260 160 L340 160 L340 120 L400 120" stroke="url(#rm-path-l)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="100" cy="280" r="10" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <circle cx="180" cy="240" r="10" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <circle cx="260" cy="200" r="10" fill="#818cf8" stroke="#4338ca" stroke-width="2"/>
+  <circle cx="340" cy="160" r="10" fill="#818cf8" stroke="#4338ca" stroke-width="2"/>
+  <circle cx="400" cy="120" r="12" fill="#4f46e5" stroke="#312e81" stroke-width="2"/>
+  <text x="72" y="304" fill="#64748b" font-family="system-ui,sans-serif" font-size="9">Start</text>
+  <text x="148" y="264" fill="#64748b" font-family="system-ui,sans-serif" font-size="9">Fundamentals</text>
+  <text x="228" y="224" fill="#64748b" font-family="system-ui,sans-serif" font-size="9">Planning</text>
+  <text x="308" y="184" fill="#64748b" font-family="system-ui,sans-serif" font-size="9">Automation</text>
+  <text x="376" y="144" fill="#4338ca" font-family="system-ui,sans-serif" font-size="9" font-weight="700">QA Engineer</text>
+  <rect x="44" y="72" width="160" height="56" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="56" y="92" fill="#4338ca" font-family="ui-monospace,monospace" font-size="9">Manual &#8594; Automation</text>
+  <text x="56" y="108" fill="#64748b" font-family="ui-monospace,monospace" font-size="8">Test plan &#183; CI/CD &#183; AI</text>
+  <text x="56" y="122" fill="#64748b" font-family="ui-monospace,monospace" font-size="8">Based on awesome QA roadmap</text>
+</svg>

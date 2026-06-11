@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic Widgets — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+  <link rel="stylesheet" href="/web/css/widgets.css" />
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+</head>
+<body data-page="widgets">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="site-sidebar" data-testid="site-sidebar">
+      <div class="site-sidebar-brand">
+        <a href="/web/dashboard.html" data-testid="sidebar-logo">TestFlow</a>
+        <span>Automation practice app</span>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <span class="site-nav-section">Main</span>
+        <a href="/web/dashboard.html" data-nav="dashboard" data-testid="nav-dashboard">Dashboard</a>
+        <a href="/web/team.html" data-nav="team" data-testid="nav-team">Team</a>
+        <a href="/web/settings.html" data-nav="settings" data-testid="nav-settings">Settings</a>
+        <span class="site-nav-section">Lab</span>
+        <a href="/web/widgets.html" data-nav="widgets" data-testid="nav-widgets">Classic Widgets</a>
+        <a href="/web/components.html" data-nav="components" data-testid="nav-components">Components</a>
+        <a href="/web/activity.html" data-nav="activity" data-testid="nav-activity">Activity</a>
+        <a href="/web/advanced.html" data-nav="advanced" data-testid="nav-advanced">Advanced</a>
+        <a href="/web/wizard.html" data-nav="wizard" data-testid="nav-wizard">Wizard</a>
+        <a href="/web/states.html" data-nav="states" data-testid="nav-states">UI States</a>
+      </nav>
+      <div class="site-sidebar-foot">
+        <a href="/web/" class="site-sidebar-back" data-testid="nav-web-home">← Web home</a>
+        <a href="/" class="site-sidebar-back" data-testid="nav-catalog">← QA hub</a>
+      </div>
+    </aside>
+    <div class="site-main">
+      <header class="site-topbar" data-testid="site-topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-testid="breadcrumb">
+          <a href="/web/dashboard.html">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Classic Widgets</span>
+        </nav>
+        <div class="site-topbar-user">
+          Signed in as <strong data-testid="topbar-user-name">User</strong>
+          · <a href="#" id="nav-logout" data-testid="nav-logout">Log out</a>
+        </div>
+      </header>
+      <main id="main-content" class="site-content" data-testid="page-widgets" style="max-width:1100px;">
+        <div class="page-header-block">
+          <h1>Classic Widgets</h1>
+          <p>Patterns ported from QA School Oficina — Select2, SweetAlert2, hover, keyboard, random fields, and more.</p>
+        </div>
+
+        <!-- Checkboxes, Radios, File Upload -->
+        <div class="widget-grid">
+          <section class="widget-section" data-testid="section-checkboxes">
+            <h2>Checkboxes</h2>
+            <p class="hint">Some options are pre-checked (Ruby, PHP).</p>
+            <form id="checkboxes">
+              <div class="checkbox-group">
+                <label><input type="checkbox" value="java" data-testid="cb-java"> Java</label>
+                <label><input type="checkbox" value="python" data-testid="cb-python"> Python</label>
+                <label><input id="ruby" type="checkbox" value="ruby" checked data-testid="cb-ruby"> Ruby</label>
+                <label><input name="javascript" type="checkbox" value="javascript" data-testid="cb-javascript"> JavaScript</label>
+                <label><input type="checkbox" value="php" checked data-testid="cb-php"> PHP</label>
+              </div>
+            </form>
+          </section>
+
+          <section class="widget-section" data-testid="section-radios">
+            <h2>Radio buttons</h2>
+            <p class="hint">Choose experience level.</p>
+            <form id="radios">
+              <div class="radio-group">
+                <label><input name="experience" type="radio" id="none" value="nenhuma" data-testid="radio-none"> Nenhuma</label>
+                <label><input name="experience" type="radio" value="iniciante" data-testid="radio-iniciante"> Iniciante</label>
+                <label><input name="experience" type="radio" id="junior" value="junior" data-testid="radio-junior"> Júnior</label>
+                <label><input name="experience" type="radio" value="pleno" data-testid="radio-pleno"> Pleno</label>
+                <label><input name="experience" type="radio" value="senior" data-testid="radio-senior"> Sênior</label>
+              </div>
+            </form>
+          </section>
+
+          <section class="widget-section" data-testid="section-file-upload">
+            <h2>File upload</h2>
+            <p class="hint">Upload button enables only after selecting a file.</p>
+            <div class="file-upload-wrap">
+              <label class="file-upload-label" for="customFile" id="file-label" data-testid="file-label">Select file…</label>
+              <input type="file" id="customFile" data-testid="custom-file" accept=".txt,.json,.csv,.png" />
+              <button type="button" id="upload" class="btn btn-primary" disabled data-testid="upload-btn">Upload file</button>
+            </div>
+            <div id="upload-result" data-testid="upload-widget-result"></div>
+          </section>
+        </div>
+
+        <!-- Jobs table with modals -->
+        <section class="widget-section" data-testid="section-jobs-table">
+          <h2>Jobs table + row modals</h2>
+          <p class="hint">Each row opens a Bootstrap-style modal (custom implementation).</p>
+          <div class="jobs-table-wrap">
+            <table id="jobs-table" class="jobs-table" data-testid="jobs-table">
+              <thead>
+                <tr>
+                  <th>Company</th><th>Role</th><th>Language</th><th>Salary</th><th>Location</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-testid="job-row-amazon">
+                  <td>Amazon</td><td>Senior QA Engineer</td><td class="language">Java</td>
+                  <td>R$ <span class="pay">8.000,00</span></td><td>São Paulo</td>
+                  <td><button type="button" class="btn btn-secondary btn-sm job-detail-btn" data-job="amazon" data-testid="job-detail-amazon">Details</button></td>
+                </tr>
+                <tr data-testid="job-row-apple">
+                  <td>Apple</td><td>QA Leader</td><td class="language">Python</td>
+                  <td>R$ <span class="pay">10.000,00</span></td><td>San Francisco</td>
+                  <td><button type="button" class="btn btn-secondary btn-sm job-detail-btn" data-job="apple" data-testid="job-detail-apple">Details</button></td>
+                </tr>
+                <tr data-testid="job-row-google">
+                  <td>Google</td><td>QA Consultant</td><td class="language">JavaScript</td>
+                  <td>R$ <span class="pay">3.400,00</span></td><td>São Paulo</td>
+                  <td><button type="button" class="btn btn-secondary btn-sm job-detail-btn" data-job="google" data-testid="job-detail-google">Details</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Selects -->
+        <div class="widget-grid">
+          <section class="widget-section" data-testid="section-native-select">
+            <h2>Native select</h2>
+            <p class="hint">Toggle disabled state.</p>
+            <div class="select2-row">
+              <select id="dropdown" name="companies" data-testid="company-dropdown">
+                <option value="" disabled selected>Select</option>
+                <option value="1">Amazon</option>
+                <option value="2">Apple</option>
+                <option value="3">Google</option>
+              </select>
+              <button type="button" id="companies-toggle" class="btn btn-secondary btn-sm" data-testid="companies-toggle">Disable</button>
+            </div>
+          </section>
+
+          <section class="widget-section" data-testid="section-select2">
+            <h2>Select2 (single)</h2>
+            <p class="hint">Custom dropdown widget — requires special selectors.</p>
+            <div class="select2-row">
+              <select class="select-os" name="os" data-testid="select2-os" style="width:100%">
+                <option value="" disabled selected>Select OS</option>
+                <option value="LINUX">Linux</option>
+                <option value="MACOS">MacOS</option>
+                <option value="WINDOWS">Windows</option>
+              </select>
+              <button type="button" id="os-toggle" class="btn btn-secondary btn-sm" data-testid="os-toggle">Disable</button>
+            </div>
+          </section>
+
+          <section class="widget-section" data-testid="section-select2-multi">
+            <h2>Select2 (multiple)</h2>
+            <p class="hint">Multi-select with search.</p>
+            <div class="select2-row">
+              <select class="select-os-multi" name="os[]" multiple data-testid="select2-os-multi" style="width:100%">
+                <option value="LINUX">Linux</option>
+                <option value="MACOS">MacOS</option>
+                <option value="WINDOWS">Windows</option>
+              </select>
+              <button type="button" id="os-multi-toggle" class="btn btn-secondary btn-sm" data-testid="os-multi-toggle">Disable</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Form + new tab -->
+        <div class="widget-grid-2">
+          <section class="widget-section" data-testid="section-cadastro">
+            <h2>Dynamic form</h2>
+            <p class="hint">Submit enables only when all fields are filled.</p>
+            <form id="cadastro" data-testid="cadastro-form">
+              <div class="cadastro-row">
+                <input type="text" class="form-control" id="nome" placeholder="First name" data-testid="cadastro-nome" required />
+                <input type="text" class="form-control" id="sobrenome" placeholder="Last name" data-testid="cadastro-sobrenome" required />
+                <input type="email" class="form-control" id="cadastro-email" placeholder="Email" data-testid="cadastro-email" required />
+                <button type="submit" id="cadastrar" class="btn btn-primary" disabled data-testid="cadastrar-btn">Register</button>
+              </div>
+            </form>
+            <div id="cadastro-result" data-testid="cadastro-result"></div>
+          </section>
+
+          <section class="widget-section" data-testid="section-new-tab">
+            <h2>New tab</h2>
+            <p class="hint">Opens link in a new browser tab/window.</p>
+            <a class="btn btn-danger" style="width:100%;padding:1rem;font-size:1.1rem;" href="https://example.com" target="_blank" rel="noopener" data-testid="open-new-tab-btn">Open new tab</a>
+          </section>
+        </div>
+
+        <!-- Alerts -->
+        <section class="widget-section" data-testid="section-alerts">
+          <h2>Alerts &amp; dialogs</h2>
+          <p class="hint">Native alert, confirm, prompt — plus SweetAlert2 overlay.</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-success" id="alert-native" data-testid="alert-native">Alert</button>
+            <button type="button" class="btn btn-danger" id="confirm-native" data-testid="confirm-native">Confirm</button>
+            <button type="button" class="btn btn-secondary" id="prompt-native" data-testid="prompt-native">Prompt</button>
+            <button type="button" class="btn btn-primary" id="sweet-alert" data-testid="sweet-alert">SweetAlert2</button>
+          </div>
+          <p id="confirmacao" data-testid="alert-result" style="margin-top:0.75rem;color:var(--muted);font-size:0.875rem;"></p>
+        </section>
+
+        <!-- Drag, Hover, Random, Keyboard, List -->
+        <div class="widget-grid">
+          <section class="widget-section" data-testid="section-drag-swap">
+            <h2>Drag &amp; drop swap</h2>
+            <p class="hint">Drag between boxes to swap content.</p>
+            <div class="drag-swap-row" id="drags">
+              <div class="drag-box" draggable="true" data-testid="drag-box-1">Drag me</div>
+              <div class="drag-box" draggable="true" data-testid="drag-box-2">
+                <img src="/web/img/loader.gif" alt="loader" />
+              </div>
+            </div>
+          </section>
+
+          <section class="widget-section" data-testid="section-hover">
+            <h2>Hover reveal</h2>
+            <p class="hint">Caption appears on mouse hover.</p>
+            <div class="hover-lang">
+              <div class="lang-item" data-testid="hover-js">
+                <img src="/web/img/javascript.png" alt="JavaScript" />
+                <div class="lang-caption" data-testid="hover-js-caption">JavaScript</div>
+              </div>
+              <div class="lang-item" data-testid="hover-ruby">
+                <img src="/web/img/ruby.png" alt="Ruby" />
+                <div class="lang-caption" data-testid="hover-ruby-caption">Ruby</div>
+              </div>
+              <div class="lang-item" data-testid="hover-kotlin">
+                <img src="/web/img/kotlin.png" alt="Kotlin" />
+                <div class="lang-caption" data-testid="hover-kotlin-caption">Kotlin</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="widget-section" data-testid="section-random">
+            <h2>Random label field</h2>
+            <p class="hint">Label changes on each page load (day/month/year).</p>
+            <label id="randomico" data-testid="random-label"><strong>Loading…</strong></label>
+            <div class="cadastro-row" style="margin-top:0.5rem;">
+              <input class="random" type="number" name="random-field" data-testid="random-field" placeholder="Enter value" />
+              <button type="button" id="random-ok" class="btn btn-primary" disabled data-testid="random-ok">OK</button>
+            </div>
+            <p id="random-text" data-testid="random-result"></p>
+          </section>
+
+          <section class="widget-section" data-testid="section-keyboard">
+            <h2>Keyboard events</h2>
+            <p class="hint">Press a key inside the field.</p>
+            <input type="text" class="keys" id="keyboard" data-testid="keyboard-field" placeholder="Click and press a key…" />
+            <p id="key-text" data-testid="keyboard-result"></p>
+          </section>
+
+          <section class="widget-section" data-testid="section-list-group">
+            <h2>List group</h2>
+            <p class="hint">External links with badge counts.</p>
+            <div class="list-group">
+              <a href="https://github.com/teamcapybara/capybara" target="_blank" rel="noopener" class="list-group-item primary" data-testid="list-capybara">
+                Capybara <span class="list-badge">267</span>
+              </a>
+              <a href="https://github.com/site-prism/site_prism" target="_blank" rel="noopener" class="list-group-item success" data-testid="list-siteprism">
+                SitePrism <span class="list-badge">49</span>
+              </a>
+              <a href="https://github.com/ged/ruby-pg" target="_blank" rel="noopener" class="list-group-item warning" data-testid="list-postgres">
+                PostgreSQL <span class="list-badge">31</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- iframes -->
+        <section class="widget-section" data-testid="section-iframes">
+          <h2>Cross-origin iframes</h2>
+          <p class="hint">Left: with id (easier). Right: without id (harder). Same-origin iframe is on Advanced page.</p>
+          <div class="iframe-grid">
+            <div>
+              <iframe id="youtube" name="lambda" title="YouTube easy" data-testid="iframe-youtube-easy"
+                src="https://www.youtube.com/embed/cW5RY_x0Pbs" allowfullscreen></iframe>
+              <p class="iframe-label easy">Easy (has id="youtube")</p>
+            </div>
+            <div>
+              <iframe title="YouTube hard" data-testid="iframe-youtube-hard"
+                src="https://www.youtube.com/embed/cW5RY_x0Pbs" allowfullscreen></iframe>
+              <p class="iframe-label hard">Hard (no id)</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-actions">
+          <a href="/web/settings.html" class="btn btn-secondary" data-testid="page-back-btn">← Settings</a>
+          <a href="/web/components.html" class="btn btn-primary" data-testid="page-next-btn">Components →</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Job modals -->
+  <div id="job-modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" data-testid="job-modal-overlay">
+    <div class="modal" data-testid="job-modal-content">
+      <h3 id="job-modal-title">Job details</h3>
+      <div id="job-modal-body"></div>
+      <div class="btn-group" style="margin-top:1rem;">
+        <button type="button" class="btn btn-secondary" id="job-modal-close" data-testid="job-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

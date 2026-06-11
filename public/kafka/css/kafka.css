@@ -1,0 +1,126 @@
+/* Kafka playground — lab UI */
+
+.landing-page.kafka-lab-page .landing-header {
+  padding: 0;
+  background: rgba(15, 20, 25, 0.75);
+}
+
+.kafka-lab-page .landing-nav-current {
+  color: #67e8f9;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.kafka-lab-main {
+  position: relative;
+  z-index: 1;
+}
+
+.kafka-playground-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.kafka-meta-bar {
+  padding: 0.55rem 1.5rem;
+  background: rgba(6, 182, 212, 0.1);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+  font-size: 0.78rem;
+  color: #67e8f9;
+}
+
+.kafka-meta-bar--broker {
+  background: rgba(4, 16, 22, 0.6);
+}
+
+.kafka-meta-bar code {
+  color: #a5f3fc;
+}
+
+.kafka-body {
+  display: grid;
+  grid-template-columns: 300px 1fr 1fr;
+  min-height: calc(100vh - 12rem);
+}
+
+@media (max-width: 1000px) {
+  .kafka-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kafka-sidebar {
+  padding: 1.25rem;
+  border-right: 1px solid var(--border);
+  background: rgba(4, 16, 22, 0.4);
+}
+
+.kafka-sidebar label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.78rem;
+  color: #67e8f9;
+}
+
+.kafka-sidebar select,
+.kafka-sidebar textarea,
+.kafka-sidebar input {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.45rem;
+  border-radius: 6px;
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  background: #0a1a20;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.kafka-sidebar textarea {
+  min-height: 80px;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.kafka-sidebar .btn {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.kafka-query-status {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.kafka-panel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  min-height: 320px;
+}
+
+.kafka-panel-header {
+  padding: 0.55rem 1rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(6, 182, 212, 0.15);
+}
+
+.kafka-output {
+  flex: 1;
+  margin: 0;
+  padding: 1rem;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: #cffafe;
+  background: #041016;
+}

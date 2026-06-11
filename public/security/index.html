@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Security — OWASP Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/security/css/landing.css" />
+</head>
+<body data-page="security-landing" class="landing-page security-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="security-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/security/" class="logo" data-testid="security-logo">
+          <span class="logo-mark" aria-hidden="true">SEC</span>
+          TestFlow Security
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Security navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#scenarios" data-testid="nav-scenarios">Scenarios</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="#snippets" data-testid="nav-snippets">Snippets</a>
+        <a href="/security/playground.html" class="btn btn-primary landing-nav-cta" data-testid="nav-playground">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="security-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="security-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Security testing portal · <code>/security/</code>
+          </p>
+          <h1>Practice OWASP scenarios,<br /><span class="hero-gradient-text">DAST &amp; API security probes</span></h1>
+          <p class="hero-lead">
+            Intentionally vulnerable endpoints for injection, broken access control, auth failures,
+            sensitive data exposure, missing headers, CSRF, and weak JWT checks — safe for QA training pipelines.
+          </p>
+          <div class="hero-actions">
+            <a href="/security/playground.html" class="btn btn-primary btn-lg" data-testid="hero-playground-btn">Open playground</a>
+            <a href="#scenarios" class="btn btn-secondary btn-lg" data-testid="hero-scenarios-btn">Browse scenarios</a>
+          </div>
+          <div class="hero-credentials" data-testid="security-credentials">
+            <span class="hero-credentials-label">Training only</span>
+            <code>localhost:5050</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>POST /api/security/reset</code>
+            <span class="hero-credentials-sep">→</span>
+            <span>never deploy these patterns</span>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="security-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/security/img/hero-security.svg"
+              data-hero-dark="/security/img/hero-security.svg"
+              data-hero-light="/security/img/hero-security-light.svg"
+              alt="Illustration of a security shield with OWASP vulnerability categories"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--sec-1" data-testid="security-hero-badge-scenarios">8 scenarios</div>
+            <div class="hero-preview-badge hero-preview-badge--sec-2" data-testid="security-hero-badge-owasp">OWASP Top 10</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Security highlights" data-testid="security-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-scenarios"><strong>8</strong><span>Vuln scenarios</span></div>
+        <div class="stat-item" data-testid="stat-endpoints"><strong>9</strong><span>API routes</span></div>
+        <div class="stat-item" data-testid="stat-owasp"><strong>Top 10</strong><span>OWASP mapped</span></div>
+        <div class="stat-item" data-testid="stat-tools"><strong>DAST</strong><span>ZAP · Burp · nuclei</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="security-tools-heading" data-testid="security-tools-section">
+      <div class="section-inner">
+        <p id="security-tools-heading" class="section-eyebrow">Scan &amp; test with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-zap">OWASP ZAP</span>
+          <span class="framework-badge" data-testid="fw-burp">Burp Suite</span>
+          <span class="framework-badge" data-testid="fw-nuclei">nuclei</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-restassured">REST Assured</span>
+        </div>
+        <p class="security-formats-note">
+          Scenario catalog via <code>GET /api/security/meta</code> — reset probe counters with
+          <code>POST /api/security/reset</code> between test runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features security-pages-map" aria-labelledby="pages-heading" data-testid="security-pages-section">
+      <div class="section-inner security-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Security</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/security/</code> —
+            probe vulnerable APIs at <code>/api/security/*</code>.
+          </p>
+        </div>
+
+        <div class="security-pages-row" data-testid="security-pages-row">
+          <a href="/security/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="security-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🛡</div>
+            <h3>Security home</h3>
+            <p>OWASP scenario catalog, DAST workflow, API reference, and training path.</p>
+            <code class="page-path">/security/</code>
+          </a>
+          <a href="/security/playground.html" class="feature-card feature-card--link" data-testid="page-playground">
+            <span class="security-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">🧪</div>
+            <h3>Security playground</h3>
+            <p>Interactive probe runner — pick a scenario, edit payloads, read live JSON responses.</p>
+            <code class="page-path">/security/playground.html</code>
+          </a>
+          <a href="/api/security/meta" class="feature-card feature-card--link" data-testid="page-meta">
+            <span class="security-page-tag" data-testid="pages-group-api">API</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">{ }</div>
+            <h3>Meta JSON</h3>
+            <p>Scenarios, OWASP mapping, probe stats, and tooling hints.</p>
+            <code class="page-path">GET /api/security/meta</code>
+          </a>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="pages-group-related">Related portals</h3>
+        <div class="security-pages-grid" data-testid="security-pages-related">
+          <a href="/oauth/" class="feature-card feature-card--link" data-testid="page-oauth">
+            <div class="feature-icon feature-icon--auth" aria-hidden="true">🔐</div>
+            <h3>OAuth portal</h3>
+            <p>Token flows, introspection, and protected routes — pair with JWT scenario.</p>
+            <code class="page-path">/oauth/</code>
+          </a>
+          <a href="/roadmap/#architecture" class="feature-card feature-card--link" data-testid="page-roadmap">
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏗</div>
+            <h3>QA architecture</h3>
+            <p>Infrastructure pillar — monitoring, probes, and security in org-wide quality.</p>
+            <code class="page-path">/roadmap/#architecture</code>
+          </a>
+          <a href="/a11y/lab.html" class="feature-card feature-card--link" data-testid="page-a11y">
+            <div class="feature-icon feature-icon--ui" aria-hidden="true">♿</div>
+            <h3>A11y issues lab</h3>
+            <p>WCAG violations for manual + automated accessibility checks.</p>
+            <code class="page-path">/a11y/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note security-pages-note" data-testid="pages-note">
+          Deep-link a scenario: <code>/security/playground.html?scenario=sqli</code> — pair with
+          <a href="/api/">REST API portal</a> for baseline auth tests and
+          <a href="/contracts/">Contracts portal</a> for schema validation.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="security-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">DAST workflow</p>
+          <h2 id="workflow-heading">Discover → probe → assert → automate</h2>
+          <p class="section-subtitle">
+            Map OWASP categories to endpoints, run probes manually or with ZAP/Burp, assert findings in tests, then wire into CI.
+          </p>
+        </div>
+
+        <div class="security-workflow-panel" data-testid="workflow-panel">
+          <div class="security-flow-steps" data-testid="workflow-steps">
+            <article class="security-flow-step" data-testid="flow-discover">
+              <span class="step-num">1</span>
+              <h4>Discover</h4>
+              <p>Read <code>GET /api/security/meta</code> — map scenarios to OWASP Top 10 categories.</p>
+            </article>
+            <article class="security-flow-step" data-testid="flow-probe">
+              <span class="step-num">2</span>
+              <h4>Probe</h4>
+              <p>Run payloads in the <a href="/security/playground.html">playground</a> or passive/active scan with ZAP.</p>
+            </article>
+            <article class="security-flow-step" data-testid="flow-assert">
+              <span class="step-num">3</span>
+              <h4>Assert</h4>
+              <p>Verify status codes, response fields, and missing headers — document expected findings.</p>
+            </article>
+          </div>
+          <div class="chip-grid">
+            <div class="chip" data-testid="chip-sqli"><strong>Injection</strong><span>/api/security/sqli/search</span></div>
+            <div class="chip" data-testid="chip-idor"><strong>IDOR</strong><span>/api/security/idor/notes/:id</span></div>
+            <div class="chip" data-testid="chip-jwt"><strong>Weak JWT</strong><span>/api/security/jwt/profile</span></div>
+            <div class="chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/security/reset</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenarios" class="features features--compact" aria-labelledby="scenarios-heading" data-testid="security-scenarios-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training scenarios</p>
+          <h2 id="scenarios-heading">Intentionally vulnerable endpoints</h2>
+          <p class="section-subtitle">Each scenario maps to OWASP Top 10 — open in the playground with pre-filled payloads.</p>
+        </div>
+
+        <div class="lesson-grid" data-testid="scenario-grid">
+          <article class="lesson-card" data-testid="lesson-cat-injection">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Injection</span>
+                <span class="lesson-difficulty">A03</span>
+              </div>
+              <h3>Input not sanitized</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="scenario-sqli">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">SQL</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">GET /api/security/sqli/search?q=</code>
+                  <span class="lesson-cmd-desc">Mock SQL string concatenation in response</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="scenario-xss">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">XSS</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">GET /api/security/xss/echo?input=</code>
+                  <span class="lesson-cmd-desc">Reflected payload in htmlPreview field</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Training surface</span>
+              <a href="/security/playground.html?scenario=sqli" class="lesson-play-link" data-testid="injection-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-access">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Access control</span>
+                <span class="lesson-difficulty">A01</span>
+              </div>
+              <h3>Broken authorization</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="scenario-idor">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">IDOR</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">GET /api/security/idor/notes/:id</code>
+                  <span class="lesson-cmd-desc">Any note ID without auth or ownership check</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="scenario-csrf">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">CSRF</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">POST /api/security/csrf/transfer</code>
+                  <span class="lesson-cmd-desc">State change without CSRF token</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Training surface</span>
+              <a href="/security/playground.html?scenario=idor" class="lesson-play-link" data-testid="access-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-auth">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Authentication</span>
+                <span class="lesson-difficulty">A07</span>
+              </div>
+              <h3>Auth failures</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="scenario-auth">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">BYPASS</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">GET /api/security/auth/admin</code>
+                  <span class="lesson-cmd-desc">Client-controlled X-Role: admin header</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="scenario-jwt">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">JWT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">GET /api/security/jwt/profile</code>
+                  <span class="lesson-cmd-desc">Accepts forged Bearer without signature check</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Training surface</span>
+              <a href="/security/playground.html?scenario=auth-bypass" class="lesson-play-link" data-testid="auth-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-config">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Exposure &amp; config</span>
+                <span class="lesson-difficulty">A02 · A05</span>
+              </div>
+              <h3>Data leaks &amp; misconfiguration</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="scenario-exposure">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">DATA</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">GET /api/security/exposure/config</code>
+                  <span class="lesson-cmd-desc">Secrets and internal URLs in JSON</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="scenario-headers">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">HDR</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">GET /api/security/headers/mirror</code>
+                  <span class="lesson-cmd-desc">Missing CSP, HSTS, X-Frame-Options</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Training surface</span>
+              <a href="/security/playground.html?scenario=exposure" class="lesson-play-link" data-testid="config-play-link">Open in playground →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="owasp" class="features features--compact" aria-labelledby="owasp-heading" data-testid="security-owasp-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Testing approach</p>
+          <h2 id="owasp-heading">Manual probes vs automated scans</h2>
+          <p class="section-subtitle">Combine interactive playground checks with DAST tools — then automate regression probes in CI.</p>
+        </div>
+
+        <div class="security-schema-compare" data-testid="owasp-compare">
+          <article class="schema-card schema-card--good" data-testid="owasp-manual">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">Manual</span>
+              <span class="schema-label">Playground &amp; Burp</span>
+            </div>
+            <pre>1. Pick scenario in playground
+2. Edit payload fields
+3. Read JSON finding + status
+4. Document OWASP category</pre>
+          </article>
+          <span class="schema-vs" aria-hidden="true">+</span>
+          <article class="schema-card schema-card--good" data-testid="owasp-automated">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">Automated</span>
+              <span class="schema-label">ZAP · pytest · CI</span>
+            </div>
+            <pre>zap-cli quick-scan http://localhost:5050
+# or pytest probes in pipeline
+assert response.json()["vulnerable"] is True
+POST /api/security/reset  # between runs</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="security-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Security portal endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/security</code>. Try them in the
+            <a href="/security/playground.html">playground</a> or from your test suite.
+          </p>
+        </div>
+        <div class="security-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/security/meta</span>
+            </div>
+            <p>Scenarios, OWASP mapping, probe stats, and tooling hints.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/security/reset</span>
+            </div>
+            <p>Reset probe counters between CI runs or training sessions.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-sqli">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/security/sqli/search</span>
+            </div>
+            <p>Mock SQL injection — unsanitized <code>q</code> query param.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-idor">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/security/idor/notes/:id</span>
+            </div>
+            <p>IDOR — fetch any note by numeric ID without auth.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-jwt">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/security/jwt/profile</span>
+            </div>
+            <p>Weak JWT — <code>Authorization: Bearer …</code> without verification.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-csrf">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/security/csrf/transfer</span>
+            </div>
+            <p>CSRF — state-changing POST without token validation.</p>
+          </article>
+        </div>
+        <p class="security-formats-note security-formats-note--center">
+          Interactive UI: <strong><a href="/security/playground.html">/security/playground.html</a></strong> —
+          run probes with live JSON without installing ZAP locally.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="security-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested security testing flow</h2>
+          <p class="section-subtitle">Run each step in the playground, then automate with API tests or DAST in CI.</p>
+        </div>
+        <div class="security-journey-steps" data-testid="security-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/security/playground.html?scenario=sqli">Injection basics</a></h4>
+            <p>SQLi mock + reflected XSS — understand input validation gaps.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4><a href="/security/playground.html?scenario=idor">Access control</a></h4>
+            <p>IDOR notes + CSRF transfer — broken authz patterns.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/security/playground.html?scenario=jwt-weak">Auth failures</a></h4>
+            <p>Header bypass + weak JWT — pair with <a href="/oauth/">OAuth portal</a>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/security/playground.html?scenario=headers">Misconfiguration</a></h4>
+            <p>Data exposure + missing security headers.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-5">
+            <span class="journey-step-num">5</span>
+            <h4><a href="/cicd/">Wire into CI</a></h4>
+            <p>Add probe step to pipeline — reset stats between runs.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/security/playground.html" class="btn btn-primary btn-lg" data-testid="journey-playground-btn">Open playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="security-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Automation snippets</p>
+          <h2 id="snippets-heading">Probe from your test suite</h2>
+          <p class="section-subtitle">Assert intentional findings — these endpoints are designed to return vulnerable responses for training.</p>
+        </div>
+        <div class="security-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-pytest">
+            <div class="snippet-card-header">pytest + httpx — SQLi probe</div>
+            <pre>def test_sqli_finding(client):
+    r = client.get(
+        "/api/security/sqli/search",
+        params={"q": "' OR 1=1 --"},
+    )
+    assert r.status_code == 200
+    assert r.json()["vulnerable"] is True
+    assert "OR 1=1" in r.json()["simulatedQuery"]</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-playwright">
+            <div class="snippet-card-header">Playwright API — IDOR</div>
+            <pre>const res = await request.get(
+  '/api/security/idor/notes/103'
+)
+expect(res.ok()).toBeTruthy()
+const body = await res.json()
+expect(body.note.ownerId).toBe(3)</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-curl">
+            <div class="snippet-card-header">curl — reset probe stats</div>
+            <pre>curl -X POST http://localhost:5050/api/security/reset
+
+curl "http://localhost:5050/api/security/auth/admin" \
+  -H "X-Role: admin"</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="security-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to practice security testing?</h2>
+          <p>
+            8 OWASP-mapped scenarios with live API responses — then automate probes against
+            <code>http://localhost:5050</code> or scan with OWASP ZAP.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/security/playground.html" class="btn btn-primary btn-lg" data-testid="cta-playground-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="security-landing-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">SEC</span>
+        TestFlow Security
+      </div>
+      <p class="landing-footer-meta">
+        Playground: <code>/security/playground.html</code> · Meta: <code>GET /api/security/meta</code> · Reset: <code>POST /api/security/reset</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/security/playground.html">Playground</a>
+        <a href="/oauth/">OAuth portal</a>
+        <a href="/roadmap/#architecture">QA architecture</a>
+        <a href="/api/security/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

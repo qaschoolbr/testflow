@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="settings">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="site-sidebar" data-testid="site-sidebar">
+      <div class="site-sidebar-brand">
+        <a href="/web/dashboard.html" data-testid="sidebar-logo">
+          <span class="sidebar-logo-mark" aria-hidden="true">TF</span>
+          TestFlow
+        </a>
+        <span>Test management</span>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <span class="site-nav-section">Workspace</span>
+        <a href="/web/dashboard.html" data-nav="dashboard" data-testid="nav-dashboard">Dashboard</a>
+        <a href="/web/team.html" data-nav="team" data-testid="nav-team">Team</a>
+        <a href="/web/settings.html" data-nav="settings" data-testid="nav-settings">Settings</a>
+        <span class="site-nav-section">Practice lab</span>
+        <a href="/web/wizard.html" data-nav="wizard" data-testid="nav-wizard">Wizard</a>
+        <a href="/web/states.html" data-nav="states" data-testid="nav-states">UI States</a>
+        <a href="/web/components.html" data-nav="components" data-testid="nav-components">Components</a>
+        <a href="/web/activity.html" data-nav="activity" data-testid="nav-activity">Activity</a>
+        <a href="/web/widgets.html" data-nav="widgets" data-testid="nav-widgets">Classic Widgets</a>
+        <a href="/web/advanced.html" data-nav="advanced" data-testid="nav-advanced">Advanced</a>
+      </nav>
+      <div class="site-sidebar-foot">
+        <a href="/web/" class="site-sidebar-back" data-testid="nav-web-home">← Web home</a>
+        <a href="/" class="site-sidebar-back" data-testid="nav-catalog">← QA hub</a>
+      </div>
+    </aside>
+
+    <div class="site-main">
+      <header class="site-topbar" data-testid="site-topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-testid="breadcrumb">
+          <a href="/web/dashboard.html">Dashboard</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Settings</span>
+        </nav>
+        <div class="topbar-actions">
+          <div class="notif-wrap" id="notif-wrap">
+            <button type="button" class="notif-bell" id="notif-bell" data-testid="notif-bell"
+                    aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notif-badge" data-testid="notif-badge" aria-hidden="true"></span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown" data-testid="notif-dropdown" hidden>
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="notif-clear-btn" id="notif-mark-all" data-testid="notif-mark-all">Mark all read</button>
+              </div>
+              <ul class="notif-list" id="notif-list" data-testid="notif-list" role="list"></ul>
+            </div>
+          </div>
+          <div class="site-topbar-user">
+            <span class="topbar-avatar" data-testid="topbar-avatar" aria-hidden="true">D</span>
+            <strong data-testid="topbar-user-name">User</strong>
+            · <a href="#" id="nav-logout" data-testid="nav-logout">Log out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="site-content" data-testid="page-settings">
+        <div class="page-header-block">
+          <h1>Settings</h1>
+          <p style="color:var(--muted);font-size:0.875rem;margin:0.2rem 0 0;">Manage your profile, notifications, security, and integrations.</p>
+        </div>
+
+        <!-- Profile -->
+        <section class="settings-section" data-testid="section-profile">
+          <div class="settings-section-header">
+            <h2 class="settings-section-title">Profile</h2>
+            <p class="settings-section-desc">Your personal information and display preferences.</p>
+          </div>
+          <div class="settings-section-body" data-testid="section-forms">
+            <div class="avatar-row" data-testid="avatar-row">
+              <div class="avatar-large" data-testid="avatar-large" aria-label="Profile avatar">D</div>
+              <div>
+                <label for="file-upload" class="btn btn-secondary" style="cursor:pointer;" data-testid="avatar-upload-label">Upload photo</label>
+                <input type="file" id="file-upload" data-testid="file-upload" accept=".png,.jpg,.jpeg" class="visually-hidden" />
+                <p style="font-size:0.775rem;color:var(--muted);margin:0.35rem 0 0;">PNG or JPG · max 2 MB</p>
+              </div>
+              <div id="upload-result" data-testid="upload-result"></div>
+            </div>
+            <form id="settings-form" data-testid="settings-form" style="margin-top:1.25rem;">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="settings-name">Display name</label>
+                  <input type="text" id="settings-name" name="name" data-testid="settings-name" value="Demo User" />
+                </div>
+                <div class="field-group">
+                  <label for="settings-email">Email</label>
+                  <input type="email" id="settings-email" name="email" data-testid="settings-email" value="demo@automation.io" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="settings-title">Job title</label>
+                  <input type="text" id="settings-title" data-testid="settings-title" value="QA Engineer" />
+                </div>
+                <div class="field-group">
+                  <label for="settings-timezone">Timezone</label>
+                  <select id="settings-timezone" data-testid="settings-timezone">
+                    <option value="utc">UTC</option>
+                    <option value="est" selected>Eastern (EST / UTC-5)</option>
+                    <option value="pst">Pacific (PST / UTC-8)</option>
+                    <option value="brt">Brasília (BRT / UTC-3)</option>
+                    <option value="gmt">London (GMT)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="settings-bio">Bio</label>
+                <textarea id="settings-bio" data-testid="settings-bio" style="max-width:560px;">QA engineer focused on automation and reliability.</textarea>
+              </div>
+              <div class="btn-group">
+                <button type="submit" class="btn btn-primary" data-testid="settings-save">Save profile</button>
+              </div>
+            </form>
+            <div id="form-result" role="status" data-testid="form-result"></div>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="settings-section" data-testid="section-notifications">
+          <div class="settings-section-header">
+            <h2 class="settings-section-title">Notifications</h2>
+            <p class="settings-section-desc">Control when and how you receive alerts.</p>
+          </div>
+          <div class="settings-section-body">
+            <div class="settings-row" data-testid="settings-row-notif">
+              <div class="settings-row-info">
+                <strong>Push notifications</strong>
+                <span>Receive in-app alerts for test failures and team activity.</span>
+              </div>
+              <div class="switch-row" style="margin:0;">
+                <button type="button" id="notifications-switch" class="switch" role="switch"
+                        aria-checked="false" aria-label="Enable notifications" data-testid="notifications-switch">
+                  <span class="switch-thumb"></span>
+                </button>
+                <span style="font-size:0.85rem;">Status: <strong id="switch-status" data-testid="switch-status">Off</strong></span>
+              </div>
+            </div>
+            <div class="settings-row" data-testid="settings-row-volume">
+              <div class="settings-row-info">
+                <strong>Alert threshold</strong>
+                <span>Only notify when pass rate drops below this value.</span>
+              </div>
+              <div>
+                <input type="range" id="volume-slider" min="0" max="100" value="50" data-testid="volume-slider" style="max-width:200px;" />
+                <p class="range-value" style="margin:0.25rem 0 0;">Threshold: <span id="volume-value" data-testid="volume-value">50</span>%</p>
+              </div>
+            </div>
+            <div class="settings-row" data-testid="settings-row-digest">
+              <div class="settings-row-info">
+                <strong>Weekly digest</strong>
+                <span>Suite health summary every Monday morning.</span>
+              </div>
+              <div class="checkbox-group" style="margin:0;">
+                <label style="color:var(--text);">
+                  <input type="checkbox" id="settings-digest" data-testid="settings-digest" checked />
+                  Send weekly digest
+                </label>
+              </div>
+            </div>
+            <div class="settings-row" data-testid="settings-row-date">
+              <div class="settings-row-info">
+                <strong>Digest start date</strong>
+                <span>Track performance from this date forward.</span>
+              </div>
+              <div class="field-group" style="margin:0;">
+                <input type="date" id="settings-date" data-testid="settings-date" value="2024-01-15" style="max-width:180px;" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Security -->
+        <section class="settings-section" data-testid="section-security">
+          <div class="settings-section-header">
+            <h2 class="settings-section-title">Security</h2>
+            <p class="settings-section-desc">Password, two-factor authentication, and active sessions.</p>
+          </div>
+          <div class="settings-section-body">
+            <form id="password-form" data-testid="password-form">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="password-current">Current password</label>
+                  <input type="password" id="password-current" data-testid="password-current" placeholder="••••••••" autocomplete="current-password" />
+                </div>
+                <div class="field-group">
+                  <label for="password-new">New password</label>
+                  <input type="password" id="password-new" data-testid="password-new" placeholder="Min. 8 characters" autocomplete="new-password" />
+                </div>
+              </div>
+              <div class="btn-group">
+                <button type="submit" class="btn btn-secondary" data-testid="password-save">Update password</button>
+              </div>
+            </form>
+            <div id="password-result" role="status" data-testid="password-result" style="margin-top:0.5rem;"></div>
+            <div class="settings-divider"></div>
+            <div class="settings-row" data-testid="settings-row-2fa">
+              <div class="settings-row-info">
+                <strong>Two-factor authentication</strong>
+                <span>Add a second layer of security to your account.</span>
+              </div>
+              <div class="switch-row" style="margin:0;">
+                <button type="button" class="switch" role="switch" id="twofa-switch"
+                        aria-checked="false" aria-label="Enable 2FA" data-testid="twofa-switch">
+                  <span class="switch-thumb"></span>
+                </button>
+                <span style="font-size:0.85rem;">2FA: <strong id="twofa-status" data-testid="twofa-status">Disabled</strong></span>
+              </div>
+            </div>
+            <div class="settings-divider"></div>
+            <div class="settings-row-stack" data-testid="section-sessions">
+              <strong style="font-size:0.875rem;">Active sessions</strong>
+              <div class="session-item" data-testid="session-current">
+                <div class="session-info">
+                  <span class="session-name" data-testid="session-name">Chrome on macOS</span>
+                  <span class="session-meta" data-testid="session-meta">Current session · São Paulo, Brazil</span>
+                </div>
+                <span class="badge badge--success" data-testid="session-badge">Active</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Integrations -->
+        <section class="settings-section" data-testid="section-integrations">
+          <div class="settings-section-header">
+            <h2 class="settings-section-title">Integrations &amp; API</h2>
+            <p class="settings-section-desc">Connect CI/CD pipelines and manage API access tokens.</p>
+          </div>
+          <div class="settings-section-body">
+            <div class="settings-row-stack" data-testid="api-key-section">
+              <strong style="font-size:0.875rem;">API token</strong>
+              <p style="font-size:0.825rem;color:var(--muted);margin:0 0 0.75rem;">Use this token to authenticate CI requests. Treat it like a password.</p>
+              <div class="api-key-row" data-testid="api-key-row">
+                <code id="api-key-display" data-testid="api-key-display" class="api-key-value">sandbox-jwt-token-demo</code>
+                <button type="button" class="btn btn-secondary" id="copy-token-btn" data-testid="copy-token-btn">Copy</button>
+                <button type="button" class="btn btn-secondary" id="rotate-token-btn" data-testid="rotate-token-btn">Rotate</button>
+              </div>
+              <div id="token-result" data-testid="token-result" style="margin-top:0.5rem;font-size:0.825rem;"></div>
+            </div>
+            <div class="settings-divider"></div>
+            <div class="settings-row-stack" data-testid="webhook-section">
+              <strong style="font-size:0.875rem;">Webhook endpoint</strong>
+              <p style="font-size:0.825rem;color:var(--muted);margin:0 0 0.75rem;">TestFlow POSTs test results to this URL after each run.</p>
+              <div class="field-row">
+                <div class="field-group" style="flex:1;max-width:420px;">
+                  <input type="url" id="webhook-url" data-testid="webhook-url" placeholder="https://your-ci.example.com/hook" />
+                </div>
+                <button type="button" class="btn btn-secondary" id="save-webhook-btn" data-testid="save-webhook-btn" style="align-self:flex-start;margin-top:0.35rem;">Save</button>
+              </div>
+              <div id="webhook-result" data-testid="webhook-result" style="margin-top:0.5rem;font-size:0.825rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Danger zone -->
+        <section class="settings-section settings-section--danger" data-testid="section-danger">
+          <div class="settings-section-header">
+            <h2 class="settings-section-title settings-section-title--danger">Danger zone</h2>
+            <p class="settings-section-desc">Permanent actions. These cannot be undone.</p>
+          </div>
+          <div class="settings-section-body">
+            <div class="settings-row" data-testid="settings-row-delete">
+              <div class="settings-row-info">
+                <strong>Delete account</strong>
+                <span>Permanently remove your account and all associated data.</span>
+              </div>
+              <button type="button" class="btn btn-danger" id="delete-account-btn" data-testid="delete-account-btn">Delete account</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-actions">
+          <a href="/web/team.html" class="btn btn-secondary" data-testid="page-back-btn">← Team</a>
+          <a href="/web/widgets.html" class="btn btn-primary" data-testid="page-next-btn">Classic Widgets →</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

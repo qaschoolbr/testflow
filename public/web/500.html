@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>500 — Server error — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="error-500">
+  <div class="auth-page" data-testid="page-500">
+    <div class="error-page-card" data-testid="error-card">
+      <p class="error-code error-code--server" data-testid="error-code">500</p>
+      <h1 data-testid="error-heading">Something went wrong</h1>
+      <p class="error-message" data-testid="error-message">
+        An unexpected server error occurred. This is intentional — use it to practice error-recovery flows.
+      </p>
+      <div class="btn-group" style="justify-content:center;margin-top:1.5rem;">
+        <button type="button" class="btn btn-primary" onclick="location.reload()" data-testid="error-retry-btn">Try again</button>
+        <a href="/web/dashboard.html" class="btn btn-secondary" data-testid="error-home-btn">Go to dashboard</a>
+      </div>
+      <p class="error-page-links">
+        <a href="/web/" data-testid="error-web-link">TestFlow home</a>
+        <span aria-hidden="true">·</span>
+        <a href="/" data-testid="error-catalog-link">← QA hub</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

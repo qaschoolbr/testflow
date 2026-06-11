@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MongoDB Playground — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/mongodb/css/landing.css" />
+  <link rel="stylesheet" href="/mongodb/css/lab.css" />
+</head>
+<body data-page="playground" class="landing-page mongodb-portal mongodb-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+  <header class="landing-header" data-testid="mongodb-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/mongodb/" class="portal-back-link" data-testid="nav-back" aria-label="Back to MongoDB portal">←</a>
+        <a href="/mongodb/" class="logo" data-testid="mongodb-logo">
+          <span class="logo-mark" aria-hidden="true">DB</span>
+          TestFlow MongoDB
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow MongoDB lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Playground</span>
+        <a href="/api/mongodb/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="mongodb-lab-main">
+    <div class="mongo-meta-bar" data-testid="mongo-meta-bar">Loading database info…</div>
+    <div class="mongo-playground-body">
+      <aside class="mongo-sidebar" data-testid="mongo-sidebar">
+        <h3 class="mongo-sidebar-title">Query presets</h3>
+        <div data-testid="preset-list"></div>
+      </aside>
+      <section class="mongo-editor-panel" data-testid="mongo-editor-panel">
+        <div class="mongo-panel-header"><span>Query builder</span></div>
+        <div class="mongo-form-row">
+          <label>Operation
+            <select data-testid="operation-select" aria-label="Operation">
+              <option value="find">find</option>
+              <option value="findOne">findOne</option>
+              <option value="insertOne">insertOne</option>
+              <option value="insertMany">insertMany</option>
+              <option value="updateOne">updateOne</option>
+              <option value="updateMany">updateMany</option>
+              <option value="deleteOne">deleteOne</option>
+              <option value="deleteMany">deleteMany</option>
+              <option value="aggregate">aggregate</option>
+              <option value="countDocuments">countDocuments</option>
+            </select>
+          </label>
+          <label>Collection
+            <select data-testid="collection-select" aria-label="Collection">
+              <option value="users">users</option>
+              <option value="products">products</option>
+              <option value="orders">orders</option>
+            </select>
+          </label>
+        </div>
+        <div class="mongo-panel-header" data-testid="filter-field">Filter</div>
+        <textarea class="mongo-json-editor" data-testid="filter-editor" aria-label="Filter JSON" spellcheck="false">{}</textarea>
+        <div class="mongo-panel-header" data-testid="document-field" hidden>Document</div>
+        <textarea class="mongo-json-editor" data-testid="document-editor" aria-label="Document JSON" spellcheck="false" hidden>{}</textarea>
+        <div class="mongo-panel-header" data-testid="update-field" hidden>Update</div>
+        <textarea class="mongo-json-editor" data-testid="update-editor" aria-label="Update JSON" spellcheck="false" hidden>{}</textarea>
+        <div class="mongo-panel-header" data-testid="pipeline-field" hidden>Pipeline</div>
+        <textarea class="mongo-json-editor" data-testid="pipeline-editor" aria-label="Pipeline JSON" spellcheck="false" hidden>[]</textarea>
+        <div class="mongo-panel-header">Options</div>
+        <textarea class="mongo-json-editor mongo-json-editor--sm" data-testid="options-editor" aria-label="Options JSON" spellcheck="false">{}</textarea>
+        <div class="mongo-run-bar">
+          <button type="button" class="btn btn-primary" data-testid="run-query-btn">Run query</button>
+          <button type="button" class="btn btn-secondary" data-testid="reset-db-btn">Reset seed data</button>
+          <span class="mongo-status-badge" data-testid="query-status">Ready</span>
+        </div>
+      </section>
+      <section class="mongo-result-panel" data-testid="mongo-result-panel">
+        <div class="mongo-panel-header">Result</div>
+        <pre class="mongo-result-output" data-testid="query-result" role="status">Run a query to see results.</pre>
+      </section>
+    </div>
+  </main>
+  <footer class="landing-footer" data-testid="mongodb-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">DB</span> TestFlow MongoDB</div>
+      <p class="landing-footer-meta">Run: <code>POST /api/mongodb/run</code> · Lab: <code>/mongodb/playground.html</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/mongodb/">MongoDB portal</a>
+        <a href="/api/mongodb/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/mongodb/js/playground.js"></script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Pyramid Guide — QA Testing Strategy</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/pyramid/css/landing.css" />
+  <link rel="stylesheet" href="/pyramid/css/pyramid.css" />
+</head>
+<body data-page="pyramid-guide" class="landing-page pyramid-portal pyramid-portal-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="pyramid-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/pyramid/" class="logo" data-testid="pyramid-logo">
+          <span class="logo-mark" aria-hidden="true">PY</span>
+          Test Pyramid Guide
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="Test pyramid guide navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#interactive" data-testid="nav-interactive">Pyramid</a>
+        <a href="#layers" data-testid="nav-layers">Layers</a>
+        <a href="#compare" data-testid="nav-compare">Compare</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/" class="btn btn-secondary landing-nav-cta" data-testid="nav-hub">QA hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="pyramid-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="pyramid-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Testing strategy guide · <code>/pyramid/</code>
+          </p>
+          <h1>Balance your test suite with<br /><span class="hero-gradient-text">the automation pyramid</span></h1>
+          <p class="hero-lead">
+            Many fast tests at the base, few slow journeys at the top — framework-agnostic guidance for
+            Cypress, Playwright, pytest, Jest, REST Assured, and any CI stack. Click each layer to explore scope,
+            trade-offs, tools, and sandbox practice links.
+          </p>
+          <div class="hero-actions">
+            <a href="#interactive" class="btn btn-primary btn-lg" data-testid="hero-pyramid-btn">Explore interactive pyramid</a>
+            <a href="?layer=unit" class="btn btn-secondary btn-lg" data-testid="hero-unit-btn">Start at Unit layer</a>
+          </div>
+          <div class="hero-credentials" data-testid="pyramid-credentials">
+            <span class="hero-credentials-label">Deep-link layers</span>
+            <code>?layer=unit</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>?layer=e2e</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="pyramid-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/pyramid/img/hero-pyramid.svg"
+              data-hero-dark="/pyramid/img/hero-pyramid.svg"
+              data-hero-light="/pyramid/img/hero-pyramid-light.svg"
+              alt="Illustration of the test automation pyramid with four layers"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--pyramid-1" data-testid="pyramid-hero-badge-layers">4 layers</div>
+            <div class="hero-preview-badge hero-preview-badge--pyramid-2" data-testid="pyramid-hero-badge-stack">Any stack</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Test pyramid highlights" data-testid="pyramid-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-layers"><strong>4</strong><span>Test levels</span></div>
+        <div class="stat-item" data-testid="stat-unit"><strong>50%</strong><span>Unit (guideline)</span></div>
+        <div class="stat-item" data-testid="stat-e2e"><strong>10%</strong><span>E2E (guideline)</span></div>
+        <div class="stat-item" data-testid="stat-stack"><strong>Any</strong><span>Framework or language</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="pyramid-stack-heading" data-testid="pyramid-stack-section">
+      <div class="section-inner">
+        <p id="pyramid-stack-heading" class="section-eyebrow">Works with any stack</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-jest">Jest / Vitest</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest</span>
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-pact">Pact / REST</span>
+          <span class="framework-badge" data-testid="fw-rtl">Testing Library</span>
+        </div>
+        <p class="pyramid-formats-note">
+          Deep-link any layer: <code>?layer=unit</code>, <code>?layer=component</code>,
+          <code>?layer=integration</code>, <code>?layer=e2e</code> — then practice in linked sandbox portals.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features pyramid-pages-map" aria-labelledby="pages-heading" data-testid="pyramid-pages-section">
+      <div class="section-inner pyramid-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">Resources in this guide</h2>
+          <p class="section-subtitle">
+            Interactive pyramid and reference sections under <code>/pyramid/</code> — link to E2E and API portals for hands-on practice.
+          </p>
+        </div>
+
+        <div class="pyramid-pages-row" data-testid="pyramid-pages-row">
+          <a href="/pyramid/" class="feature-card feature-card--link" data-testid="page-guide">
+            <span class="pyramid-page-tag" data-testid="pages-group-guide">Guide</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">△</div>
+            <h3>Pyramid home</h3>
+            <p>Interactive layers, models, comparison table, anti-patterns, and CI mapping.</p>
+            <code class="page-path">/pyramid/</code>
+          </a>
+          <a href="/cypress/" class="feature-card feature-card--link" data-testid="page-cypress">
+            <span class="pyramid-page-tag" data-testid="pages-group-e2e">E2E</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">CY</div>
+            <h3>Cypress portal</h3>
+            <p>Top-of-pyramid UI tests — command playground and lessons against this sandbox.</p>
+            <code class="page-path">/cypress/</code>
+          </a>
+          <a href="/playwright/" class="feature-card feature-card--link" data-testid="page-playwright">
+            <span class="pyramid-page-tag" data-testid="pages-group-e2e-pw">E2E</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">PW</div>
+            <h3>Playwright portal</h3>
+            <p>Locator playground — same pyramid layer, different runner and syntax.</p>
+            <code class="page-path">/playwright/</code>
+          </a>
+          <a href="/api/" class="feature-card feature-card--link" data-testid="page-api">
+            <span class="pyramid-page-tag" data-testid="pages-group-api">Integration</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">API</div>
+            <h3>REST API portal</h3>
+            <p>Middle pyramid — HTTP contracts, auth, CRUD without a browser.</p>
+            <code class="page-path">/api/</code>
+          </a>
+        </div>
+
+        <p class="pages-note pyramid-pages-note" data-testid="pages-note">
+          Pair with <a href="/bdd/">BDD features</a> for acceptance criteria mapping and
+          <a href="/cicd/">CI/CD templates</a> to gate each layer in your pipeline.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="pyramid-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Build from the base up</h2>
+          <p class="section-subtitle">
+            Start with fast, isolated tests — add broader coverage only when lower layers cannot catch the risk.
+          </p>
+        </div>
+
+        <div class="pyramid-workflow-panel" data-testid="workflow-panel">
+          <div class="pyramid-flow-steps" data-testid="workflow-steps">
+            <article class="pyramid-flow-step" data-testid="flow-unit">
+              <span class="step-num">1</span>
+              <h4>Unit</h4>
+              <p>Pure logic on every commit — validators, reducers, pricing rules with Jest or pytest.</p>
+            </article>
+            <article class="pyramid-flow-step" data-testid="flow-component">
+              <span class="step-num">2</span>
+              <h4>Component</h4>
+              <p>Mount UI widgets in isolation — forms, modals, a11y states with RTL or Cypress CT.</p>
+            </article>
+            <article class="pyramid-flow-step" data-testid="flow-integration">
+              <span class="step-num">3</span>
+              <h4>Integration</h4>
+              <p>Assert API contracts, DB queries, and message flows — REST Assured, Pact, GraphQL.</p>
+            </article>
+            <article class="pyramid-flow-step" data-testid="flow-e2e">
+              <span class="step-num">4</span>
+              <h4>E2E smoke</h4>
+              <p>Critical user journeys only — login, checkout, release smoke with Cypress or Playwright.</p>
+            </article>
+          </div>
+          <div class="chip-grid">
+            <div class="chip" data-testid="chip-unit"><strong>Unit</strong><span>~50% · ms per test</span></div>
+            <div class="chip" data-testid="chip-component"><strong>Component</strong><span>~20% · seconds</span></div>
+            <div class="chip" data-testid="chip-integration"><strong>API</strong><span>~20% · seconds–min</span></div>
+            <div class="chip" data-testid="chip-e2e"><strong>E2E</strong><span>~10% · minutes</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interactive" class="features features--compact pyramid-interactive-section" aria-labelledby="interactive-heading" data-testid="pyramid-interactive-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Interactive</p>
+          <h2 id="interactive-heading">Click a pyramid layer</h2>
+          <p class="section-subtitle">Top = slowest and most expensive · base = fastest and cheapest. Panel updates with tools, pros/cons, and sandbox links.</p>
+        </div>
+
+        <div class="pyramid-stage" data-testid="pyramid-stage">
+          <div class="pyramid-stack-wrap" data-testid="pyramid-stack-wrap">
+            <p class="pyramid-stack-label">Click a layer · top = slowest · base = fastest</p>
+            <div class="pyramid-stack" role="group" aria-label="Test pyramid layers" data-testid="pyramid-stack">
+              <button type="button" class="pyramid-layer pyramid-layer--e2e" data-layer="e2e" data-testid="pyramid-layer-e2e" aria-pressed="false">
+                E2E / UI
+                <span class="pyramid-layer-meta">~10%</span>
+              </button>
+              <button type="button" class="pyramid-layer pyramid-layer--integration" data-layer="integration" data-testid="pyramid-layer-integration" aria-pressed="false">
+                Integration / API
+                <span class="pyramid-layer-meta">~20%</span>
+              </button>
+              <button type="button" class="pyramid-layer pyramid-layer--component" data-layer="component" data-testid="pyramid-layer-component" aria-pressed="false">
+                Component
+                <span class="pyramid-layer-meta">~20%</span>
+              </button>
+              <button type="button" class="pyramid-layer pyramid-layer--unit" data-layer="unit" data-testid="pyramid-layer-unit" aria-pressed="false">
+                Unit
+                <span class="pyramid-layer-meta">~50%</span>
+              </button>
+            </div>
+            <div class="pyramid-ratio-bar" aria-hidden="true" data-testid="pyramid-ratio-bar">
+              <span class="pyramid-ratio-segment pyramid-ratio-segment--e2e"></span>
+              <span class="pyramid-ratio-segment pyramid-ratio-segment--integration"></span>
+              <span class="pyramid-ratio-segment pyramid-ratio-segment--component"></span>
+              <span class="pyramid-ratio-segment pyramid-ratio-segment--unit"></span>
+            </div>
+            <div class="pyramid-ratio-legend" data-testid="pyramid-ratio-legend">
+              <span>10% E2E</span>
+              <span>20% Integration</span>
+              <span>20% Component</span>
+              <span>50% Unit</span>
+            </div>
+            <div class="pyramid-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="pyramid-reset" data-testid="pyramid-reset">Reset to Unit (base)</button>
+            </div>
+          </div>
+
+          <section class="pyramid-panel" id="pyramid-panel" aria-live="polite" aria-labelledby="pyramid-panel-title" data-testid="pyramid-panel">
+            <!-- filled by pyramid.js -->
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="layers" class="features features--compact" aria-labelledby="layers-heading" data-testid="pyramid-layers-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Layer catalog</p>
+          <h2 id="layers-heading">Four levels at a glance</h2>
+          <p class="section-subtitle">Click a card to jump to that layer in the interactive pyramid above.</p>
+        </div>
+
+        <div class="layer-grid" data-testid="layer-grid">
+          <a href="?layer=unit" class="layer-card" data-testid="layer-card-unit">
+            <div class="layer-card-top">
+              <div class="layer-card-head">
+                <span class="layer-tag layer-tag--unit">Base</span>
+                <span class="layer-share">~50%</span>
+              </div>
+              <h3>Unit tests</h3>
+            </div>
+            <ul class="layer-detail-list">
+              <li><strong>Scope</strong> Pure functions, validators, business rules</li>
+              <li><strong>Speed</strong> Milliseconds · run on every commit</li>
+              <li><strong>Tools</strong> Jest, Vitest, pytest, JUnit</li>
+            </ul>
+            <footer class="layer-card-footer"><span class="layer-status">Fastest feedback</span><span class="layer-link">Explore layer →</span></footer>
+          </a>
+
+          <a href="?layer=component" class="layer-card" data-testid="layer-card-component">
+            <div class="layer-card-top">
+              <div class="layer-card-head">
+                <span class="layer-tag layer-tag--component">UI</span>
+                <span class="layer-share">~20%</span>
+              </div>
+              <h3>Component tests</h3>
+            </div>
+            <ul class="layer-detail-list">
+              <li><strong>Scope</strong> Single widget — form, modal, table</li>
+              <li><strong>Speed</strong> Seconds · PR and nightly CI</li>
+              <li><strong>Tools</strong> Cypress CT, RTL, Storybook</li>
+            </ul>
+            <footer class="layer-card-footer"><span class="layer-status">UI isolation</span><span class="layer-link">Explore layer →</span></footer>
+          </a>
+
+          <a href="?layer=integration" class="layer-card" data-testid="layer-card-integration">
+            <div class="layer-card-top">
+              <div class="layer-card-head">
+                <span class="layer-tag layer-tag--integration">API</span>
+                <span class="layer-share">~20%</span>
+              </div>
+              <h3>Integration / API</h3>
+            </div>
+            <ul class="layer-detail-list">
+              <li><strong>Scope</strong> HTTP, GraphQL, DB, messaging</li>
+              <li><strong>Speed</strong> Seconds to minutes · PR gate</li>
+              <li><strong>Tools</strong> pytest, REST Assured, Pact</li>
+            </ul>
+            <footer class="layer-card-footer"><span class="layer-status">Contract confidence</span><span class="layer-link">Explore layer →</span></footer>
+          </a>
+
+          <a href="?layer=e2e" class="layer-card" data-testid="layer-card-e2e">
+            <div class="layer-card-top">
+              <div class="layer-card-head">
+                <span class="layer-tag layer-tag--e2e">Top</span>
+                <span class="layer-share">~10%</span>
+              </div>
+              <h3>E2E / UI journeys</h3>
+            </div>
+            <ul class="layer-detail-list">
+              <li><strong>Scope</strong> Full browser flows — login to checkout</li>
+              <li><strong>Speed</strong> Minutes · staging / pre-release</li>
+              <li><strong>Tools</strong> Cypress, Playwright, Appium</li>
+            </ul>
+            <footer class="layer-card-footer"><span class="layer-status">Highest confidence</span><span class="layer-link">Explore layer →</span></footer>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="models" class="features features--compact" aria-labelledby="models-heading" data-testid="pyramid-models-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Evolution</p>
+          <h2 id="models-heading">Pyramid, trophy, and where manual testing fits</h2>
+          <p class="section-subtitle">Ratios are guidelines — adjust for product risk, team skills, and release cadence.</p>
+        </div>
+        <div class="pyramid-models-grid">
+          <article class="pyramid-model-card" data-testid="model-pyramid">
+            <h3>Test pyramid (Cohn)</h3>
+            <p>Many unit tests, fewer integration tests, even fewer E2E tests. Optimizes for speed, maintainability, and precise failure signals. Best default for most product teams.</p>
+          </article>
+          <article class="pyramid-model-card pyramid-model-card--trophy" data-testid="model-trophy">
+            <h3>Testing trophy (Kent C. Dodds)</h3>
+            <p>Emphasizes integration tests in the middle — especially for UI-heavy apps with rich client logic. Still keeps E2E thin and unit tests for pure logic.</p>
+          </article>
+          <article class="pyramid-model-card" data-testid="model-manual">
+            <h3>Manual &amp; exploratory testing</h3>
+            <p>Not a layer in the pyramid — it complements automation. Use charters for new features and edge cases automation misses. Automate only what repeats.</p>
+          </article>
+          <article class="pyramid-model-card" data-testid="model-production">
+            <h3>Production monitoring</h3>
+            <p>Synthetic checks, error tracking, and SLOs catch issues post-release. They extend confidence after deploy — they do not replace pre-release tests.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="levels-table" class="features features--compact" aria-labelledby="levels-table-heading" data-testid="pyramid-levels-table-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Comparison</p>
+          <h2 id="levels-table-heading">Test levels at a glance</h2>
+        </div>
+        <div class="pyramid-levels-table-wrap" data-testid="pyramid-levels-table-wrap">
+          <table class="pyramid-levels-table" data-testid="pyramid-levels-table">
+            <thead>
+              <tr>
+                <th scope="col">Level</th>
+                <th scope="col">Scope</th>
+                <th scope="col">Typical runner</th>
+                <th scope="col">CI stage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-testid="level-row-unit">
+                <td>Unit</td>
+                <td>Functions, classes, pure logic</td>
+                <td>Jest, Vitest, pytest, JUnit</td>
+                <td>Every commit / PR</td>
+              </tr>
+              <tr data-testid="level-row-component">
+                <td>Component</td>
+                <td>Single UI widget in isolation</td>
+                <td>Cypress CT, RTL, Storybook</td>
+                <td>PR + nightly</td>
+              </tr>
+              <tr data-testid="level-row-integration">
+                <td>Integration / API</td>
+                <td>Services, HTTP, DB, messaging</td>
+                <td>pytest, REST Assured, Pact</td>
+                <td>PR gate + staging</td>
+              </tr>
+              <tr data-testid="level-row-e2e">
+                <td>E2E / UI</td>
+                <td>Full user journey in browser</td>
+                <td>Cypress, Playwright, Appium</td>
+                <td>Staging / pre-release</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="features features--compact" aria-labelledby="compare-heading" data-testid="pyramid-compare-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Anti-patterns</p>
+          <h2 id="compare-heading">Pyramid vs ice-cream cone</h2>
+          <p class="section-subtitle">Teams that rely mostly on manual QA and thick UI suites inherit slow feedback, flaky pipelines, and eroded developer trust.</p>
+        </div>
+
+        <div class="pyramid-schema-compare" data-testid="schema-compare">
+          <article class="schema-card schema-card--bad" data-testid="antipattern-cone">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--bad">Avoid</span>
+              <span class="schema-label">Ice-cream cone</span>
+            </div>
+            <pre>Manual QA (heavy)
+  └── E2E UI (thick)
+      └── Integration (thin)
+          └── Unit (almost none)</pre>
+          </article>
+          <span class="schema-vs" aria-hidden="true">vs</span>
+          <article class="schema-card schema-card--good" data-testid="antipattern-pyramid">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">Prefer</span>
+              <span class="schema-label">Balanced pyramid</span>
+            </div>
+            <pre>E2E smoke (~10%)
+  └── Integration (~20%)
+      └── Component (~20%)
+          └── Unit base (~50%)</pre>
+          </article>
+        </div>
+
+        <p class="selector-note" data-testid="compare-note">
+          Shift left: catch logic bugs in unit tests in seconds — reserve E2E for journeys that only fail when the full stack is wired together.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="pyramid-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">SDLC</p>
+          <h2 id="journey-heading">How layers map to delivery</h2>
+          <p class="section-subtitle">Run each layer in the right CI stage — from local dev to production observability.</p>
+        </div>
+        <div class="pyramid-journey-steps" data-testid="pyramid-journey-steps">
+          <article class="journey-step" data-testid="journey-shift-left">
+            <span class="journey-step-num">1</span>
+            <h4><a href="?layer=unit">Shift left</a></h4>
+            <p>Unit and component tests on every save and PR — catch defects before merge.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-ci-gate">
+            <span class="journey-step-num">2</span>
+            <h4><a href="?layer=integration">CI gates</a></h4>
+            <p>Integration tests gate merges; API contract checks run against staging services.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-e2e">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/cypress/lab.html">E2E smoke</a></h4>
+            <p>Thin E2E layer on staging before production — Cypress or Playwright smoke suites.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-monitor">
+            <span class="journey-step-num">4</span>
+            <h4>Observe production</h4>
+            <p>Synthetic checks and observability complement — they do not replace — the pyramid.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ci" class="features features--compact" aria-labelledby="ci-heading" data-testid="pyramid-ci-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">CI pipeline</p>
+          <h2 id="ci-heading">Gate each layer in GitHub Actions</h2>
+          <p class="section-subtitle">Copy patterns from the <a href="/cicd/">CI/CD portal</a> — fail fast on unit, then integration, then E2E.</p>
+        </div>
+        <div class="pyramid-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-unit-job">
+            <div class="snippet-card-header">Unit job — every PR</div>
+            <pre>unit-tests:
+  runs-on: ubuntu-latest
+  steps:
+    - uses: actions/checkout@v4
+    - run: npm ci
+    - run: npm test -- --coverage</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-api-job">
+            <div class="snippet-card-header">API integration — PR gate</div>
+            <pre>api-tests:
+  needs: unit-tests
+  steps:
+    - run: pytest tests/api -q
+    - run: curl -f http://localhost:5050/health</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-e2e-job">
+            <div class="snippet-card-header">E2E smoke — staging only</div>
+            <pre>e2e-smoke:
+  needs: api-tests
+  steps:
+    - run: npx playwright test --grep @smoke
+    - uses: actions/upload-artifact@v4
+      with: { name: report, path: playwright-report/ }</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="pyramid-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Apply the pyramid in this sandbox</h2>
+          <p>
+            Pick your stack: <a href="/cypress/">Cypress</a>, <a href="/playwright/">Playwright</a>,
+            <a href="/api/">REST API</a>, <a href="/bdd/">BDD features</a>, or
+            <a href="/web/">TestFlow Web</a> for E2E journeys.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="#interactive" class="btn btn-primary btn-lg" data-testid="cta-pyramid-btn">Open interactive pyramid</a>
+          <a href="/cypress/lab.html" class="btn btn-secondary btn-lg" data-testid="cta-cypress-btn">Cypress lab</a>
+          <a href="/playwright/lab.html" class="btn btn-secondary btn-lg" data-testid="cta-playwright-btn">Playwright lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-hub-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="pyramid-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">PY</span>
+        Test Pyramid Guide
+      </div>
+      <p class="landing-footer-meta">
+        Layers: <code>?layer=unit</code> · <code>?layer=e2e</code> · framework-agnostic
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/cypress/">Cypress</a>
+        <a href="/playwright/">Playwright</a>
+        <a href="/bdd/">BDD</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="/pyramid/js/pyramid.js"></script>
+</body>
+</html>

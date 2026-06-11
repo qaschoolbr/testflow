@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Web — Automation Practice App</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/web/css/web-portal.css" />
+</head>
+<body data-page="landing" class="landing-page web-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/web/" class="logo" data-testid="site-logo">
+          <span class="logo-mark" aria-hidden="true">Web</span>
+          TestFlow Web
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Web navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#journey" data-testid="nav-journey">E2E journey</a>
+        <a href="#snippets" data-testid="nav-snippets">Snippets</a>
+        <a href="/web/login.html" data-testid="nav-login">Sign in</a>
+        <a href="/web/register.html" class="btn btn-primary landing-nav-cta" data-testid="nav-register">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Multi-page E2E practice app · <code>/web/</code>
+          </p>
+          <h1>Practice real user flows,<br /><span class="hero-gradient-text">inside TestFlow Web</span></h1>
+          <p class="hero-lead">
+            A realistic app shell with login, protected routes, sidebar navigation, breadcrumbs,
+            notifications, and lab pages for widgets, wizards, and UI states.
+          </p>
+          <div class="hero-actions">
+            <a href="/web/login.html" class="btn btn-primary btn-lg" data-testid="hero-login-btn">Sign in to app</a>
+            <a href="/web/register.html" class="btn btn-secondary btn-lg" data-testid="hero-register-btn">Create account</a>
+          </div>
+          <div class="hero-credentials" data-testid="hero-credentials">
+            <span class="hero-credentials-label">Demo login</span>
+            <code>demo@automation.io</code>
+            <span class="hero-credentials-sep">/</span>
+            <code>Demo123!</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/web/img/hero-web.svg"
+              data-hero-dark="/web/img/hero-web.svg"
+              data-hero-light="/web/img/hero-web-light.svg"
+              alt="Illustration of TestFlow Web dashboard with sidebar navigation, stat cards, and notification bell"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--1">9 protected pages</div>
+            <div class="hero-preview-badge hero-preview-badge--2">data-testid</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Web highlights" data-testid="stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-pages">
+          <strong>11</strong>
+          <span>App routes</span>
+        </div>
+        <div class="stat-item" data-testid="stat-protected">
+          <strong>9</strong>
+          <span>Protected pages</span>
+        </div>
+        <div class="stat-item" data-testid="stat-testids">
+          <strong>data-testid</strong>
+          <span>Stable selectors</span>
+        </div>
+        <div class="stat-item" data-testid="stat-notifications">
+          <strong>🔔</strong>
+          <span>Notification bell</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="frameworks-heading" data-testid="frameworks-section">
+      <div class="section-inner">
+        <p id="frameworks-heading" class="section-eyebrow">Automate this app with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="framework-badge-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="framework-badge-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="framework-badge-pytest">pytest + Selenium</span>
+          <span class="framework-badge" data-testid="framework-badge-webdriverio">WebdriverIO</span>
+        </div>
+        <p class="web-formats-note">
+          Session stored in <code>sessionStorage</code> under key <code>sandbox-auth</code> —
+          use <code>data-testid</code> selectors on every interactive element.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features web-pages-map" aria-labelledby="pages-heading" data-testid="pages-section">
+      <div class="section-inner web-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All pages in TestFlow Web</h2>
+          <p class="section-subtitle">Every route lives under <code>/web/</code>. Protected pages require login — session is stored in <code>sessionStorage</code>.</p>
+        </div>
+
+        <div class="web-pages-row" data-testid="web-pages-row">
+          <a href="/web/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="web-page-tag">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Web home</h3>
+            <p>App map, E2E workflow, journey path, and automation snippets.</p>
+            <code class="page-path">/web/</code>
+          </a>
+          <a href="/web/login.html" class="feature-card feature-card--link" data-testid="page-login">
+            <span class="web-page-tag">Start</span>
+            <div class="feature-icon feature-icon--auth" aria-hidden="true">🔐</div>
+            <h3>Sign in</h3>
+            <p>Entry point for the full protected journey — demo credentials below.</p>
+            <code class="page-path">/web/login.html</code>
+          </a>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="pages-group-public">Public</h3>
+        <div class="features-grid web-pages-grid">
+          <a href="/web/register.html" class="feature-card feature-card--link" data-testid="page-register">
+            <div class="feature-icon feature-icon--forms" aria-hidden="true">📝</div>
+            <h3>Register</h3>
+            <p>Full registration form with validation messages.</p>
+            <code class="page-path">/web/register.html</code>
+          </a>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="pages-group-main">Main — after login</h3>
+        <div class="features-grid web-pages-grid">
+          <a href="/web/dashboard.html" class="feature-card feature-card--link" data-testid="page-dashboard">
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Dashboard</h3>
+            <p>App home, nav cards, breadcrumbs, notification bell, logout.</p>
+            <code class="page-path">/web/dashboard.html</code>
+          </a>
+          <a href="/web/team.html" class="feature-card feature-card--link" data-testid="page-team">
+            <div class="feature-icon feature-icon--data" aria-hidden="true">📊</div>
+            <h3>Team</h3>
+            <p>Searchable table, sort, pagination, role filters.</p>
+            <code class="page-path">/web/team.html</code>
+          </a>
+          <a href="/web/settings.html" class="feature-card feature-card--link" data-testid="page-settings">
+            <div class="feature-icon feature-icon--forms" aria-hidden="true">⚙️</div>
+            <h3>Settings</h3>
+            <p>Profile form, toggles, slider, file upload, save feedback.</p>
+            <code class="page-path">/web/settings.html</code>
+          </a>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="pages-group-lab">Lab — widget &amp; scenario pages</h3>
+        <div class="features-grid web-pages-grid">
+          <a href="/web/widgets.html" class="feature-card feature-card--link" data-testid="page-widgets">
+            <div class="feature-icon feature-icon--widgets" aria-hidden="true">🎛️</div>
+            <h3>Classic Widgets</h3>
+            <p>Select2, SweetAlert2, hover, keyboard events, job modals, YouTube iframes.</p>
+            <code class="page-path">/web/widgets.html</code>
+          </a>
+          <a href="/web/components.html" class="feature-card feature-card--link" data-testid="page-components">
+            <div class="feature-icon feature-icon--ui" aria-hidden="true">🧩</div>
+            <h3>Components</h3>
+            <p>Modals, tabs, accordion, toasts, native prompt/confirm dialogs.</p>
+            <code class="page-path">/web/components.html</code>
+          </a>
+          <a href="/web/activity.html" class="feature-card feature-card--link" data-testid="page-activity">
+            <div class="feature-icon feature-icon--async" aria-hidden="true">⚡</div>
+            <h3>Activity</h3>
+            <p>Live counter, dynamic list load, in-app REST calls, drag-and-drop.</p>
+            <code class="page-path">/web/activity.html</code>
+          </a>
+          <a href="/web/advanced.html" class="feature-card feature-card--link" data-testid="page-advanced">
+            <div class="feature-icon feature-icon--advanced" aria-hidden="true">🧪</div>
+            <h3>Advanced</h3>
+            <p>Shadow DOM piercing and cross-origin iframe content.</p>
+            <code class="page-path">/web/advanced.html</code>
+          </a>
+          <a href="/web/wizard.html" class="feature-card feature-card--link" data-testid="page-wizard">
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">📋</div>
+            <h3>Wizard</h3>
+            <p>3-step form with validation, progress indicator, and review panel.</p>
+            <code class="page-path">/web/wizard.html</code>
+          </a>
+          <a href="/web/states.html" class="feature-card feature-card--link" data-testid="page-states">
+            <div class="feature-icon feature-icon--data" aria-hidden="true">◐</div>
+            <h3>UI States</h3>
+            <p>Skeleton loading, empty state, error banner, partial grid failure.</p>
+            <code class="page-path">/web/states.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note web-pages-note" data-testid="pages-note">
+          Error pages for training: <a href="/web/404.html">/web/404.html</a> · <a href="/web/500.html">/web/500.html</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="web-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">E2E workflow</p>
+          <h2 id="workflow-heading">Login → navigate → assert → logout</h2>
+          <p class="section-subtitle">
+            Sign in once, walk every protected page via the sidebar, assert breadcrumbs and URL,
+            then clear session with logout.
+          </p>
+        </div>
+
+        <div class="web-workflow-panel" data-testid="workflow-panel">
+          <div class="web-flow-grid">
+            <article class="web-flow-card" data-testid="flow-step-1">
+              <span class="web-flow-step">1</span>
+              <h3>Authenticate</h3>
+              <p>Fill login form at <code>/web/login.html</code> with demo credentials.</p>
+              <p class="web-flow-response">Redirect to dashboard — session in <code>sessionStorage</code>.</p>
+            </article>
+            <article class="web-flow-card" data-testid="flow-step-2">
+              <span class="web-flow-step">2</span>
+              <h3>Navigate sidebar</h3>
+              <p>Click each nav link — dashboard, team, settings, lab pages.</p>
+              <p class="web-flow-response">Assert URL, breadcrumbs, and active nav state.</p>
+            </article>
+            <article class="web-flow-card" data-testid="flow-step-3">
+              <span class="web-flow-step">3</span>
+              <h3>Logout</h3>
+              <p>Click topbar logout — session cleared, redirect to login.</p>
+              <p class="web-flow-response">Verify protected routes redirect when unauthenticated.</p>
+            </article>
+          </div>
+          <div class="web-chip-grid">
+            <div class="web-chip" data-testid="chip-login"><strong>Login</strong><span>/web/login.html</span></div>
+            <div class="web-chip" data-testid="chip-dashboard"><strong>Dashboard</strong><span>/web/dashboard.html</span></div>
+            <div class="web-chip" data-testid="chip-team"><strong>Team</strong><span>/web/team.html</span></div>
+            <div class="web-chip" data-testid="chip-widgets"><strong>Widgets</strong><span>/web/widgets.html</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="routes" class="features features--compact" aria-labelledby="routes-heading" data-testid="web-routes-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Route guards</p>
+          <h2 id="routes-heading">Public vs protected routes</h2>
+          <p class="section-subtitle">Two route classes — practice auth guards and redirect behavior in your E2E suite.</p>
+        </div>
+
+        <div class="web-route-compare" data-testid="route-compare">
+          <article class="web-route-card" data-testid="route-public">
+            <div class="web-route-card-head">
+              <span class="web-route-badge web-route-badge--public">Public</span>
+            </div>
+            <pre>/web/login.html
+/web/register.html
+/web/404.html · /web/500.html
+
+No session required
+Open without redirect</pre>
+          </article>
+          <span class="web-route-vs" aria-hidden="true">→</span>
+          <article class="web-route-card" data-testid="route-protected">
+            <div class="web-route-card-head">
+              <span class="web-route-badge web-route-badge--protected">Protected</span>
+            </div>
+            <pre>/web/dashboard.html
+/web/team.html · /web/settings.html
+/web/widgets.html · + 5 lab pages
+
+Requires sandbox-auth
+Redirects to login if missing</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Suggested E2E path</p>
+          <h2 id="journey-heading">Full TestFlow Web journey</h2>
+          <p class="section-subtitle">Login once, then walk every protected page via the sidebar — assert URL, breadcrumbs, and logout at the end.</p>
+        </div>
+        <div class="web-journey-steps" data-testid="journey-steps">
+          <article class="journey-step">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/web/login.html">Login</a></h4>
+            <p>Auth &amp; redirect to dashboard</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">2</span>
+            <h4><a href="/web/dashboard.html">Dashboard</a></h4>
+            <p>Protected home &amp; nav cards</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/web/team.html">Team</a></h4>
+            <p>Table, search &amp; pagination</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/web/settings.html">Settings</a></h4>
+            <p>Forms &amp; file upload</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">5</span>
+            <h4><a href="/web/widgets.html">Classic Widgets</a></h4>
+            <p>Select2 &amp; SweetAlert2</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">6</span>
+            <h4><a href="/web/components.html">Components</a></h4>
+            <p>Modals &amp; tabs</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">7</span>
+            <h4><a href="/web/activity.html">Activity</a></h4>
+            <p>Async &amp; in-app API</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">8</span>
+            <h4><a href="/web/advanced.html">Advanced</a></h4>
+            <p>Shadow DOM &amp; iframe</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">9</span>
+            <h4><a href="/web/wizard.html">Wizard</a></h4>
+            <p>Multi-step validation</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">10</span>
+            <h4><a href="/web/states.html">UI States</a></h4>
+            <p>Skeleton, empty &amp; error</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">11</span>
+            <h4>Logout</h4>
+            <p>Clear session via topbar link</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/web/login.html" class="btn btn-primary btn-lg" data-testid="journey-start-btn">Start at login →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="web-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Automation snippets</p>
+          <h2 id="snippets-heading">Example test code</h2>
+          <p class="section-subtitle">Use stable <code>data-testid</code> selectors — demo login works on every run.</p>
+        </div>
+        <div class="web-snippet-grid">
+          <article class="snippet-card" data-testid="example-cypress">
+            <div class="snippet-card-header">Cypress</div>
+            <pre>cy.visit('/web/login.html')
+cy.get('[data-testid="login-email"]').type('demo@automation.io')
+cy.get('[data-testid="login-password"]').type('Demo123!')
+cy.get('[data-testid="login-submit"]').click()
+cy.url().should('include', '/web/dashboard.html')
+cy.get('[data-testid="nav-team"]').click()
+cy.url().should('include', '/web/team.html')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright</div>
+            <pre>await page.goto('/web/login.html')
+await page.getByTestId('login-email').fill('demo@automation.io')
+await page.getByTestId('login-password').fill('Demo123!')
+await page.getByTestId('login-submit').click()
+await expect(page).toHaveURL(/dashboard/)
+await page.getByTestId('nav-settings').click()
+await expect(page).toHaveURL(/settings/)</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest">
+            <div class="snippet-card-header">pytest + Selenium</div>
+            <pre>driver.get(f"{BASE_URL}/web/login.html")
+driver.find_element(By.CSS_SELECTOR, '[data-testid="login-email"]').send_keys("demo@automation.io")
+driver.find_element(By.CSS_SELECTOR, '[data-testid="login-password"]').send_keys("Demo123!")
+driver.find_element(By.CSS_SELECTOR, '[data-testid="login-submit"]').click()
+WebDriverWait(driver, 10).until(
+    EC.url_contains("/web/dashboard.html")
+)</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to automate TestFlow Web?</h2>
+          <p>Point your E2E suite at <code>/web/</code> and follow the journey above.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/web/login.html" class="btn btn-primary btn-lg" data-testid="cta-login-btn">Open app</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">Web</span>
+        <span>TestFlow Web · <code>/web/</code></span>
+      </div>
+      <p class="landing-footer-meta">
+        Demo: <code>demo@automation.io</code> / <code>Demo123!</code> · Session key: <code>sandbox-auth</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/web/login.html">Sign in</a>
+        <a href="/web/dashboard.html">Dashboard</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

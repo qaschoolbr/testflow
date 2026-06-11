@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow MFA — 2FA TOTP Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/mfa/css/landing.css" />
+</head>
+<body data-page="mfa-landing" class="landing-page mfa-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="mfa-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/mfa/" class="logo" data-testid="mfa-logo">
+          <span class="logo-mark" aria-hidden="true">2F</span>
+          TestFlow MFA
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow MFA navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#flow" data-testid="nav-flow">Login flow</a>
+        <a href="#totp" data-testid="nav-totp">TOTP</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/mfa/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="mfa-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="mfa-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            MFA training portal · <code>/mfa/</code>
+          </p>
+          <h1>Automate 2FA login flows,<br /><span class="hero-gradient-text">TOTP &amp; backup codes</span></h1>
+          <p class="hero-lead">
+            Two-step login with authenticator app codes — fixed test secret for deterministic automation.
+            Fetch the current TOTP from <code>GET /api/mfa/test-code</code> or generate it with
+            <code>otplib</code> in your test suite.
+          </p>
+          <div class="hero-actions">
+            <a href="/mfa/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open MFA lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="mfa-credentials">
+            <span class="hero-credentials-label">Demo user</span>
+            <code>mfa@automation.io</code>
+            <span class="hero-credentials-sep">/</span>
+            <code>MfaDemo123!</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>JBSWY3DPEHPK3PXP</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="mfa-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/mfa/img/hero-mfa.svg"
+              data-hero-dark="/mfa/img/hero-mfa.svg"
+              data-hero-light="/mfa/img/hero-mfa-light.svg"
+              alt="Illustration of a two-step MFA login with password and TOTP code"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--mfa-1" data-testid="mfa-hero-badge-totp">TOTP SHA1</div>
+            <div class="hero-preview-badge hero-preview-badge--mfa-2" data-testid="mfa-hero-badge-steps">2-step login</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow MFA highlights" data-testid="mfa-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-algorithm"><strong>SHA1</strong><span>TOTP algorithm</span></div>
+        <div class="stat-item" data-testid="stat-digits"><strong>6</strong><span>Digit codes</span></div>
+        <div class="stat-item" data-testid="stat-period"><strong>30s</strong><span>Rotation period</span></div>
+        <div class="stat-item" data-testid="stat-backup"><strong>5</strong><span>Backup codes</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="mfa-tools-heading" data-testid="mfa-tools-section">
+      <div class="section-inner">
+        <p id="mfa-tools-heading" class="section-eyebrow">Automate MFA with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-otplib">otplib</span>
+          <span class="framework-badge" data-testid="fw-restassured">REST Assured</span>
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-selenium">Selenium</span>
+        </div>
+        <p class="mfa-formats-note">
+          Deterministic secret <code>JBSWY3DPEHPK3PXP</code> — same code window in lab, API, and local
+          <code>otplib</code> generation.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features mfa-pages-map" aria-labelledby="pages-heading" data-testid="mfa-pages-section">
+      <div class="section-inner mfa-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow MFA</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive lab under <code>/mfa/</code> —
+            two-step login via <code>/api/mfa/*</code>.
+          </p>
+        </div>
+
+        <div class="mfa-pages-row" data-testid="mfa-pages-row">
+          <a href="/mfa/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="mfa-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>MFA home</h3>
+            <p>Login flow, TOTP parameters, API reference, snippets, and training path.</p>
+            <code class="page-path">/mfa/</code>
+          </a>
+          <a href="/mfa/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="mfa-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">🔐</div>
+            <h3>MFA lab</h3>
+            <p>Step-by-step login UI, live TOTP countdown, backup codes, and dev tools panel.</p>
+            <code class="page-path">/mfa/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note mfa-pages-note" data-testid="pages-note">
+          Simulator resets on <code>POST /api/mfa/reset</code> — pair with
+          <a href="/bdd/lab.html?feature=mfa-challenge">BDD lab</a> for Gherkin MFA scenarios.
+        </p>
+      </div>
+    </section>
+
+    <section id="flow" class="features features--compact" aria-labelledby="flow-heading" data-testid="mfa-flow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Login flow</p>
+          <h2 id="flow-heading">Password → TOTP → session</h2>
+          <p class="section-subtitle">
+            Password alone is not enough — complete login with a TOTP or single-use backup code
+            before the sandbox issues a session token.
+          </p>
+        </div>
+
+        <div class="mfa-workflow-panel" data-testid="workflow-panel">
+          <div class="mfa-flow-grid">
+            <article class="mfa-flow-card" data-testid="flow-step-1">
+              <span class="mfa-flow-step">1</span>
+              <h3>Submit credentials</h3>
+              <p><code>POST /api/mfa/login</code> with email and password.</p>
+              <p class="mfa-flow-response">Returns <code>challengeId</code> and <code>mfaRequired: true</code> — no token yet.</p>
+            </article>
+            <article class="mfa-flow-card" data-testid="flow-step-2">
+              <span class="mfa-flow-step">2</span>
+              <h3>Complete challenge</h3>
+              <p><code>POST /api/mfa/login/complete</code> with <code>challengeId</code> and 6-digit code.</p>
+              <p class="mfa-flow-response">Returns <code>token</code> and <code>mfaVerified: true</code> on success.</p>
+            </article>
+            <article class="mfa-flow-card" data-testid="flow-step-3">
+              <span class="mfa-flow-step">3</span>
+              <h3>Fetch code (automation)</h3>
+              <p><code>GET /api/mfa/test-code</code> returns the current valid TOTP for the demo secret.</p>
+              <p class="mfa-flow-response">Includes <code>validForSeconds</code> — refresh before the 30s window expires.</p>
+            </article>
+          </div>
+          <div class="mfa-chip-grid">
+            <div class="mfa-chip" data-testid="chip-login"><strong>Login</strong><span>POST /api/mfa/login</span></div>
+            <div class="mfa-chip" data-testid="chip-complete"><strong>Complete</strong><span>POST /api/mfa/login/complete</span></div>
+            <div class="mfa-chip" data-testid="chip-test-code"><strong>Test code</strong><span>GET /api/mfa/test-code</span></div>
+            <div class="mfa-chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/mfa/reset</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="totp" class="features features--compact" aria-labelledby="totp-heading" data-testid="mfa-totp-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">TOTP parameters</p>
+          <h2 id="totp-heading">Authenticator configuration</h2>
+          <p class="section-subtitle">
+            RFC 6238-compatible settings — enroll with <code>POST /api/mfa/enroll</code> or use the pre-seeded demo user.
+          </p>
+        </div>
+
+        <div class="mfa-login-compare" data-testid="login-compare">
+          <article class="mfa-step-card mfa-step-card--1" data-testid="login-step-1">
+            <div class="mfa-step-card-head">
+              <span class="mfa-step-badge">Step 1</span>
+              <code class="mfa-step-endpoint">POST /api/mfa/login</code>
+            </div>
+            <pre>{
+  "challengeId": "ch_…",
+  "mfaRequired": true
+}</pre>
+            <p class="mfa-step-desc">No session token until MFA is verified.</p>
+          </article>
+          <span class="mfa-step-vs" aria-hidden="true">→</span>
+          <article class="mfa-step-card mfa-step-card--2" data-testid="login-step-2">
+            <div class="mfa-step-card-head">
+              <span class="mfa-step-badge mfa-step-badge--success">Step 2</span>
+              <code class="mfa-step-endpoint">POST /api/mfa/login/complete</code>
+            </div>
+            <pre>{
+  "token": "sandbox-jwt-…",
+  "mfaVerified": true
+}</pre>
+            <p class="mfa-step-desc">TOTP or backup code unlocks the session.</p>
+          </article>
+        </div>
+
+        <div class="mfa-spec-grid">
+          <article class="mfa-spec-card" data-testid="spec-algorithm">
+            <span class="mfa-spec-label">Algorithm</span>
+            <strong class="mfa-spec-value">HMAC-SHA1</strong>
+            <p>Standard TOTP — matches Google Authenticator defaults.</p>
+          </article>
+          <article class="mfa-spec-card" data-testid="spec-digits">
+            <span class="mfa-spec-label">Digits</span>
+            <strong class="mfa-spec-value">6</strong>
+            <p>Zero-padded numeric codes (e.g. <code>048291</code>).</p>
+          </article>
+          <article class="mfa-spec-card" data-testid="spec-period">
+            <span class="mfa-spec-label">Period</span>
+            <strong class="mfa-spec-value">30 seconds</strong>
+            <p>±1 window accepted for clock skew tolerance.</p>
+          </article>
+          <article class="mfa-spec-card" data-testid="spec-secret">
+            <span class="mfa-spec-label">Demo secret</span>
+            <strong class="mfa-spec-value mfa-spec-value--mono">JBSWY3DPEHPK3PXP</strong>
+            <p>Base32 — use in lab, API, or <code>otpauth://</code> URI from meta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="mfa-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">MFA simulator endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/mfa</code>. Try them in the
+            <a href="/mfa/lab.html">lab</a> or from your test suite with HTTP requests.
+          </p>
+        </div>
+        <div class="mfa-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/mfa/meta</span>
+            </div>
+            <p>Portal metadata — algorithm, period, demo user, and <code>otpauthUrl</code></p>
+          </article>
+          <article class="endpoint-card" data-testid="api-test-code">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/mfa/test-code</span>
+            </div>
+            <p>Current valid TOTP for automation — includes <code>validForSeconds</code></p>
+          </article>
+          <article class="endpoint-card" data-testid="api-login">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/mfa/login</span>
+            </div>
+            <p>Step 1 — credentials check, returns <code>challengeId</code> when MFA is required</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-complete">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/mfa/login/complete</span>
+            </div>
+            <p>Step 2 — submit TOTP or backup code, receive session <code>token</code></p>
+          </article>
+          <article class="endpoint-card" data-testid="api-verify">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/mfa/verify</span>
+            </div>
+            <p>Standalone verification — body <code>{ email, code }</code> for enrolled users</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-enroll">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/mfa/enroll</span>
+            </div>
+            <p>Enroll a user — returns secret, <code>otpauthUrl</code>, and backup codes</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/mfa/reset</span>
+            </div>
+            <p>Reset simulator to seed state — demo user and fresh backup codes</p>
+          </article>
+        </div>
+        <p class="mfa-formats-note mfa-formats-note--center">
+          Interactive UI: <strong><a href="/mfa/lab.html">/mfa/lab.html</a></strong> —
+          dev tools panel fetches live TOTP for manual testing.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="mfa-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">Run each step in the lab or via HTTP from your test suite.</p>
+        </div>
+        <div class="mfa-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/mfa/lab.html">Try the lab UI</a></h4>
+            <p>Complete login manually with demo credentials and watch the TOTP countdown.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Fetch test code</h4>
+            <p>Call <code>GET /api/mfa/test-code</code> and use the code in step 2 of the flow.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Automate with API</h4>
+            <p>Wire the two-step flow in Playwright or pytest using the snippets below.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Pair with BDD</h4>
+            <p>Practice Gherkin scenarios at <a href="/bdd/lab.html?feature=mfa-challenge">/bdd/</a> for MFA coverage.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/mfa/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open MFA lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="mfa-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Automate from your test suite</h2>
+          <p class="section-subtitle">
+            Copy these patterns into Playwright, pytest, or generate TOTP locally — reset with
+            <code>POST /api/mfa/reset</code> between runs.
+          </p>
+        </div>
+        <div class="mfa-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-playwright">
+            <div class="snippet-card-header">Playwright — full login</div>
+            <pre>const code = await request.get('/api/mfa/test-code')
+const totp = (await code.json()).code
+
+const login = await request.post('/api/mfa/login', {
+  data: { email: 'mfa@automation.io', password: 'MfaDemo123!' },
+})
+const { challengeId } = await login.json()
+
+const done = await request.post('/api/mfa/login/complete', {
+  data: { challengeId, code: totp },
+})
+expect(done.ok()).toBeTruthy()
+expect((await done.json()).mfaVerified).toBe(true)</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-pytest">
+            <div class="snippet-card-header">pytest + httpx — MFA flow</div>
+            <pre>def test_mfa_login(client):
+    totp = client.get("/api/mfa/test-code").json()["code"]
+    r = client.post("/api/mfa/login", json={
+        "email": "mfa@automation.io",
+        "password": "MfaDemo123!",
+    })
+    challenge = r.json()["challengeId"]
+    done = client.post("/api/mfa/login/complete", json={
+        "challengeId": challenge, "code": totp,
+    })
+    assert done.json()["mfaVerified"] is True
+
+def test_teardown(client):
+    client.post("/api/mfa/reset")</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-otplib">
+            <div class="snippet-card-header">otplib — generate locally</div>
+            <pre>import { authenticator } from 'otplib'
+
+authenticator.options = { step: 30 }
+const token = authenticator.generate('JBSWY3DPEHPK3PXP')
+
+// Use token in POST /api/mfa/login/complete
+// or POST /api/mfa/verify</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="mfa-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No authenticator app required in CI</h2>
+          <p>
+            Fetch live TOTP from <code>GET /api/mfa/test-code</code> or generate with
+            <code>otplib</code> — practice in the <a href="/mfa/lab.html">MFA lab</a> first.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/mfa/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open MFA lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="mfa-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">2F</span>
+        TestFlow MFA
+      </div>
+      <p class="landing-footer-meta">
+        Login: <code>POST /api/mfa/login</code> · Lab: <code>/mfa/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/mfa/lab.html">MFA lab</a>
+        <a href="/api/mfa/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

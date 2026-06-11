@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAuth Callback — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/oauth/css/oauth.css" />
+</head>
+<body class="oauth-authorize-shell" data-page="oauth-callback">
+  <div class="oauth-callback-card" data-testid="oauth-callback-card">
+    <h1>OAuth callback</h1>
+    <p data-testid="callback-message">Processing redirect…</p>
+    <pre class="oauth-json-output" data-testid="callback-params" style="min-height:80px;margin-top:1rem;"></pre>
+    <a href="/oauth/lab.html" class="btn btn-primary" data-testid="callback-lab-link" style="margin-top:1rem;display:inline-flex;">Back to lab</a>
+  </div>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search)
+      const code = params.get('code')
+      const state = params.get('state')
+      const error = params.get('error')
+      const msg = document.querySelector('[data-testid="callback-message"]')
+      const pre = document.querySelector('[data-testid="callback-params"]')
+      const obj = Object.fromEntries(params.entries())
+      pre.textContent = JSON.stringify(obj, null, 2)
+
+      if (error) {
+        msg.textContent = `Error: ${error}`
+        return
+      }
+      if (code) {
+        msg.textContent = 'Authorization code received — redirecting to lab…'
+        const labUrl = new URL('/oauth/lab.html', window.location.origin)
+        labUrl.searchParams.set('code', code)
+        if (state) labUrl.searchParams.set('state', state)
+        setTimeout(() => { window.location.href = labUrl.toString() }, 800)
+      } else {
+        msg.textContent = 'No code in callback URL.'
+      }
+    })()
+  </script>
+</body>
+</html>

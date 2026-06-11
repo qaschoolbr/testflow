@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page not found — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="error-404">
+  <div class="auth-page" data-testid="page-404">
+    <div class="error-page-card" data-testid="error-card">
+      <p class="error-code" data-testid="error-code">404</p>
+      <h1 data-testid="error-heading">Page not found</h1>
+      <p class="error-message" data-testid="error-message">
+        The page you're looking for doesn't exist or has been moved.
+      </p>
+      <div class="btn-group" style="justify-content:center;margin-top:1.5rem;">
+        <a href="/web/dashboard.html" class="btn btn-primary" data-testid="error-home-btn">Go to dashboard</a>
+        <button type="button" class="btn btn-secondary" onclick="history.back()" data-testid="error-back-btn">← Go back</button>
+      </div>
+      <p class="error-page-links">
+        <a href="/web/" data-testid="error-web-link">TestFlow home</a>
+        <span aria-hidden="true">·</span>
+        <a href="/" data-testid="error-catalog-link">← QA hub</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

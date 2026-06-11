@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow CI/CD — Pipeline Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/cicd/css/landing.css" />
+</head>
+<body data-page="cicd-landing" class="landing-page cicd-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="cicd-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/cicd/" class="logo" data-testid="cicd-logo">
+          <span class="logo-mark" aria-hidden="true">CI</span>
+          TestFlow CI/CD
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow CI/CD navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Pipeline</a>
+        <a href="#providers" data-testid="nav-providers">Providers</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/cicd/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="cicd-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="cicd-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            CI/CD training portal · <code>/cicd/</code>
+          </p>
+          <h1>Pipeline templates for<br /><span class="hero-gradient-text">GitHub, GitLab &amp; more</span></h1>
+          <p class="hero-lead">
+            Ready-to-copy YAML for GitHub Actions, GitLab CI, Jenkins, Azure DevOps, CircleCI,
+            and Bitbucket Pipelines — all targeting this sandbox via a configurable base URL.
+          </p>
+          <div class="hero-actions">
+            <a href="/cicd/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open template lab</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="cicd-credentials">
+            <span class="hero-credentials-label">Health gate</span>
+            <code>GET /health</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="cicd-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/cicd/img/hero-cicd.svg"
+              data-hero-dark="/cicd/img/hero-cicd.svg"
+              data-hero-light="/cicd/img/hero-cicd-light.svg"
+              alt="Illustration of a CI/CD pipeline with GitHub, GitLab, and Jenkins stages"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--cicd-1" data-testid="cicd-hero-badge-providers">6 providers</div>
+            <div class="hero-preview-badge hero-preview-badge--cicd-2" data-testid="cicd-hero-badge-yaml">Copy YAML</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow CI/CD highlights" data-testid="cicd-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-providers"><strong>6</strong><span>CI providers</span></div>
+        <div class="stat-item" data-testid="stat-templates"><strong>6</strong><span>YAML templates</span></div>
+        <div class="stat-item" data-testid="stat-stages"><strong>4</strong><span>Pipeline stages</span></div>
+        <div class="stat-item" data-testid="stat-gate"><strong>/health</strong><span>Smoke gate</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="cicd-tools-heading" data-testid="cicd-tools-section">
+      <div class="section-inner">
+        <p id="cicd-tools-heading" class="section-eyebrow">Run tests in CI with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest</span>
+          <span class="framework-badge" data-testid="fw-junit">JUnit reports</span>
+          <span class="framework-badge" data-testid="fw-curl">curl health gate</span>
+          <span class="framework-badge" data-testid="fw-artifacts">Artifacts</span>
+        </div>
+        <p class="cicd-formats-note">
+          Templates served via <code>GET /api/cicd/templates</code> — copy from the
+          <a href="/cicd/lab.html">lab</a> and set <code>BASE_URL</code> to this sandbox.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features cicd-pages-map" aria-labelledby="pages-heading" data-testid="cicd-pages-section">
+      <div class="section-inner cicd-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow CI/CD</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive lab under <code>/cicd/</code> —
+            YAML templates for six CI providers.
+          </p>
+        </div>
+
+        <div class="cicd-pages-row" data-testid="cicd-pages-row">
+          <a href="/cicd/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="cicd-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>CI/CD home</h3>
+            <p>Provider catalog, pipeline stages, API reference, snippets, and training path.</p>
+            <code class="page-path">/cicd/</code>
+          </a>
+          <a href="/cicd/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="cicd-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">⚙️</div>
+            <h3>Template lab</h3>
+            <p>Browse all providers, copy YAML source, preview stages, and deep-link with <code>?provider=</code>.</p>
+            <code class="page-path">/cicd/lab.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note cicd-pages-note" data-testid="pages-note">
+          Deep-link a provider: <code>/cicd/lab.html?provider=github</code> — pair with
+          <a href="/bdd/lab.html">BDD lab</a> for tagged scenario runs in CI.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="cicd-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Pipeline flow</p>
+          <h2 id="workflow-heading">Health gate → smoke → E2E</h2>
+          <p class="section-subtitle">
+            Templates follow a common QA gate pattern before running heavier test jobs —
+            fail fast when the sandbox is unreachable.
+          </p>
+        </div>
+
+        <div class="cicd-workflow-panel" data-testid="workflow-panel">
+          <div class="cicd-flow-grid">
+            <article class="cicd-flow-card" data-testid="flow-step-1">
+              <span class="cicd-flow-step">1</span>
+              <h3>Health gate</h3>
+              <p><code>curl -fsS $BASE_URL/health</code> — verify sandbox is up before tests.</p>
+              <p class="cicd-flow-response">Blocks downstream jobs when status is not 200.</p>
+            </article>
+            <article class="cicd-flow-card" data-testid="flow-step-2">
+              <span class="cicd-flow-step">2</span>
+              <h3>API smoke</h3>
+              <p>Hit <code>/api/meta</code> or portal-specific routes with pytest or curl.</p>
+              <p class="cicd-flow-response">Fast contract check — catches config drift early.</p>
+            </article>
+            <article class="cicd-flow-card" data-testid="flow-step-3">
+              <span class="cicd-flow-step">3</span>
+              <h3>E2E &amp; report</h3>
+              <p>Run Cypress or Playwright against sandbox portals — publish JUnit artifacts.</p>
+              <p class="cicd-flow-response">Optional deploy stage stub for CD practice.</p>
+            </article>
+          </div>
+          <div class="cicd-chip-grid">
+            <div class="cicd-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/cicd/meta</span></div>
+            <div class="cicd-chip" data-testid="chip-templates"><strong>Templates</strong><span>GET /api/cicd/templates</span></div>
+            <div class="cicd-chip" data-testid="chip-template-id"><strong>Template</strong><span>GET /api/cicd/templates/:id</span></div>
+            <div class="cicd-chip" data-testid="chip-health"><strong>Health</strong><span>GET /health</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stages" class="features features--compact" aria-labelledby="stages-heading" data-testid="cicd-stages-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Stage order</p>
+          <h2 id="stages-heading">prepare → test → report → deploy</h2>
+          <p class="section-subtitle">
+            Every template maps to this stage sequence — adapt job names per provider syntax.
+          </p>
+        </div>
+
+        <div class="cicd-pipeline-compare" data-testid="pipeline-compare">
+          <article class="cicd-step-card cicd-step-card--gate" data-testid="pipeline-step-gate">
+            <div class="cicd-step-card-head">
+              <span class="cicd-step-badge">Health gate</span>
+              <code class="cicd-step-endpoint">prepare stage</code>
+            </div>
+            <pre>- name: Wait for sandbox
+  run: curl -fsS "$BASE_URL/health"
+- name: API meta
+  run: curl -fsS "$BASE_URL/api/meta"</pre>
+            <p class="cicd-step-desc">Fail fast — no test jobs run if sandbox is down.</p>
+          </article>
+          <span class="cicd-step-vs" aria-hidden="true">→</span>
+          <article class="cicd-step-card cicd-step-card--e2e" data-testid="pipeline-step-e2e">
+            <div class="cicd-step-card-head">
+              <span class="cicd-step-badge cicd-step-badge--e2e">E2E job</span>
+              <code class="cicd-step-endpoint">test stage</code>
+            </div>
+            <pre>api-smoke:
+  needs: health-gate
+  steps:
+    - run: npm run test:api
+
+e2e-cypress:
+  needs: api-smoke
+  steps:
+    - run: npx cypress run</pre>
+            <p class="cicd-step-desc">Depends on gate — publishes artifacts on completion.</p>
+          </article>
+        </div>
+
+        <div class="stage-flow" data-testid="stage-flow">
+          <span class="stage-pill stage-pill--active">prepare</span>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+          <span class="stage-pill stage-pill--active">test</span>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+          <span class="stage-pill">report</span>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+          <span class="stage-pill">deploy</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="providers" class="features features--compact" aria-labelledby="providers-heading" data-testid="cicd-providers-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Providers</p>
+          <h2 id="providers-heading">Pick your CI platform</h2>
+          <p class="section-subtitle">
+            Each template includes a health gate, API smoke step, and E2E job stub — open in the
+            <a href="/cicd/lab.html">lab</a> to copy YAML.
+          </p>
+        </div>
+        <div class="cicd-provider-grid">
+          <a href="/cicd/lab.html?provider=github" class="cicd-provider-card" data-testid="provider-github">
+            <div class="cicd-provider-card-top">
+              <span class="cicd-provider-badge">GitHub</span>
+              <span class="cicd-provider-format">YAML workflow</span>
+            </div>
+            <h3>GitHub Actions</h3>
+            <code class="cicd-provider-file">.github/workflows/qa-sandbox.yml</code>
+            <p class="cicd-provider-desc">Push/PR workflow with health gate, API smoke, and Cypress against the sandbox.</p>
+            <div class="cicd-provider-tags">
+              <span class="cicd-provider-tag">YAML</span>
+              <span class="cicd-provider-tag">Matrix</span>
+              <span class="cicd-provider-tag">Artifacts</span>
+            </div>
+            <span class="cicd-provider-link">Open in lab →</span>
+          </a>
+          <a href="/cicd/lab.html?provider=gitlab" class="cicd-provider-card" data-testid="provider-gitlab">
+            <div class="cicd-provider-card-top">
+              <span class="cicd-provider-badge">GitLab</span>
+              <span class="cicd-provider-format">.gitlab-ci.yml</span>
+            </div>
+            <h3>GitLab CI</h3>
+            <code class="cicd-provider-file">.gitlab-ci.yml</code>
+            <p class="cicd-provider-desc">Multi-stage pipeline: lint, API contract check, and Playwright E2E job.</p>
+            <div class="cicd-provider-tags">
+              <span class="cicd-provider-tag">Stages</span>
+              <span class="cicd-provider-tag">Cache</span>
+              <span class="cicd-provider-tag">Rules</span>
+            </div>
+            <span class="cicd-provider-link">Open in lab →</span>
+          </a>
+          <a href="/cicd/lab.html?provider=jenkins" class="cicd-provider-card" data-testid="provider-jenkins">
+            <div class="cicd-provider-card-top">
+              <span class="cicd-provider-badge">Jenkins</span>
+              <span class="cicd-provider-format">Declarative</span>
+            </div>
+            <h3>Jenkins</h3>
+            <code class="cicd-provider-file">Jenkinsfile</code>
+            <p class="cicd-provider-desc">Declarative pipeline with parallel API and UI stages publishing JUnit XML.</p>
+            <div class="cicd-provider-tags">
+              <span class="cicd-provider-tag">Declarative</span>
+              <span class="cicd-provider-tag">Parallel</span>
+              <span class="cicd-provider-tag">JUnit</span>
+            </div>
+            <span class="cicd-provider-link">Open in lab →</span>
+          </a>
+          <a href="/cicd/lab.html?provider=azure" class="cicd-provider-card" data-testid="provider-azure">
+            <div class="cicd-provider-card-top">
+              <span class="cicd-provider-badge">Azure</span>
+              <span class="cicd-provider-format">azure-pipelines</span>
+            </div>
+            <h3>Azure DevOps</h3>
+            <code class="cicd-provider-file">azure-pipelines.yml</code>
+            <p class="cicd-provider-desc">Windows/Linux matrix hitting /health and /api/meta with published test results.</p>
+            <div class="cicd-provider-tags">
+              <span class="cicd-provider-tag">Pools</span>
+              <span class="cicd-provider-tag">Tasks</span>
+              <span class="cicd-provider-tag">Publish</span>
+            </div>
+            <span class="cicd-provider-link">Open in lab →</span>
+          </a>
+          <a href="/cicd/lab.html?provider=circleci" class="cicd-provider-card" data-testid="provider-circleci">
+            <div class="cicd-provider-card-top">
+              <span class="cicd-provider-badge">CircleCI</span>
+              <span class="cicd-provider-format">config.yml</span>
+            </div>
+            <h3>CircleCI</h3>
+            <code class="cicd-provider-file">.circleci/config.yml</code>
+            <p class="cicd-provider-desc">Workflow with orb-based Node setup and split API/E2E jobs.</p>
+            <div class="cicd-provider-tags">
+              <span class="cicd-provider-tag">Orbs</span>
+              <span class="cicd-provider-tag">Workflows</span>
+              <span class="cicd-provider-tag">Docker</span>
+            </div>
+            <span class="cicd-provider-link">Open in lab →</span>
+          </a>
+          <a href="/cicd/lab.html?provider=bitbucket" class="cicd-provider-card" data-testid="provider-bitbucket">
+            <div class="cicd-provider-card-top">
+              <span class="cicd-provider-badge">Bitbucket</span>
+              <span class="cicd-provider-format">Pipelines</span>
+            </div>
+            <h3>Bitbucket Pipelines</h3>
+            <code class="cicd-provider-file">bitbucket-pipelines.yml</code>
+            <p class="cicd-provider-desc">Default branch pipeline with curl health check and pytest API suite.</p>
+            <div class="cicd-provider-tags">
+              <span class="cicd-provider-tag">Pipes</span>
+              <span class="cicd-provider-tag">Caches</span>
+              <span class="cicd-provider-tag">Services</span>
+            </div>
+            <span class="cicd-provider-link">Open in lab →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="cicd-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">CI/CD portal endpoints</h2>
+          <p class="section-subtitle">
+            Template metadata and full YAML — try them in the <a href="/cicd/lab.html">lab</a> or from your docs generator.
+          </p>
+        </div>
+        <div class="cicd-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/cicd/meta</span>
+            </div>
+            <p>Portal metadata — provider list, stages, frameworks, and lab URL.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-templates">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/cicd/templates</span>
+            </div>
+            <p>All templates with id, name, tags, file path, and full YAML body.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-template-id">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/cicd/templates/:id</span>
+            </div>
+            <p>Single template by id — e.g. <code>github</code>, <code>gitlab</code>, <code>jenkins</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-health">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/health</span>
+            </div>
+            <p>CI health gate — every template curls this before running test jobs.</p>
+          </article>
+        </div>
+        <p class="cicd-formats-note cicd-formats-note--center">
+          Interactive UI: <strong><a href="/cicd/lab.html">/cicd/lab.html</a></strong> —
+          syntax-highlighted YAML with provider switcher and copy button.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="cicd-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From health gate to green pipeline</h2>
+          <p class="section-subtitle">Walk each provider in the lab, then adapt YAML for your repo.</p>
+        </div>
+        <div class="cicd-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/cicd/lab.html">Browse the lab</a></h4>
+            <p>Compare provider syntax and note the shared health gate pattern.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Pick your platform</h4>
+            <p>Start with GitHub Actions or GitLab CI — most common in open source.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4>Set BASE_URL</h4>
+            <p>Point <code>BASE_URL</code> at this sandbox — default <code>localhost:5050</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4>Wire BDD tags</h4>
+            <p>Filter scenarios with <code>@smoke</code> in CI — see the <a href="/bdd/lab.html">BDD lab</a>.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/cicd/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open template lab →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="cicd-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Pipeline snippets</h2>
+          <p class="section-subtitle">
+            Copy these patterns into your repo — full templates from
+            <code>GET /api/cicd/templates</code>.
+          </p>
+        </div>
+        <div class="cicd-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-github">
+            <div class="snippet-card-header">GitHub Actions — health gate</div>
+            <pre>env:
+  BASE_URL: http://localhost:5050
+
+jobs:
+  health-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS "$BASE_URL/health"
+      - run: curl -fsS "$BASE_URL/api/meta" | jq '.name'</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-gitlab">
+            <div class="snippet-card-header">GitLab CI — stages</div>
+            <pre>stages:
+  - prepare
+  - test
+  - report
+
+health-gate:
+  stage: prepare
+  script:
+    - curl -fsS "$BASE_URL/health"
+
+api-smoke:
+  stage: test
+  needs: [health-gate]
+  script:
+    - pytest tests/api/</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-jenkins">
+            <div class="snippet-card-header">Jenkins — declarative</div>
+            <pre>pipeline {
+  agent any
+  environment { BASE_URL = 'http://localhost:5050' }
+  stages {
+    stage('Health') {
+      steps { sh 'curl -fsS $BASE_URL/health' }
+    }
+    stage('API') {
+      steps { sh 'npm run test:api' }
+    }
+  }
+}</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="cicd-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No CI platform account required to learn</h2>
+          <p>
+            Six ready-made templates ship with the sandbox — practice in the
+            <a href="/cicd/lab.html">template lab</a> then copy into your pipeline.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/cicd/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open template lab</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="cicd-landing-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">CI</span>
+        TestFlow CI/CD
+      </div>
+      <p class="landing-footer-meta">
+        Templates: <code>GET /api/cicd/templates</code> · Lab: <code>/cicd/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/cicd/lab.html">Template lab</a>
+        <a href="/api/cicd/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

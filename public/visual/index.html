@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Visual — Viewport &amp; Pixel-Perfect Training</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/visual/css/landing.css" />
+</head>
+<body data-page="visual-landing" class="landing-page visual-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="visual-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/visual/" class="logo" data-testid="visual-logo">
+          <span class="logo-mark" aria-hidden="true">VIS</span>
+          TestFlow Visual
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Visual navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#viewports" data-testid="nav-viewports">Viewports</a>
+        <a href="#breaks" data-testid="nav-breaks">Breaks</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/visual/baseline.html" class="btn btn-primary landing-nav-cta" data-testid="nav-baseline">Open baseline</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="visual-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="visual-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Visual regression portal · <code>/visual/</code>
+          </p>
+          <h1>Pixel-perfect at every<br /><span class="hero-gradient-text">viewport &amp; breakpoint</span></h1>
+          <p class="hero-lead">
+            Capture baselines per viewport size, assert layout shifts at sm / md / lg breakpoints,
+            and toggle CSS diffs — practice screenshot comparison with Playwright, Percy, Applitools, and Cypress.
+          </p>
+          <div class="hero-actions">
+            <a href="/visual/baseline.html" class="btn btn-primary btn-lg" data-testid="hero-baseline-btn">Baseline page</a>
+            <a href="#pages" class="btn btn-secondary btn-lg" data-testid="hero-pages-btn">Browse app map</a>
+          </div>
+          <div class="hero-credentials" data-testid="visual-credentials">
+            <span class="hero-credentials-label">Snapshot target</span>
+            <code>data-testid="visual-dashboard"</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>375 · 768 · 1280</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="visual-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/visual/img/hero-visual.svg"
+              data-hero-dark="/visual/img/hero-visual.svg"
+              data-hero-light="/visual/img/hero-visual-light.svg"
+              alt="Illustration of responsive viewports with baseline and diff comparison"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--visual-1" data-testid="visual-hero-badge-viewports">3 viewports</div>
+            <div class="hero-preview-badge hero-preview-badge--visual-2" data-testid="visual-hero-badge-breaks">12 toggles</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Visual highlights" data-testid="visual-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-viewports"><strong>3</strong><span>Viewport presets</span></div>
+        <div class="stat-item" data-testid="stat-breakpoints"><strong>sm · md · lg</strong><span>Breakpoints</span></div>
+        <div class="stat-item" data-testid="stat-breaks"><strong>12</strong><span>Break toggles</span></div>
+        <div class="stat-item" data-testid="stat-pixel"><strong>Pixel perfect</strong><span>Per-size baselines</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="visual-tools-heading" data-testid="visual-tools-section">
+      <div class="section-inner">
+        <p id="visual-tools-heading" class="section-eyebrow">Automate visual checks with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-percy">Percy</span>
+          <span class="framework-badge" data-testid="fw-applitools">Applitools</span>
+          <span class="framework-badge" data-testid="fw-cypress">Cypress Visual</span>
+          <span class="framework-badge" data-testid="fw-backstop">BackstopJS</span>
+          <span class="framework-badge" data-testid="fw-chromatic">Chromatic</span>
+        </div>
+        <p class="visual-formats-note">
+          Set viewport before every screenshot — baselines are size-specific. Snapshot
+          <code>data-testid="visual-dashboard"</code> on lab pages with the viewport bar.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features visual-pages-map" aria-labelledby="pages-heading" data-testid="visual-pages-section">
+      <div class="section-inner visual-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All pages in TestFlow Visual</h2>
+          <p class="section-subtitle">
+            Every route lives under <code>/visual/</code>. Lab pages include a viewport bar with Mobile · Tablet · Desktop presets.
+            Snapshot target: <code>data-testid="visual-dashboard"</code>.
+          </p>
+        </div>
+
+        <div class="visual-pages-row" data-testid="visual-pages-row">
+          <a href="/visual/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="visual-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Visual home</h3>
+            <p>Viewport docs, break catalog, workflow, snippets, and training path.</p>
+            <code class="page-path">/visual/</code>
+          </a>
+          <a href="/visual/baseline.html" class="feature-card feature-card--link" data-testid="page-baseline">
+            <span class="visual-page-tag" data-testid="pages-group-baseline">Baseline</span>
+            <div class="feature-icon feature-icon--forms" aria-hidden="true">✓</div>
+            <h3>Baseline</h3>
+            <p>Golden reference at 375 / 768 / 1280 — one baseline file per viewport for pixel-perfect CI.</p>
+            <code class="page-path">/visual/baseline.html</code>
+          </a>
+          <a href="/visual/changed.html" class="feature-card feature-card--link" data-testid="page-changed">
+            <span class="visual-page-tag" data-testid="pages-group-changed">Changed</span>
+            <div class="feature-icon feature-icon--advanced" aria-hidden="true">⚠️</div>
+            <h3>Changed</h3>
+            <p>Global + breakpoint-scoped diffs — should fail comparison against baseline at the same viewport.</p>
+            <code class="page-path">/visual/changed.html</code>
+          </a>
+          <a href="/visual/playground.html" class="feature-card feature-card--link" data-testid="page-playground">
+            <span class="visual-page-tag" data-testid="pages-group-lab">Playground</span>
+            <div class="feature-icon feature-icon--widgets" aria-hidden="true">🎛️</div>
+            <h3>Playground</h3>
+            <p>12 toggles: 9 global CSS breaks + 3 viewport-scoped breaks per breakpoint.</p>
+            <code class="page-path">/visual/playground.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note visual-pages-note" data-testid="pages-note">
+          Static HTML portal — no backend. Viewport bar on every lab page:
+          <code>viewport-mobile</code> · <code>viewport-tablet</code> · <code>viewport-desktop</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="visual-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Visual workflow</p>
+          <h2 id="workflow-heading">Capture → compare → toggle</h2>
+          <p class="section-subtitle">
+            Store separate baselines per viewport — a diff at 375px may not appear at 1280px.
+            Toggle breaks one at a time in the playground.
+          </p>
+        </div>
+
+        <div class="visual-workflow-panel" data-testid="workflow-panel">
+          <div class="visual-flow-grid">
+            <article class="visual-flow-card" data-testid="flow-step-1">
+              <span class="visual-flow-step">1</span>
+              <h3>Capture baseline</h3>
+              <p>Open <a href="/visual/baseline.html">baseline.html</a> at each viewport size.</p>
+              <p class="visual-flow-response"><code>page.setViewportSize({ width: 375, height: 812 })</code> then snapshot.</p>
+            </article>
+            <article class="visual-flow-card" data-testid="flow-step-2">
+              <span class="visual-flow-step">2</span>
+              <h3>Compare changed</h3>
+              <p>Run the same capture against <a href="/visual/changed.html">changed.html</a>.</p>
+              <p class="visual-flow-response">Assert comparison fails at each viewport — pixel drift detected.</p>
+            </article>
+            <article class="visual-flow-card" data-testid="flow-step-3">
+              <span class="visual-flow-step">3</span>
+              <h3>Toggle breaks</h3>
+              <p>Enable one break at a time in the <a href="/visual/playground.html">playground</a>.</p>
+              <p class="visual-flow-response">9 global + 3 viewport-scoped breaks on <code>&lt;body&gt;</code>.</p>
+            </article>
+          </div>
+          <div class="visual-chip-grid">
+            <div class="visual-chip" data-testid="chip-baseline"><strong>Baseline</strong><span>/visual/baseline.html</span></div>
+            <div class="visual-chip" data-testid="chip-changed"><strong>Changed</strong><span>/visual/changed.html</span></div>
+            <div class="visual-chip" data-testid="chip-playground"><strong>Playground</strong><span>/visual/playground.html</span></div>
+            <div class="visual-chip" data-testid="chip-dashboard"><strong>Target</strong><span>visual-dashboard</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewports" class="features features--compact" aria-labelledby="viewports-heading" data-testid="visual-viewports-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Responsive layout</p>
+          <h2 id="viewports-heading">Viewports &amp; breakpoints</h2>
+          <p class="section-subtitle">
+            Dashboard layout adapts at three breakpoints. Store separate baselines per size — a diff at 375px may not appear at 1280px.
+          </p>
+        </div>
+
+        <div class="visual-viewport-compare" data-testid="viewport-compare">
+          <article class="visual-vp-panel visual-vp-panel--mobile" data-testid="viewport-compare-mobile">
+            <div class="visual-vp-panel-head">
+              <span class="visual-vp-badge">Mobile</span>
+              <code class="visual-vp-size">375 × 812</code>
+            </div>
+            <div class="visual-vp-mock">
+              <div class="visual-vp-mock-bar"></div>
+              <div class="visual-vp-mock-stat visual-vp-mock-stat--stack"></div>
+              <div class="visual-vp-mock-stat visual-vp-mock-stat--stack"></div>
+              <div class="visual-vp-mock-stat visual-vp-mock-stat--stack"></div>
+            </div>
+            <p class="visual-vp-desc">Single-column stats · stacked cards</p>
+          </article>
+          <span class="visual-vp-vs" aria-hidden="true">↔</span>
+          <article class="visual-vp-panel visual-vp-panel--desktop" data-testid="viewport-compare-desktop">
+            <div class="visual-vp-panel-head">
+              <span class="visual-vp-badge visual-vp-badge--desktop">Desktop</span>
+              <code class="visual-vp-size">1280 × 720</code>
+            </div>
+            <div class="visual-vp-mock visual-vp-mock--wide">
+              <div class="visual-vp-mock-bar"></div>
+              <div class="visual-vp-mock-row">
+                <div class="visual-vp-mock-stat"></div>
+                <div class="visual-vp-mock-stat"></div>
+                <div class="visual-vp-mock-stat"></div>
+              </div>
+              <div class="visual-vp-mock-row">
+                <div class="visual-vp-mock-card"></div>
+                <div class="visual-vp-mock-card"></div>
+              </div>
+            </div>
+            <p class="visual-vp-desc">3-column stats · 2-column card row</p>
+          </article>
+        </div>
+
+        <div class="viewport-catalog">
+          <article class="viewport-card" data-testid="viewport-sm">
+            <div class="viewport-card-head">
+              <h4>Mobile</h4>
+              <code class="viewport-size">375 × 812</code>
+            </div>
+            <p>Single-column stats &amp; cards · stacked actions</p>
+            <code class="diff-testid">breakpoint: sm · max 639px</code>
+          </article>
+          <article class="viewport-card" data-testid="viewport-md">
+            <div class="viewport-card-head">
+              <h4>Tablet</h4>
+              <code class="viewport-size">768 × 1024</code>
+            </div>
+            <p>2-column stat grid · full-width info cards</p>
+            <code class="diff-testid">breakpoint: md · 640–1023px</code>
+          </article>
+          <article class="viewport-card" data-testid="viewport-lg">
+            <div class="viewport-card-head">
+              <h4>Desktop</h4>
+              <code class="viewport-size">1280 × 720</code>
+            </div>
+            <p>3-column stats · 2-column card row · wide chart</p>
+            <code class="diff-testid">breakpoint: lg · min 1024px</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="breaks" class="features features--compact" aria-labelledby="breaks-heading" data-testid="visual-breaks-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Playground toggles</p>
+          <h2 id="breaks-heading">12 intentional visual breaks</h2>
+          <p class="section-subtitle">9 global CSS classes + 3 media-query scoped breaks on <code>&lt;body&gt;</code>.</p>
+        </div>
+        <div class="diff-catalog">
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-header">
+            <h4>Title color &amp; size</h4>
+            <p>Header typography shift</p>
+            <code class="diff-testid">break-header</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-badge">
+            <h4>Hide badge</h4>
+            <p>Live badge removed from header</p>
+            <code class="diff-testid">break-badge</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-button">
+            <h4>Button color &amp; radius</h4>
+            <p>Primary CTA restyled</p>
+            <code class="diff-testid">break-button</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-spacing">
+            <h4>Stat card spacing</h4>
+            <p>Grid gap tightened</p>
+            <code class="diff-testid">break-spacing</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-stat-color">
+            <h4>Stat number color</h4>
+            <p>Metric values turn red</p>
+            <code class="diff-testid">break-stat-color</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-card-shadow">
+            <h4>Card shadow &amp; radius</h4>
+            <p>Elevation and corner radius change</p>
+            <code class="diff-testid">break-card-shadow</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-chart">
+            <h4>Chart bar size &amp; color</h4>
+            <p>Weekly trend bar dimensions</p>
+            <code class="diff-testid">break-chart</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-font">
+            <h4>Card heading size</h4>
+            <p>Info card title typography</p>
+            <code class="diff-testid">break-font</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link" data-testid="break-hide-card">
+            <h4>Hide secondary card</h4>
+            <p>Layout element removed from DOM flow</p>
+            <code class="diff-testid">break-hide-card</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link diff-card--viewport" data-testid="break-mobile-stack">
+            <h4>Mobile stack layout</h4>
+            <p>Forced single column at sm</p>
+            <code class="diff-testid">break-mobile-stack · ≤639px</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link diff-card--viewport" data-testid="break-tablet-hide-stat">
+            <h4>Tablet hide stat</h4>
+            <p>Conversion card hidden at md</p>
+            <code class="diff-testid">break-tablet-hide-stat · 640–1023px</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+          <a href="/visual/playground.html" class="diff-card diff-card--link diff-card--viewport" data-testid="break-desktop-chart">
+            <h4>Desktop chart width</h4>
+            <p>Bar stretches to 95% at lg</p>
+            <code class="diff-testid">break-desktop-chart · ≥1024px</code>
+            <span class="diff-link">Open in playground →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="visual-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Lab routes</p>
+          <h2 id="api-heading">Visual portal pages</h2>
+          <p class="section-subtitle">
+            Static lab pages for screenshot comparison — set viewport before every capture.
+          </p>
+        </div>
+        <div class="visual-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-baseline">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/visual/baseline.html</span>
+            </div>
+            <p>Golden reference dashboard — capture at 375, 768, and 1280 separately.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-changed">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/visual/changed.html</span>
+            </div>
+            <p>Pre-applied diffs — comparison against baseline should fail at each viewport.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-playground">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/visual/playground.html</span>
+            </div>
+            <p>Interactive toggles — 12 breaks with matching <code>data-testid</code> checkboxes.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-dashboard">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">data-testid="visual-dashboard"</span>
+            </div>
+            <p>Element snapshot target on all lab pages — assert layout inside the dashboard shell.</p>
+          </article>
+        </div>
+        <p class="visual-formats-note visual-formats-note--center">
+          Lab UI: <strong><a href="/visual/baseline.html">/visual/baseline.html</a></strong> —
+          viewport bar with Mobile · Tablet · Desktop presets on every page.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="visual-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From viewport baseline to CI gate</h2>
+          <p class="section-subtitle">Capture one golden screenshot per viewport — then assert diffs fail when breaks or breakpoints drift.</p>
+        </div>
+        <div class="visual-journey-steps" data-testid="visual-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/visual/baseline.html">Baseline @ 375</a></h4>
+            <p>Mobile viewport · <code>page.setViewportSize({ width: 375, height: 812 })</code></p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Baseline @ 768 &amp; 1280</h4>
+            <p>Repeat for tablet and desktop — separate snapshot files per size.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/visual/changed.html">Changed</a></h4>
+            <p>Assert comparison fails at each viewport size.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/visual/playground.html">Playground</a></h4>
+            <p>Toggle viewport-scoped breaks one at a time.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-5">
+            <span class="journey-step-num">5</span>
+            <h4>Element snapshot</h4>
+            <p><code>visual-dashboard</code> at fixed viewport — crop to dashboard shell.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-6">
+            <span class="journey-step-num">6</span>
+            <h4>CI matrix</h4>
+            <p>Matrix job: 3 viewports · fail on pixel drift before release.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/visual/baseline.html" class="btn btn-primary btn-lg" data-testid="journey-baseline-btn">Start with baseline →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="snippets-heading" data-testid="visual-snippets-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="snippets-heading">Pixel-perfect per viewport</h2>
+          <p class="section-subtitle">Set viewport before every screenshot — baselines are size-specific, not universal.</p>
+        </div>
+        <div class="visual-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright · 3 viewports</div>
+            <pre>const sizes = [
+  { width: 375, height: 812, name: 'mobile' },
+  { width: 768, height: 1024, name: 'tablet' },
+  { width: 1280, height: 720, name: 'desktop' },
+]
+for (const vp of sizes) {
+  await page.setViewportSize(vp)
+  await page.goto('/visual/baseline.html')
+  await expect(page).toHaveScreenshot(`baseline-${vp.name}.png`)
+}</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-percy">
+            <div class="snippet-card-header">Percy / Cypress</div>
+            <pre>cy.viewport(375, 812)
+cy.visit('/visual/baseline.html')
+cy.get('[data-testid=visual-dashboard]').percySnapshot('mobile')
+
+cy.viewport(1280, 720)
+cy.percySnapshot('desktop')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-breakpoint">
+            <div class="snippet-card-header">Breakpoint-scoped break</div>
+            <pre>await page.setViewportSize({ width: 375, height: 812 })
+await page.goto('/visual/playground.html')
+await page.getByTestId('break-mobile-stack').check()
+await expect(page).toHaveScreenshot('mobile-stack-break.png')</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="visual-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Same DOM, different pixels per viewport</h2>
+          <p>Responsive layout at sm / md / lg — store baselines per size and catch breakpoint regressions before release.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/visual/baseline.html" class="btn btn-primary btn-lg" data-testid="cta-baseline-btn">Baseline</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="visual-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">VIS</span>
+        TestFlow Visual
+      </div>
+      <p class="landing-footer-meta">
+        Viewports: 375 · 768 · 1280 · Breakpoints: sm / md / lg · Snapshot: <code>visual-dashboard</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/visual/baseline.html">Baseline</a>
+        <a href="/visual/playground.html">Playground</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

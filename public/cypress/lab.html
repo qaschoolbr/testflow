@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cypress Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/cypress/css/landing.css" />
+  <link rel="stylesheet" href="/cypress/css/lab.css" />
+</head>
+<body data-page="cypress-lab" class="landing-page cypress-portal cypress-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="cypress-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/cypress/" class="portal-back-link" data-testid="nav-back-cypress" aria-label="Back to Cypress portal">←</a>
+        <a href="/cypress/" class="logo" data-testid="cypress-logo">
+          <span class="logo-mark" aria-hidden="true">CY</span>
+          TestFlow Cypress
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Cypress lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">Command playground</span>
+        <a href="/api/cypress/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="cypress-lab-main">
+    <div class="cypress-lab-toolbar" data-testid="lab-toolbar">
+      <div class="cypress-lab-toolbar-stats">
+        <div class="cypress-stat">
+          <strong data-testid="stat-lessons">13</strong>
+          <span>lessons</span>
+        </div>
+        <span class="cypress-run-status cy-run-status--ready" data-testid="run-status">Ready</span>
+        <span class="cypress-locator-pill" data-testid="locator-pill">
+          Prefer <code>data-testid</code>
+        </span>
+      </div>
+      <div class="cypress-lab-toolbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-testid="reset-btn">Reset sandbox</button>
+        <button type="button" class="btn btn-primary btn-sm" data-testid="run-btn">Run ▶</button>
+      </div>
+    </div>
+
+    <p class="cypress-banner" data-testid="lab-banner" role="status">
+      Browser-based Cypress command simulator — edit code, run against the sandbox, read the command log. Shortcut: <kbd>⌘</kbd>+<kbd>Enter</kbd>
+    </p>
+
+    <div class="cypress-lab-layout">
+      <aside class="cypress-sidebar" aria-label="Cypress lessons">
+        <h3 class="cypress-sidebar-title">Lessons</h3>
+        <nav class="cypress-lesson-nav" data-testid="lesson-nav"></nav>
+      </aside>
+
+      <section class="cypress-editor-panel" aria-label="Cypress command editor">
+        <div class="cypress-lesson-header">
+          <div>
+            <span class="cypress-difficulty-pill" data-testid="lesson-difficulty">beginner</span>
+            <h2 class="cypress-lesson-title" data-testid="lesson-title">Loading…</h2>
+            <p class="cypress-lesson-summary" data-testid="lesson-summary"></p>
+          </div>
+        </div>
+
+        <div class="cypress-editor-window">
+          <div class="cypress-editor-titlebar">
+            <span class="cypress-editor-dot"></span>
+            <span class="cypress-editor-dot"></span>
+            <span class="cypress-editor-dot"></span>
+            <span class="cypress-editor-filename">cypress/e2e/lesson.cy.js</span>
+            <span class="cypress-editor-lang">JavaScript</span>
+          </div>
+          <div class="cypress-editor-body">
+            <textarea class="cypress-code-editor" data-testid="code-editor" spellcheck="false" aria-label="Cypress commands"></textarea>
+            <pre class="cypress-code-preview" aria-hidden="true"><code data-testid="code-preview"></code></pre>
+          </div>
+        </div>
+
+        <div class="cypress-tip-card" data-testid="lesson-tip-card">
+          <strong>Tip</strong>
+          <p data-testid="lesson-tip"></p>
+        </div>
+
+        <div class="cypress-log-panel" data-testid="log-panel">
+          <h4 class="cypress-log-heading">Command log</h4>
+          <div class="cypress-log" data-testid="command-log" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="cypress-sandbox-panel" aria-label="DOM sandbox">
+        <h3 class="cypress-sandbox-heading">DOM sandbox</h3>
+        <div class="cypress-sandbox" data-testid="playground-sandbox">
+          <p class="cy-muted">Select a lesson to load the sandbox.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="cypress-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">CY</span>
+        <span>TestFlow Cypress · Lab</span>
+      </div>
+      <p class="landing-footer-meta">
+        Lessons: <code>/api/cypress/lessons</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/cypress/">Cypress portal</a>
+        <a href="/api/cypress/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/cypress/js/lab.js"></script>
+</body>
+</html>

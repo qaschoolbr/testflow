@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — TestFlow Shop</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/shop/css/shop.css" />
+</head>
+<body data-page="shop-checkout" class="shop-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <header class="shop-header" data-testid="shop-header">
+    <div class="shop-header-inner">
+      <a href="/shop/" class="shop-brand" data-testid="shop-logo">
+        <span class="shop-brand-mark">SH</span>
+        TestFlow Shop
+      </a>
+      <nav class="shop-nav" aria-label="Shop navigation">
+        <a href="/shop/catalog.html" data-testid="nav-catalog">Catalog</a>
+        <a href="/shop/cart.html" class="shop-cart-link" data-testid="nav-cart">
+          Cart
+          <span class="shop-cart-badge" data-testid="cart-badge" hidden>0</span>
+        </a>
+        <a href="/shop/" data-testid="nav-portal">Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shop-main" data-testid="shop-checkout-main">
+    <div class="shop-hero">
+      <h1 data-testid="checkout-title">Checkout</h1>
+      <p data-testid="checkout-lead">Mock payment — no real charges. Use test card <code>4111 1111 1111 1111</code>.</p>
+    </div>
+
+    <div id="checkout-alert" class="shop-alert shop-alert--error" hidden data-testid="checkout-alert" role="alert"></div>
+
+    <div class="shop-layout">
+      <form class="shop-checkout-form" id="checkout-form" data-testid="checkout-form" novalidate>
+        <section class="shop-form-section" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact</h2>
+          <div class="shop-field-grid">
+            <div class="shop-field shop-field--full">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" data-testid="checkout-email" aria-describedby="email-error" />
+              <span class="shop-field-error" id="email-error" data-testid="checkout-email-error" hidden></span>
+            </div>
+            <div class="shop-field shop-field--full">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" data-testid="checkout-full-name" aria-describedby="fullName-error" />
+              <span class="shop-field-error" id="fullName-error" data-testid="checkout-full-name-error" hidden></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="shop-form-section" aria-labelledby="shipping-heading">
+          <h2 id="shipping-heading">Shipping address</h2>
+          <div class="shop-field-grid">
+            <div class="shop-field shop-field--full">
+              <label for="addressLine1">Address line 1</label>
+              <input type="text" id="addressLine1" name="addressLine1" autocomplete="address-line1" data-testid="checkout-address1" aria-describedby="addressLine1-error" />
+              <span class="shop-field-error" id="addressLine1-error" data-testid="checkout-address1-error" hidden></span>
+            </div>
+            <div class="shop-field shop-field--full">
+              <label for="addressLine2">Address line 2 (optional)</label>
+              <input type="text" id="addressLine2" name="addressLine2" autocomplete="address-line2" data-testid="checkout-address2" />
+            </div>
+            <div class="shop-field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" autocomplete="address-level2" data-testid="checkout-city" aria-describedby="city-error" />
+              <span class="shop-field-error" id="city-error" data-testid="checkout-city-error" hidden></span>
+            </div>
+            <div class="shop-field">
+              <label for="state">State / Province</label>
+              <input type="text" id="state" name="state" autocomplete="address-level1" data-testid="checkout-state" />
+            </div>
+            <div class="shop-field">
+              <label for="postalCode">Postal code</label>
+              <input type="text" id="postalCode" name="postalCode" autocomplete="postal-code" data-testid="checkout-postal" aria-describedby="postalCode-error" />
+              <span class="shop-field-error" id="postalCode-error" data-testid="checkout-postal-error" hidden></span>
+            </div>
+            <div class="shop-field">
+              <label for="country">Country</label>
+              <select id="country" name="country" data-testid="checkout-country">
+                <option value="US">United States</option>
+                <option value="BR">Brazil</option>
+                <option value="CA">Canada</option>
+                <option value="GB">United Kingdom</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="shop-form-section" aria-labelledby="payment-heading">
+          <h2 id="payment-heading">Payment</h2>
+          <div class="shop-payment-options" role="radiogroup" aria-label="Payment method">
+            <label class="shop-payment-option">
+              <input type="radio" name="paymentMethod" value="card" checked data-testid="payment-card" />
+              Credit card
+            </label>
+            <label class="shop-payment-option">
+              <input type="radio" name="paymentMethod" value="paypal" data-testid="payment-paypal" />
+              PayPal (mock)
+            </label>
+          </div>
+          <div class="shop-field-grid shop-card-fields" id="card-fields" data-testid="card-fields">
+            <div class="shop-field shop-field--full">
+              <label for="cardNumber">Card number</label>
+              <input type="text" id="cardNumber" inputmode="numeric" placeholder="4111 1111 1111 1111" data-testid="checkout-card-number" aria-describedby="cardNumber-error" />
+              <span class="shop-field-error" id="cardNumber-error" data-testid="checkout-card-number-error" hidden></span>
+            </div>
+            <div class="shop-field">
+              <label for="cardExpiry">Expiry (MM/YY)</label>
+              <input type="text" id="cardExpiry" placeholder="12/28" data-testid="checkout-card-expiry" aria-describedby="cardExpiry-error" />
+              <span class="shop-field-error" id="cardExpiry-error" data-testid="checkout-card-expiry-error" hidden></span>
+            </div>
+            <div class="shop-field">
+              <label for="cardCvv">CVV</label>
+              <input type="text" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="123" data-testid="checkout-card-cvv" aria-describedby="cardCvv-error" />
+              <span class="shop-field-error" id="cardCvv-error" data-testid="checkout-card-cvv-error" hidden></span>
+            </div>
+          </div>
+        </section>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="place-order-btn" data-testid="place-order-btn">Place order</button>
+      </form>
+
+      <aside class="shop-summary" id="checkout-summary" data-testid="checkout-summary" aria-live="polite">
+        <p class="shop-loading">Loading summary…</p>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="/shop/js/checkout.js"></script>
+</body>
+</html>

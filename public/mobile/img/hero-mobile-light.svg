@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="TestFlow Mobile PWA with bottom tab bar and touch gestures">
+  <defs>
+    <linearGradient id="mob-bg-l" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fed7aa" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fffbeb" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="mob-frame-l" x1="168" y1="40" x2="312" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ea580c"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#mob-bg-l)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#ffffff" stroke="#f97316" stroke-width="1.5"/>
+  <text x="44" y="52" fill="#c2410c" font-family="ui-monospace,monospace" font-size="11">TestFlow Mobile &#183; PWA &#183; /mobile/home.html</text>
+  <rect x="168" y="68" width="144" height="248" rx="22" fill="#f8fafc" stroke="url(#mob-frame-l)" stroke-width="2.5"/>
+  <rect x="208" y="82" width="64" height="6" rx="3" fill="#cbd5e1"/>
+  <rect x="180" y="96" width="120" height="176" rx="12" fill="#ffffff"/>
+  <text x="192" y="112" fill="#64748b" font-family="system-ui,sans-serif" font-size="8">9:41</text>
+  <text x="284" y="112" text-anchor="end" fill="#64748b" font-family="system-ui,sans-serif" font-size="8">&#9679;&#9679;&#9679;</text>
+  <rect x="188" y="122" width="104" height="28" rx="6" fill="#fff7ed" stroke="#f97316"/>
+  <text x="198" y="140" fill="#c2410c" font-family="system-ui,sans-serif" font-size="8" font-weight="600">Home</text>
+  <rect x="188" y="156" width="104" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="198" y="174" fill="#64748b" font-family="system-ui,sans-serif" font-size="8">Feed &#183; pull refresh</text>
+  <rect x="188" y="190" width="104" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="198" y="208" fill="#64748b" font-family="system-ui,sans-serif" font-size="8">Gestures &#183; swipe</text>
+  <rect x="180" y="248" width="120" height="24" rx="0" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="192" y="264" fill="#ea580c" font-family="system-ui,sans-serif" font-size="7" font-weight="700">Home</text>
+  <text x="222" y="264" fill="#64748b" font-family="system-ui,sans-serif" font-size="7">Feed</text>
+  <text x="248" y="264" fill="#64748b" font-family="system-ui,sans-serif" font-size="7">Gest.</text>
+  <text x="276" y="264" fill="#64748b" font-family="system-ui,sans-serif" font-size="7">Prof.</text>
+  <rect x="44" y="88" width="108" height="72" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="60" y="112" fill="#c2410c" font-family="ui-monospace,monospace" font-size="9" font-weight="700">Appium</text>
+  <text x="60" y="130" fill="#9a3412" font-family="ui-monospace,monospace" font-size="8">Chrome / Safari</text>
+  <text x="60" y="146" fill="#9a3412" font-family="ui-monospace,monospace" font-size="8">real touch events</text>
+  <rect x="328" y="88" width="108" height="72" rx="8" fill="#fefce8" stroke="#ca8a04"/>
+  <text x="344" y="112" fill="#a16207" font-family="ui-monospace,monospace" font-size="9" font-weight="700">Playwright</text>
+  <text x="344" y="130" fill="#854d0e" font-family="ui-monospace,monospace" font-size="8">iPhone 13 profile</text>
+  <text x="344" y="146" fill="#854d0e" font-family="ui-monospace,monospace" font-size="8">hasTouch: true</text>
+  <rect x="88" y="308" width="304" height="28" rx="6" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="104" y="326" fill="#15803d" font-family="ui-monospace,monospace" font-size="9">&#10003; sandbox-mobile-auth &#183; aria-label + data-testid</text>
+</svg>

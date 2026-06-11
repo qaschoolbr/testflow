@@ -1,0 +1,651 @@
+.pytest-lab-main {
+  padding-block: 2.5rem;
+}
+
+.pytest-lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.pytest-lab-toolbar-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.pytest-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.pytest-stat strong {
+  font-size: 0.95rem;
+  color: #5ec4ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pytest-run-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.py-run-status--ready {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--muted);
+}
+
+.py-run-status--pass {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.py-run-status--fail {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.pytest-locator-pill {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.pytest-locator-pill code {
+  color: #5ec4ff;
+}
+
+.pytest-banner {
+  margin: 0 0 1rem;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: rgba(5, 133, 76, 0.08);
+  border: 1px solid rgba(105, 211, 167, 0.2);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.pytest-banner kbd {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+
+.pytest-banner--error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.py-nav-error {
+  margin: 0;
+  padding: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #fca5a5;
+}
+
+.pytest-lab-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .pytest-lab-layout {
+    grid-template-columns: 200px 1fr;
+  }
+  .pytest-sandbox-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .pytest-lab-layout { grid-template-columns: 1fr; }
+}
+
+.pytest-sidebar {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  max-height: calc(100vh - 12rem);
+  overflow-y: auto;
+}
+
+.pytest-sidebar-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.py-nav-group {
+  margin-bottom: 1rem;
+}
+
+.py-nav-group-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.py-lesson-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.25rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.py-lesson-btn:hover {
+  background: rgba(0, 159, 227, 0.08);
+}
+
+.py-lesson-btn.is-active {
+  background: rgba(0, 159, 227, 0.15);
+  border-left: 2px solid #5ec4ff;
+}
+
+.py-lesson-btn strong {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.py-lesson-btn span {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.pytest-editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pytest-lesson-header {
+  padding: 0.5rem 0;
+}
+
+.pytest-difficulty-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(0, 159, 227, 0.12);
+  color: #5ec4ff;
+  margin-bottom: 0.35rem;
+}
+
+.pytest-lesson-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.pytest-lesson-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.pytest-editor-window {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0d1117;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  max-height: 68vh;
+}
+
+.pytest-editor-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+}
+
+.pytest-editor-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #484f58;
+}
+
+.pytest-editor-dot:nth-child(1) { background: #ff5f57; }
+.pytest-editor-dot:nth-child(2) { background: #febc2e; }
+.pytest-editor-dot:nth-child(3) { background: #28c840; }
+
+.pytest-editor-filename {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
+  color: #8b949e;
+  font-family: ui-monospace, monospace;
+}
+
+.pytest-editor-lang {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: #484f58;
+}
+
+.pytest-editor-body {
+  display: grid;
+  grid-template: 1fr / 1fr;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #0d1117;
+}
+
+.pytest-code-editor,
+.pytest-code-preview {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  border: none;
+}
+
+.pytest-code-editor {
+  resize: none;
+  overflow: auto;
+  background: transparent;
+  color: transparent;
+  caret-color: #5ec4ff;
+  z-index: 2;
+  align-self: stretch;
+  max-width: none;
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
+.pytest-code-preview {
+  overflow: visible;
+  pointer-events: none;
+  color: #e6edf3;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pytest-code-preview code {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hl-comment { color: #8b949e; }
+.hl-str { color: #a5d6ff; }
+.hl-py { color: #5ec4ff; font-weight: 600; }
+.hl-chain { color: #d2a8ff; }
+
+[data-theme="light"] .pytest-editor-window {
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 159, 227, 0.08);
+}
+
+[data-theme="light"] .pytest-editor-titlebar {
+  background: rgba(0, 159, 227, 0.08);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .pytest-editor-filename {
+  color: #006699;
+}
+
+[data-theme="light"] .pytest-editor-lang {
+  color: var(--muted);
+}
+
+[data-theme="light"] .pytest-editor-body {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .pytest-code-editor {
+  background: transparent;
+  color: transparent;
+  caret-color: #0077b3;
+}
+
+[data-theme="light"] .pytest-code-preview {
+  color: #0c4a6e;
+}
+
+[data-theme="light"] .hl-comment { color: #64748b; }
+[data-theme="light"] .hl-str { color: #0369a1; }
+[data-theme="light"] .hl-py { color: #0077b3; }
+[data-theme="light"] .hl-chain { color: #7c3aed; }
+
+[data-theme="light"] .pytest-stat strong {
+  color: #006699;
+}
+
+[data-theme="light"] .pytest-locator-pill code {
+  color: #0077b3;
+}
+
+[data-theme="light"] .py-run-status--pass {
+  color: #15803d;
+}
+
+[data-theme="light"] .py-log-row--pass .py-log-text {
+  color: #15803d;
+}
+
+[data-theme="light"] .py-method-get {
+  background: rgba(0, 119, 179, 0.14);
+  color: #006699;
+}
+
+[data-theme="light"] .py-endpoint,
+[data-theme="light"] .py-flow,
+[data-theme="light"] .py-sandbox-dl dd {
+  color: #0077b3;
+}
+
+[data-theme="light"] .py-response-panel {
+  background: #f8fafc;
+  color: #0c4a6e;
+}
+
+.pytest-tip-card {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(5, 133, 76, 0.06);
+  border: 1px solid rgba(105, 211, 167, 0.15);
+  font-size: 0.78rem;
+}
+
+.pytest-tip-card strong {
+  color: #5ec4ff;
+  margin-right: 0.35rem;
+}
+
+.pytest-tip-card p {
+  display: inline;
+  margin: 0;
+  color: var(--muted);
+}
+
+.pytest-log-panel {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.pytest-log-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.pytest-log {
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+}
+
+.py-log-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.py-log-row--pass .py-log-text { color: #86efac; }
+.py-log-row--fail .py-log-text { color: #fca5a5; }
+.py-log-row--info .py-log-text { color: var(--muted); }
+
+.py-log-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  text-align: center;
+}
+
+.pytest-sandbox-panel {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-height: 400px;
+}
+
+.pytest-sandbox-heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.pytest-sandbox {
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px dashed rgba(105, 211, 167, 0.25);
+  min-height: 320px;
+}
+
+.py-sandbox-card {
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.py-sandbox-card h3,
+.py-sandbox-card h4 {
+  margin: 0 0 0.5rem;
+}
+
+.py-sandbox-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.py-sandbox-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.py-sandbox-form input {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+}
+
+.py-sandbox-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.py-alert {
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+  font-size: 0.85rem;
+}
+
+.py-muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.py-user-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.py-nav-demo code {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+}
+
+.py-highlight {
+  outline: 2px solid #5ec4ff;
+  outline-offset: 2px;
+  transition: outline 0.3s;
+}
+
+.py-dashboard {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.pytest-sandbox .hidden {
+  display: none !important;
+}
+
+.py-sandbox-card {
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.py-sandbox-card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.py-muted {
+  margin: 0.35rem 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.py-method-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-right: 0.35rem;
+  letter-spacing: 0.04em;
+}
+
+.py-method-get { background: rgba(56, 189, 248, 0.2); color: #99dfff; }
+.py-method-post { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+.py-method-put { background: rgba(251, 191, 36, 0.2); color: #fcd34d; }
+.py-method-delete { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+.py-endpoint {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: #5ec4ff;
+  margin: 0.25rem 0;
+}
+
+.py-arrow {
+  display: inline-block;
+  margin: 0 0.35rem;
+  color: var(--muted);
+}
+
+.py-sandbox-dl {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+}
+
+.py-sandbox-dl dt {
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+.py-sandbox-dl dd {
+  margin: 0 0 0.35rem;
+  color: #99dfff;
+  font-family: ui-monospace, monospace;
+}
+
+.py-flow {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5ec4ff;
+  margin: 0 0 0.5rem;
+}
+
+.py-response-panel {
+  margin-top: 0.75rem;
+  padding: 0.65rem;
+  border-radius: 6px;
+  background: #050d14;
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.py-response-status {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.py-response-status--ok { color: #86efac; }
+.py-response-status--err { color: #fca5a5; }
+
+.hl-def { color: #c084fc; }
+.hl-client { color: #5ec4ff; }
+.hl-assert { color: #fcd34d; }
+.hl-decorator { color: #f472b6; }

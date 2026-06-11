@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow Playwright — E2E Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/playwright/css/landing.css" />
+</head>
+<body data-page="playwright-landing" class="landing-page playwright-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="playwright-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/playwright/" class="logo" data-testid="playwright-logo">
+          <span class="logo-mark" aria-hidden="true">PW</span>
+          TestFlow Playwright
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Playwright navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#lessons" data-testid="nav-lessons">Lessons</a>
+        <a href="#selectors" data-testid="nav-selectors">Selectors</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="/playwright/lab.html" class="btn btn-primary landing-nav-cta" data-testid="nav-lab">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="playwright-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="playwright-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Playwright training portal · <code>/playwright/</code>
+          </p>
+          <h1>Learn Playwright E2E testing,<br /><span class="hero-gradient-text">locator by locator</span></h1>
+          <p class="hero-lead">
+            Interactive playground with 13 guided lessons — practice <code>page.getByTestId</code>, <code>.fill()</code>,
+            <code>expect().toBeVisible()</code>, <code>page.route()</code>, and more against a live DOM sandbox.
+            Then point your real Playwright project at this sandbox.
+          </p>
+          <div class="hero-actions">
+            <a href="/playwright/lab.html" class="btn btn-primary btn-lg" data-testid="hero-lab-btn">Open command playground</a>
+            <a href="/pyramid/" class="btn btn-secondary btn-lg" data-testid="hero-pyramid-btn">Explore test pyramid</a>
+          </div>
+          <div class="hero-credentials" data-testid="playwright-credentials">
+            <span class="hero-credentials-label">Real E2E target</span>
+            <code>baseUrl: http://localhost:5050</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="playwright-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/playwright/img/hero-playwright.svg"
+              data-hero-dark="/playwright/img/hero-playwright.svg"
+              data-hero-light="/playwright/img/hero-playwright-light.svg"
+              alt="Illustration of Playwright commands interacting with a DOM sandbox"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--pw-1" data-testid="playwright-hero-badge-lessons">13 lessons</div>
+            <div class="hero-preview-badge hero-preview-badge--pw-2" data-testid="playwright-hero-badge-playground">Interactive</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow Playwright highlights" data-testid="playwright-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-lessons"><strong>13</strong><span>Guided lessons</span></div>
+        <div class="stat-item" data-testid="stat-categories"><strong>6</strong><span>Command categories</span></div>
+        <div class="stat-item" data-testid="stat-retry"><strong>Auto-retry</strong><span>Built-in assertions</span></div>
+        <div class="stat-item" data-testid="stat-testid"><strong>data-testid</strong><span>Stable selectors</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="playwright-ecosystem-heading" data-testid="playwright-ecosystem-section">
+      <div class="section-inner">
+        <p id="playwright-ecosystem-heading" class="section-eyebrow">Practice Playwright with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-component">Component testing</span>
+          <span class="framework-badge" data-testid="fw-cucumber">playwright-bdd</span>
+          <span class="framework-badge" data-testid="fw-testing-library">@testing-library</span>
+          <span class="framework-badge" data-testid="fw-axe">axe-playwright</span>
+          <span class="framework-badge" data-testid="fw-visual">Visual comparisons</span>
+          <span class="framework-badge" data-testid="fw-github">GitHub Actions</span>
+        </div>
+        <p class="playwright-formats-note">
+          Lessons served via <code>GET /api/playwright/lessons</code> — practice in the
+          <a href="/playwright/lab.html">playground</a>, then run against <a href="/web/">TestFlow Web</a> or any sandbox portal.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features playwright-pages-map" aria-labelledby="pages-heading" data-testid="playwright-pages-section">
+      <div class="section-inner playwright-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow Playwright</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/playwright/</code> —
+            lessons and metadata via <code>/api/playwright/*</code>.
+          </p>
+        </div>
+
+        <div class="playwright-pages-row" data-testid="playwright-pages-row">
+          <a href="/playwright/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="playwright-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>Playwright home</h3>
+            <p>Command workflow, lesson catalog, selector strategy, API reference, and training path.</p>
+            <code class="page-path">/playwright/</code>
+          </a>
+          <a href="/playwright/lab.html" class="feature-card feature-card--link" data-testid="page-lab">
+            <span class="playwright-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">▶</div>
+            <h3>Command playground</h3>
+            <p>Edit Playwright code, run against a DOM sandbox, read the command log — 13 interactive lessons.</p>
+            <code class="page-path">/playwright/lab.html</code>
+          </a>
+          <a href="/pyramid/" class="feature-card feature-card--link" data-testid="page-pyramid">
+            <span class="playwright-page-tag" data-testid="pages-group-pyramid">Guide</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">△</div>
+            <h3>Test pyramid</h3>
+            <p>Framework-agnostic guide — click each layer to learn unit, component, integration, and E2E testing.</p>
+            <code class="page-path">/pyramid/</code>
+          </a>
+        </div>
+
+        <p class="pages-note playwright-pages-note" data-testid="pages-note">
+          Deep-link a lesson: <code>/playwright/lab.html?lesson=get-by-testid</code> — pair with
+          <a href="/cypress/">Cypress portal</a> to compare APIs and
+          <a href="/stability/lab.html">Flaky UI lab</a> for retry strategies and
+          <a href="/contracts/">Contracts portal</a> for API stubbing patterns.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="playwright-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Arrange → Act → Assert</h2>
+          <p class="section-subtitle">
+            Every Playwright test follows the same rhythm — navigate, interact, assert with auto-waiting locators.
+          </p>
+        </div>
+
+        <div class="playwright-workflow-panel" data-testid="workflow-panel">
+          <div class="playwright-flow-steps" data-testid="workflow-steps">
+            <article class="playwright-flow-step" data-testid="flow-arrange">
+              <span class="step-num">1</span>
+              <h4>Arrange</h4>
+              <p>Set up with <code>page.goto()</code>, <code>page.route()</code>, and test fixtures.</p>
+            </article>
+            <article class="playwright-flow-step" data-testid="flow-act">
+              <span class="step-num">2</span>
+              <h4>Act</h4>
+              <p>Simulate users — <code>getByTestId()</code>, <code>.fill()</code>, <code>.click()</code>.</p>
+            </article>
+            <article class="playwright-flow-step" data-testid="flow-assert">
+              <span class="step-num">3</span>
+              <h4>Assert</h4>
+              <p>Verify with <code>expect(locator).toBeVisible()</code> and web-first matchers.</p>
+            </article>
+          </div>
+          <div class="chip-grid">
+            <div class="chip" data-testid="chip-visit"><strong>Goto</strong><span>page.goto('/web/')</span></div>
+            <div class="chip" data-testid="chip-get"><strong>Locator</strong><span>page.getByTestId('…')</span></div>
+            <div class="chip" data-testid="chip-should"><strong>Expect</strong><span>expect(...).toBeVisible()</span></div>
+            <div class="chip" data-testid="chip-intercept"><strong>Route</strong><span>page.route('**/api/*')</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons" class="features features--compact" aria-labelledby="lessons-heading" data-testid="playwright-lessons-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Playground catalog</p>
+          <h2 id="lessons-heading">Interactive lessons by category</h2>
+          <p class="section-subtitle">
+            13 lessons across 6 categories — each loads a DOM sandbox in the
+            <a href="/playwright/lab.html">playground</a>.
+          </p>
+        </div>
+
+        <div class="lesson-grid" data-testid="lesson-grid">
+          <article class="lesson-card" data-testid="lesson-cat-queries">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Locators</span>
+                <span class="lesson-difficulty">3 lessons</span>
+              </div>
+              <h3>Find elements reliably</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-get-selector">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">QRY</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.getByTestId('welcome-title')</code>
+                  <span class="lesson-cmd-desc">Query by stable data-testid selector</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-contains-text">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">QRY</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.getByText('Save changes')</code>
+                  <span class="lesson-cmd-desc">Locate elements by visible text</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-eq-first">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">QRY</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.getByTestId('list-item').nth(1)</code>
+                  <span class="lesson-cmd-desc">Filter lists with .nth()</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/playwright/lab.html?lesson=get-by-testid" class="lesson-play-link" data-testid="queries-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-actions">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Actions</span>
+                <span class="lesson-difficulty">3 lessons</span>
+              </div>
+              <h3>Simulate user interactions</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-type-input">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">ACT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.getByTestId('email-input').fill('…')</code>
+                  <span class="lesson-cmd-desc">Fill inputs and textareas</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-click-button">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">ACT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.getByTestId('action-btn').click()</code>
+                  <span class="lesson-cmd-desc">Trigger click with auto-wait</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-checkbox">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">ACT</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.getByTestId('terms-checkbox').check()</code>
+                  <span class="lesson-cmd-desc">Toggle checkboxes and radios</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/playwright/lab.html?lesson=fill-input" class="lesson-play-link" data-testid="actions-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-assertions">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Assertions</span>
+                <span class="lesson-difficulty">3 lessons</span>
+              </div>
+              <h3>Verify expected outcomes</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-should-visible">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">expect(...).toBeVisible()</code>
+                  <span class="lesson-cmd-desc">Assert visibility with auto-retry</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-should-text">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">expect(...).toHaveText('Carol SDET')</code>
+                  <span class="lesson-cmd-desc">Exact and partial text assertions</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-should-value">
+                <span class="lesson-cmd-tag lesson-cmd-tag--assert">ASN</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">expect(...).toHaveValue('playwright')</code>
+                  <span class="lesson-cmd-desc">Assert input values after typing</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/playwright/lab.html?lesson=expect-visible" class="lesson-play-link" data-testid="assertions-play-link">Open in playground →</a>
+            </footer>
+          </article>
+
+          <article class="lesson-card" data-testid="lesson-cat-advanced">
+            <div class="lesson-card-top">
+              <div class="lesson-card-head">
+                <span class="lesson-category">Network &amp; Advanced</span>
+                <span class="lesson-difficulty lesson-difficulty--advanced">4 lessons</span>
+              </div>
+              <h3>Navigation, stubs, and flows</h3>
+            </div>
+            <ul class="lesson-command-list">
+              <li class="lesson-command" data-testid="lesson-visit-url">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">NAV</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.goto('/widgets/')</code>
+                  <span class="lesson-cmd-desc">Navigate and assert URL with page.url()</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-intercept-api">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">NET</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.route('**/api/users', …)</code>
+                  <span class="lesson-cmd-desc">Stub HTTP before triggering requests</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-within-scope">
+                <span class="lesson-cmd-tag lesson-cmd-tag--query">SCP</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">page.getByTestId('[data-testid=user-card]').within(() =&gt; { … })</code>
+                  <span class="lesson-cmd-desc">Scope queries to a parent element</span>
+                </div>
+              </li>
+              <li class="lesson-command" data-testid="lesson-login-flow">
+                <span class="lesson-cmd-tag lesson-cmd-tag--action">FLW</span>
+                <div class="lesson-command-body">
+                  <code class="lesson-cmd-code">fill → click → expect.toContainText('Welcome')</code>
+                  <span class="lesson-cmd-desc">Full login mini scenario</span>
+                </div>
+              </li>
+            </ul>
+            <footer class="lesson-card-footer">
+              <span class="lesson-status">Ready to practice</span>
+              <a href="/playwright/lab.html?lesson=route-mock" class="lesson-play-link" data-testid="advanced-play-link">Open in playground →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="selectors" class="features features--compact" aria-labelledby="selectors-heading" data-testid="playwright-selectors-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Selector strategy</p>
+          <h2 id="selectors-heading">Brittle vs stable locators</h2>
+          <p class="section-subtitle">
+            Prefer <code>data-testid</code> and accessible roles — avoid CSS depth and class names that change with every refactor.
+          </p>
+        </div>
+
+        <div class="playwright-schema-compare" data-testid="selector-compare">
+          <article class="schema-card schema-card--bad" data-testid="selector-bad">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--bad">Avoid</span>
+              <span class="schema-label">Brittle CSS</span>
+            </div>
+            <pre>page.locator('.btn-primary.submit-form')
+page.locator('#root > div > form > button')
+page.locator('div:nth-child(3) > span')</pre>
+          </article>
+          <span class="schema-vs" aria-hidden="true">vs</span>
+          <article class="schema-card schema-card--good" data-testid="selector-good">
+            <div class="schema-card-head">
+              <span class="schema-badge schema-badge--good">Prefer</span>
+              <span class="schema-label">Stable locators</span>
+            </div>
+            <pre>page.getByTestId('login-submit')
+page.getByRole('button', { name: /sign in/i })
+page.getByText('Settings')</pre>
+          </article>
+        </div>
+
+        <div class="command-grid" data-testid="command-grid">
+          <span class="command-chip" data-testid="cmd-visit">page.goto(url)</span>
+          <span class="command-chip" data-testid="cmd-get">page.getByTestId(id)</span>
+          <span class="command-chip" data-testid="cmd-contains">page.getByText(text)</span>
+          <span class="command-chip" data-testid="cmd-type">locator.fill(text)</span>
+          <span class="command-chip" data-testid="cmd-click">locator.click()</span>
+          <span class="command-chip" data-testid="cmd-check">locator.check()</span>
+          <span class="command-chip" data-testid="cmd-should">expect().toBeVisible()</span>
+          <span class="command-chip" data-testid="cmd-intercept">page.route(pattern)</span>
+          <span class="command-chip" data-testid="cmd-wait">page.waitForResponse()</span>
+          <span class="command-chip" data-testid="cmd-role">page.getByRole(role)</span>
+          <span class="command-chip" data-testid="cmd-nth">locator.nth(index)</span>
+        </div>
+
+        <p class="selector-note" data-testid="selector-note">
+          All sandbox portals in this hub expose <code>data-testid</code> attributes —
+          practice on <a href="/widgets/">Widget catalog</a> or
+          <a href="/web/">TestFlow Web</a> with real Playwright specs.
+        </p>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="playwright-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">Playwright portal endpoints</h2>
+          <p class="section-subtitle">
+            All routes live under <code>/api/playwright</code>. Try them in the
+            <a href="/playwright/lab.html">playground</a> or fetch from your test suite.
+          </p>
+        </div>
+        <div class="playwright-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/playwright/meta</span>
+            </div>
+            <p>Portal metadata — categories, lesson list, command index, and lab URL.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lessons">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/playwright/lessons</span>
+            </div>
+            <p>All lessons with code samples and sandbox HTML for the playground.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lesson-id">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/playwright/lessons/:id</span>
+            </div>
+            <p>Single lesson — e.g. <code>get-by-testid</code>, <code>login-flow</code>.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-lab">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/playwright/lab.html</span>
+            </div>
+            <p>Interactive playground — edit, run, and deep-link with <code>?lesson=</code>.</p>
+          </article>
+        </div>
+        <p class="playwright-formats-note playwright-formats-note--center">
+          Interactive UI: <strong><a href="/playwright/lab.html">/playwright/lab.html</a></strong> —
+          run commands against a live DOM sandbox without installing Playwright in the browser.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="playwright-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">Suggested learning flow</h2>
+          <p class="section-subtitle">Run each step in the playground or wire into your real Playwright project.</p>
+        </div>
+        <div class="playwright-journey-steps" data-testid="playwright-journey-steps">
+          <article class="journey-step" data-testid="journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/playwright/lab.html?lesson=get-by-testid">Locator basics</a></h4>
+            <p>Start with <code>page.getByTestId</code> and <code>page.getByText</code> — run steps and read the log.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-2">
+            <span class="journey-step-num">2</span>
+            <h4>Actions &amp; assertions</h4>
+            <p>Practice <code>.fill()</code>, <code>.check()</code>, and <code>expect().toBeVisible()</code>.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-3">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/playwright/lab.html?lesson=route-mock">Network mocks</a></h4>
+            <p>Stub HTTP with <code>page.route()</code> before the action that triggers the request.</p>
+          </article>
+          <article class="journey-step" data-testid="journey-4">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/web/">Real E2E on TestFlow Web</a></h4>
+            <p>Point <code>baseUrl</code> at <code>localhost:5050</code> — then wire CI from the <a href="/cicd/">CI/CD portal</a>.</p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/playwright/lab.html" class="btn btn-primary btn-lg" data-testid="journey-lab-btn">Open command playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="automation" class="features features--compact" aria-labelledby="automation-heading" data-testid="playwright-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Run against this sandbox</h2>
+          <p class="section-subtitle">Copy these patterns into your Playwright project — set <code>baseUrl</code> to this hub.</p>
+        </div>
+        <div class="playwright-snippet-grid">
+          <article class="snippet-card" data-testid="snippet-config">
+            <div class="snippet-card-header">playwright.config.ts</div>
+            <pre>import { defineConfig } from '@playwright/test'
+
+export default defineConfig({
+  use: { baseURL: 'http://localhost:5050' },
+  testDir: './tests',
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-login">
+            <div class="snippet-card-header">Login spec — TestFlow Web</div>
+            <pre>import { test, expect } from '@playwright/test'
+
+test('authenticates demo user', async ({ page }) => {
+  await page.goto('/web/')
+  await page.getByTestId('login-email').fill('demo@automation.io')
+  await page.getByTestId('login-password').fill('Demo123!')
+  await page.getByTestId('login-submit').click()
+  await expect(page).toHaveURL(/\\/dashboard/)
+})</pre>
+          </article>
+          <article class="snippet-card" data-testid="snippet-fixture">
+            <div class="snippet-card-header">Auth fixture</div>
+            <pre>// tests/fixtures.ts
+export const test = base.extend({
+  loggedInPage: async ({ page }, use) => {
+    await page.goto('/web/')
+    await page.getByTestId('login-email').fill('demo@automation.io')
+    await page.getByTestId('login-password').fill('Demo123!')
+    await page.getByTestId('login-submit').click()
+    await use(page)
+  },
+})</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="playwright-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to practice Playwright commands?</h2>
+          <p>
+            13 interactive lessons with a live DOM sandbox — then point your Playwright project at
+            <code>http://localhost:5050</code> and run against <a href="/web/">TestFlow Web</a>.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/playwright/lab.html" class="btn btn-primary btn-lg" data-testid="cta-lab-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="playwright-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">PW</span>
+        TestFlow Playwright
+      </div>
+      <p class="landing-footer-meta">
+        Lessons: <code>GET /api/playwright/lessons</code> · Lab: <code>/playwright/lab.html</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/playwright/lab.html">Command playground</a>
+        <a href="/api/playwright/meta">API meta JSON</a>
+        <a href="https://playwright.dev/docs/intro" rel="noopener noreferrer">Playwright docs</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

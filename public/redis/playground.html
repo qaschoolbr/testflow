@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redis Playground — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/redis/css/landing.css" />
+  <link rel="stylesheet" href="/redis/css/redis.css" />
+</head>
+<body data-page="redis-playground" class="landing-page redis-portal redis-lab-page redis-playground-shell">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="redis-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/redis/" class="portal-back-link" data-testid="nav-back-redis" aria-label="Back to Redis portal">←</a>
+        <a href="/redis/" class="logo" data-testid="redis-logo">
+          <span class="logo-mark" aria-hidden="true">RD</span>
+          TestFlow Redis
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow Redis lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-playground-current">Playground</span>
+        <a href="/api/redis/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="redis-lab-main">
+    <div class="redis-auth-bar" data-testid="meta-bar">Loading…</div>
+    <div class="redis-auth-bar redis-auth-bar--token">
+      Auth token: <code data-testid="auth-token">(not authenticated — run AUTH first)</code>
+    </div>
+
+    <div class="redis-body">
+      <aside class="redis-sidebar" data-testid="redis-sidebar">
+        <h3 class="redis-sidebar-heading">Presets</h3>
+        <div data-testid="preset-list"></div>
+        <hr class="redis-sidebar-divider" />
+        <label>
+          Command
+          <select data-testid="command-select" aria-label="Redis command">
+            <option>AUTH</option><option>PING</option><option>GET</option><option>SET</option><option>DEL</option>
+            <option>HGETALL</option><option>LPUSH</option><option>LRANGE</option><option>SADD</option>
+            <option>SMEMBERS</option><option>KEYS</option><option>DBSIZE</option><option>INCR</option><option>FLUSHDB</option>
+          </select>
+        </label>
+        <label>
+          Args (JSON array)
+          <input data-testid="args-input" value='["sandbox-redis-demo"]' aria-label="Command arguments JSON" />
+        </label>
+        <button type="button" class="btn btn-primary" data-testid="run-btn">Run command</button>
+        <button type="button" class="btn btn-secondary" data-testid="reset-btn">Reset seed</button>
+        <span class="redis-query-status" data-testid="query-status">Ready</span>
+      </aside>
+      <section class="redis-panel" data-testid="redis-result-panel">
+        <div class="redis-panel-header">Result</div>
+        <pre class="redis-output" data-testid="result-output">Run a command.</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="landing-footer" data-testid="redis-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">RD</span>
+        <span>TestFlow Redis · Playground</span>
+      </div>
+      <p class="landing-footer-meta">
+        AUTH: <code>sandbox-redis-demo</code> · Run: <code>POST /api/redis/run</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/redis/">Redis portal</a>
+        <a href="/api/redis/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/redis/js/playground.js"></script>
+</body>
+</html>

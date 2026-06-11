@@ -1,0 +1,525 @@
+.cypress-lab-main {
+  padding-block: 2.5rem;
+}
+
+.cypress-lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.cypress-lab-toolbar-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.cypress-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cypress-stat strong {
+  font-size: 0.95rem;
+  color: #69d3a7;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="light"] .cypress-stat strong {
+  color: #047857;
+}
+
+.cypress-run-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cy-run-status--ready {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-muted);
+}
+
+.cy-run-status--pass {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.cy-run-status--fail {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.cypress-locator-pill {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cypress-locator-pill code {
+  color: #69d3a7;
+}
+
+.cypress-banner {
+  margin: 0 0 1rem;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: rgba(5, 133, 76, 0.08);
+  border: 1px solid rgba(105, 211, 167, 0.2);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.cypress-banner kbd {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+
+.cypress-banner--error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.cy-nav-error {
+  margin: 0;
+  padding: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #fca5a5;
+}
+
+.cypress-lab-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .cypress-lab-layout {
+    grid-template-columns: 200px 1fr;
+  }
+  .cypress-sandbox-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .cypress-lab-layout { grid-template-columns: 1fr; }
+}
+
+.cypress-sidebar {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  max-height: calc(100vh - 12rem);
+  overflow-y: auto;
+}
+
+.cypress-sidebar-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cy-nav-group {
+  margin-bottom: 1rem;
+}
+
+.cy-nav-group-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cy-lesson-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.25rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.cy-lesson-btn:hover {
+  background: rgba(105, 211, 167, 0.08);
+}
+
+.cy-lesson-btn.is-active {
+  background: rgba(105, 211, 167, 0.15);
+  border-left: 2px solid #69d3a7;
+}
+
+.cy-lesson-btn strong {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.cy-lesson-btn span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.cypress-editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cypress-lesson-header {
+  padding: 0.5rem 0;
+}
+
+.cypress-difficulty-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(105, 211, 167, 0.12);
+  color: #69d3a7;
+  margin-bottom: 0.35rem;
+}
+
+.cypress-lesson-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.cypress-lesson-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.cypress-editor-window {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0d1117;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  max-height: 68vh;
+}
+
+.cypress-editor-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+}
+
+.cypress-editor-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #484f58;
+}
+
+.cypress-editor-dot:nth-child(1) { background: #ff5f57; }
+.cypress-editor-dot:nth-child(2) { background: #febc2e; }
+.cypress-editor-dot:nth-child(3) { background: #28c840; }
+
+.cypress-editor-filename {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
+  color: #8b949e;
+  font-family: ui-monospace, monospace;
+}
+
+.cypress-editor-lang {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: #484f58;
+}
+
+.cypress-editor-body {
+  display: grid;
+  grid-template: 1fr / 1fr;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #0d1117;
+}
+
+.cypress-code-editor,
+.cypress-code-preview {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  border: none;
+}
+
+.cypress-code-editor {
+  resize: none;
+  overflow: auto;
+  background: transparent;
+  color: transparent;
+  caret-color: #69d3a7;
+  z-index: 2;
+  align-self: stretch;
+  max-width: none;
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
+.cypress-code-preview {
+  overflow: visible;
+  pointer-events: none;
+  color: #e6edf3;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cypress-code-preview code {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hl-comment { color: #8b949e; }
+.hl-str { color: #a5d6ff; }
+.hl-cy { color: #69d3a7; font-weight: 600; }
+.hl-chain { color: #d2a8ff; }
+
+[data-theme="light"] .cypress-editor-window {
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(20, 184, 166, 0.08);
+}
+
+[data-theme="light"] .cypress-editor-titlebar {
+  background: rgba(20, 184, 166, 0.08);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .cypress-editor-filename {
+  color: #0f766e;
+}
+
+[data-theme="light"] .cypress-editor-lang {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .cypress-editor-body {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .cypress-code-editor {
+  background: transparent;
+  color: transparent;
+  caret-color: #0f766e;
+}
+
+[data-theme="light"] .cypress-code-preview {
+  color: #134e4a;
+}
+
+[data-theme="light"] .hl-comment { color: #64748b; }
+[data-theme="light"] .hl-str { color: #0369a1; }
+[data-theme="light"] .hl-cy { color: #0f766e; }
+[data-theme="light"] .hl-chain { color: #7c3aed; }
+
+.cypress-tip-card {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(5, 133, 76, 0.06);
+  border: 1px solid rgba(105, 211, 167, 0.15);
+  font-size: 0.78rem;
+}
+
+.cypress-tip-card strong {
+  color: #69d3a7;
+  margin-right: 0.35rem;
+}
+
+.cypress-tip-card p {
+  display: inline;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.cypress-log-panel {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.cypress-log-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.cypress-log {
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+}
+
+.cy-log-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.cy-log-row--pass .cy-log-text { color: #86efac; }
+.cy-log-row--fail .cy-log-text { color: #fca5a5; }
+.cy-log-row--info .cy-log-text { color: var(--text-muted); }
+
+.cy-log-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  text-align: center;
+}
+
+.cypress-sandbox-panel {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-height: 400px;
+}
+
+.cypress-sandbox-heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cypress-sandbox {
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px dashed rgba(105, 211, 167, 0.25);
+  min-height: 320px;
+}
+
+.cy-sandbox-card {
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.cy-sandbox-card h3,
+.cy-sandbox-card h4 {
+  margin: 0 0 0.5rem;
+}
+
+.cy-sandbox-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cy-sandbox-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.cy-sandbox-form input {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+}
+
+.cy-sandbox-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.cy-alert {
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+  font-size: 0.85rem;
+}
+
+.cy-muted {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.cy-user-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cy-nav-demo code {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+}
+
+.cy-highlight {
+  outline: 2px solid #69d3a7;
+  outline-offset: 2px;
+  transition: outline 0.3s;
+}
+
+.cy-dashboard {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(105, 211, 167, 0.08);
+  border: 1px solid rgba(105, 211, 167, 0.2);
+}
+
+.cypress-sandbox .hidden {
+  display: none !important;
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAuth Lab — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/oauth/css/landing.css" />
+  <link rel="stylesheet" href="/oauth/css/lab.css" />
+</head>
+<body data-page="oauth-lab" class="landing-page oauth-portal oauth-lab-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+  <header class="landing-header" data-testid="oauth-lab-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/oauth/" class="portal-back-link" data-testid="nav-back" aria-label="Back to OAuth portal">←</a>
+        <a href="/oauth/" class="logo" data-testid="oauth-logo">
+          <span class="logo-mark" aria-hidden="true">OA</span>
+          TestFlow OAuth
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow OAuth lab navigation">
+        <span class="landing-nav-current" aria-current="page" data-testid="nav-lab-current">OAuth lab</span>
+        <a href="/api/oauth/meta" data-testid="nav-meta">API meta</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="oauth-lab-main">
+    <div class="oauth-token-display" data-testid="active-token-display">No active token — run a flow first</div>
+    <div class="oauth-lab-body">
+      <aside class="oauth-sidebar" data-testid="oauth-sidebar">
+        <h3>Grant flow</h3>
+        <label>OAuth client<select data-testid="client-select" aria-label="OAuth client"></select></label>
+        <p class="oauth-client-meta" data-testid="client-meta"></p>
+        <label>Grant type
+          <select data-testid="grant-select" aria-label="Grant type">
+            <option value="authorization_code">authorization_code</option>
+            <option value="client_credentials">client_credentials</option>
+            <option value="refresh_token">refresh_token</option>
+            <option value="password">password (legacy)</option>
+          </select>
+        </label>
+        <label>Scope<input type="text" data-testid="scope-input" aria-label="Scope" value="openid profile email" /></label>
+        <label>Username (password grant)<input type="text" data-testid="username-input" aria-label="Username" autocomplete="username" /></label>
+        <label>Password (password grant)<input type="password" data-testid="password-input" aria-label="Password" autocomplete="current-password" /></label>
+        <label class="oauth-checkbox-label">
+          <input type="checkbox" data-testid="pkce-toggle" aria-label="Use PKCE" />
+          PKCE (code challenge)
+        </label>
+        <button type="button" class="btn btn-secondary" data-testid="start-auth-code-btn">Start auth code flow</button>
+        <button type="button" class="btn btn-primary" data-testid="run-flow-btn">Exchange / get token</button>
+        <hr class="oauth-sidebar-divider" />
+        <h3>Test token</h3>
+        <button type="button" class="btn btn-secondary" data-testid="call-protected-btn">GET /protected</button>
+        <button type="button" class="btn btn-secondary" data-testid="userinfo-btn">GET /userinfo</button>
+        <button type="button" class="btn btn-secondary" data-testid="introspect-btn">POST /introspect</button>
+        <button type="button" class="btn btn-secondary" data-testid="reset-lab-btn">Reset lab</button>
+        <span class="oauth-status oauth-status--ready" data-testid="lab-status">Ready</span>
+      </aside>
+      <section class="oauth-panel" data-testid="token-panel">
+        <div class="oauth-panel-header">Token response</div>
+        <pre class="oauth-json-output" data-testid="token-output">Run a grant flow to see token response.</pre>
+      </section>
+      <section class="oauth-panel" data-testid="response-panel">
+        <div class="oauth-panel-header">API response</div>
+        <pre class="oauth-json-output" data-testid="response-output">Call protected resource, userinfo, or introspect.</pre>
+      </section>
+    </div>
+  </main>
+  <footer class="landing-footer" data-testid="oauth-lab-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand"><span class="logo-mark logo-mark--sm">OA</span> TestFlow OAuth</div>
+      <p class="landing-footer-meta">Token: <code>POST /oauth/token</code> · Lab: <code>/oauth/lab.html</code></p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/oauth/">OAuth portal</a>
+        <a href="/api/oauth/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/oauth/js/oauth-lab.js"></script>
+</body>
+</html>

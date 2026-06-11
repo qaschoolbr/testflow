@@ -1,0 +1,139 @@
+/* Redis playground — lab UI */
+
+.landing-page.redis-lab-page .landing-header {
+  padding: 0;
+  background: rgba(15, 20, 25, 0.75);
+}
+
+.redis-lab-page .landing-nav-current {
+  color: #fca5a5;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.redis-lab-main {
+  position: relative;
+  z-index: 1;
+}
+
+.redis-playground-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.redis-body {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: calc(100vh - 12rem);
+}
+
+@media (max-width: 900px) {
+  .redis-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.redis-sidebar {
+  padding: 1.25rem;
+  border-right: 1px solid var(--border);
+  background: rgba(26, 5, 5, 0.4);
+}
+
+.redis-sidebar-heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.redis-sidebar-divider {
+  border: none;
+  border-top: 1px solid rgba(239, 68, 68, 0.2);
+  margin: 1rem 0;
+}
+
+.redis-sidebar label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.78rem;
+  color: #fca5a5;
+}
+
+.redis-sidebar select,
+.redis-sidebar input {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.45rem;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: #1a0505;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.redis-sidebar .btn {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.redis-sidebar [data-preset] {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.redis-query-status {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.redis-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.redis-panel-header {
+  padding: 0.55rem 1rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.redis-output {
+  flex: 1;
+  margin: 0;
+  padding: 1rem;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: #fecaca;
+  background: #0a0505;
+}
+
+.redis-auth-bar {
+  padding: 0.55rem 1.5rem;
+  background: rgba(220, 38, 38, 0.1);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+  font-size: 0.78rem;
+  color: #fca5a5;
+}
+
+.redis-auth-bar--token {
+  background: rgba(26, 5, 5, 0.6);
+}
+
+.redis-auth-bar code {
+  color: #86efac;
+}

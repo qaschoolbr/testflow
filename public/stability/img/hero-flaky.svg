@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="Flaky UI test training illustration">
+  <defs>
+    <linearGradient id="flaky-bg" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f59e0b" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#d97706" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="flaky-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="flaky-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="16" fill="url(#flaky-bg)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#1a1710" stroke="#3d3420" stroke-width="1.5"/>
+  <rect x="44" y="44" width="56" height="10" rx="5" fill="#ef4444" opacity="0.85"/>
+  <rect x="108" y="44" width="56" height="10" rx="5" fill="#f59e0b" opacity="0.85"/>
+  <rect x="172" y="44" width="56" height="10" rx="5" fill="#22c55e" opacity="0.85"/>
+  <text x="60" y="74" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="11">flaky-lab &#183; retry #2</text>
+  <g filter="url(#flaky-shadow)">
+    <rect x="72" y="96" width="336" height="196" rx="12" fill="#241f14" stroke="#4a3f24" stroke-width="1.5"/>
+    <rect x="92" y="116" width="120" height="10" rx="5" fill="#3d3420"/>
+    <rect x="92" y="134" width="200" height="8" rx="4" fill="#3d3420" opacity="0.7"/>
+    <rect x="92" y="150" width="160" height="8" rx="4" fill="#3d3420" opacity="0.5"/>
+    <rect x="92" y="178" width="88" height="32" rx="8" fill="url(#flaky-accent)" opacity="0.25" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="136" y="199" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Click me</text>
+    <rect x="200" y="178" width="88" height="32" rx="8" fill="#3d3420" stroke="#57534e" stroke-width="1"/>
+    <text x="244" y="199" text-anchor="middle" fill="#78716c" font-family="system-ui,sans-serif" font-size="10">Loading...</text>
+    <rect x="308" y="170" width="80" height="48" rx="8" fill="rgba(0,0,0,0.45)" stroke="#f59e0b" stroke-width="1"/>
+    <text x="348" y="192" text-anchor="middle" fill="#fcd34d" font-size="8" font-family="system-ui,sans-serif" font-weight="600">Overlay</text>
+    <text x="348" y="206" text-anchor="middle" fill="#a8a29e" font-size="7" font-family="ui-monospace,monospace">3s block</text>
+    <path d="M120 248h48" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <path d="M120 248c12-14 28-14 40 0" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <text x="140" y="268" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="ui-monospace,monospace">stale node</text>
+    <circle cx="372" cy="248" r="18" fill="#1c1917" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="372" y="252" text-anchor="middle" fill="#86efac" font-size="11" font-weight="800">&#10003;</text>
+    <circle cx="404" cy="248" r="18" fill="#1c1917" stroke="#ef4444" stroke-width="1.5" opacity="0.85"/>
+    <text x="404" y="252" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="800">&#10007;</text>
+  </g>
+  <rect x="44" y="296" width="392" height="28" rx="8" fill="#0f0d08" stroke="#3d3420"/>
+  <text x="60" y="314" fill="#a8a29e" font-family="ui-monospace,monospace" font-size="10">wait &#183; retry &#183; stable selector &#183; race guard</text>
+</svg>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Components — TestFlow</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/site.css" />
+</head>
+<body data-page="components">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="site-sidebar" data-testid="site-sidebar">
+      <div class="site-sidebar-brand">
+        <a href="/web/dashboard.html" data-testid="sidebar-logo">
+          <span class="sidebar-logo-mark" aria-hidden="true">TF</span>
+          TestFlow
+        </a>
+        <span>Test management</span>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <span class="site-nav-section">Workspace</span>
+        <a href="/web/dashboard.html" data-nav="dashboard" data-testid="nav-dashboard">Dashboard</a>
+        <a href="/web/team.html" data-nav="team" data-testid="nav-team">Team</a>
+        <a href="/web/settings.html" data-nav="settings" data-testid="nav-settings">Settings</a>
+        <span class="site-nav-section">Practice lab</span>
+        <a href="/web/wizard.html" data-nav="wizard" data-testid="nav-wizard">Wizard</a>
+        <a href="/web/states.html" data-nav="states" data-testid="nav-states">UI States</a>
+        <a href="/web/components.html" data-nav="components" data-testid="nav-components">Components</a>
+        <a href="/web/activity.html" data-nav="activity" data-testid="nav-activity">Activity</a>
+        <a href="/web/widgets.html" data-nav="widgets" data-testid="nav-widgets">Classic Widgets</a>
+        <a href="/web/advanced.html" data-nav="advanced" data-testid="nav-advanced">Advanced</a>
+      </nav>
+      <div class="site-sidebar-foot">
+        <a href="/web/" class="site-sidebar-back" data-testid="nav-web-home">← Web home</a>
+        <a href="/" class="site-sidebar-back" data-testid="nav-catalog">← QA hub</a>
+      </div>
+    </aside>
+
+    <div class="site-main">
+      <header class="site-topbar" data-testid="site-topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-testid="breadcrumb">
+          <a href="/web/dashboard.html">Dashboard</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Components</span>
+        </nav>
+        <div class="topbar-actions">
+          <div class="notif-wrap" id="notif-wrap">
+            <button type="button" class="notif-bell" id="notif-bell" data-testid="notif-bell"
+                    aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notif-badge" data-testid="notif-badge" aria-hidden="true"></span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown" data-testid="notif-dropdown" hidden>
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="notif-clear-btn" id="notif-mark-all" data-testid="notif-mark-all">Mark all read</button>
+              </div>
+              <ul class="notif-list" id="notif-list" data-testid="notif-list" role="list"></ul>
+            </div>
+          </div>
+          <div class="site-topbar-user">
+            <span class="topbar-avatar" data-testid="topbar-avatar" aria-hidden="true">D</span>
+            <strong data-testid="topbar-user-name">User</strong>
+            · <a href="#" id="nav-logout" data-testid="nav-logout">Log out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="site-content" data-testid="page-components">
+        <div class="page-header-block">
+          <h1>Components</h1>
+          <p style="color:var(--muted);font-size:0.875rem;margin:0.2rem 0 0;">UI patterns used throughout TestFlow — buttons, overlays, navigation, and feedback.</p>
+        </div>
+
+        <!-- Actions -->
+        <section class="dash-card" style="margin-bottom:1.25rem;" data-testid="section-buttons">
+          <div class="dash-card-header">
+            <h2>Actions</h2>
+            <span class="badge" data-testid="section-actions-badge">Button states</span>
+          </div>
+          <div class="component-group" data-testid="button-group-primary">
+            <p class="component-label">Variants</p>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" data-testid="btn-primary">Primary</button>
+              <button type="button" class="btn btn-secondary" data-testid="btn-secondary">Secondary</button>
+              <button type="button" class="btn btn-success" data-testid="btn-success">Success</button>
+              <button type="button" class="btn btn-danger" data-testid="btn-danger">Danger</button>
+              <button type="button" class="btn btn-secondary" disabled data-testid="btn-disabled">Disabled</button>
+            </div>
+          </div>
+          <div class="component-group" style="margin-top:1rem;" data-testid="button-group-states">
+            <p class="component-label">States &amp; interactions</p>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" id="loading-btn" data-testid="btn-loading">Simulate loading</button>
+              <button type="button" class="btn btn-secondary" id="toast-btn" data-testid="btn-toast">Show toast</button>
+              <button type="button" class="btn btn-primary" id="open-modal-btn" data-testid="open-modal-btn">Open modal</button>
+            </div>
+          </div>
+          <div class="component-group" style="margin-top:1rem;" data-testid="button-group-dialogs">
+            <p class="component-label">Native dialogs</p>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary" id="alert-btn" data-testid="btn-alert">alert()</button>
+              <button type="button" class="btn btn-secondary" id="confirm-btn" data-testid="btn-confirm">confirm()</button>
+              <button type="button" class="btn btn-secondary" id="prompt-btn" data-testid="prompt-btn">prompt()</button>
+            </div>
+          </div>
+          <div id="dialog-result" data-testid="dialog-result" style="margin-top:0.75rem;"></div>
+        </section>
+
+        <!-- Tabs -->
+        <section class="dash-card" style="margin-bottom:1.25rem;" data-testid="section-tabs">
+          <div class="dash-card-header">
+            <h2>Tabs</h2>
+            <span class="badge" data-testid="section-tabs-badge">Navigation pattern</span>
+          </div>
+          <div class="tabs" data-testid="tabs-widget">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true"
+                      data-tab="tab-panel-1" data-testid="tab-overview">Overview</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false"
+                      data-tab="tab-panel-2" data-testid="tab-cypress">Cypress</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false"
+                      data-tab="tab-panel-3" data-testid="tab-playwright">Playwright</button>
+            </div>
+            <div id="tab-panel-1" class="tab-panel active" role="tabpanel" data-testid="tab-panel-overview">
+              <p>Assert <code>aria-selected="true"</code> on the active tab and verify the correct panel is visible via <code>data-testid</code>.</p>
+            </div>
+            <div id="tab-panel-2" class="tab-panel" role="tabpanel" data-testid="tab-panel-cypress">
+              <p>Cypress: <code>cy.findByRole('tab', &#123; name: /Cypress/i &#125;).click()</code> — then assert the visible panel.</p>
+            </div>
+            <div id="tab-panel-3" class="tab-panel" role="tabpanel" data-testid="tab-panel-playwright">
+              <p>Playwright: <code>page.getByRole('tab', &#123; name: 'Playwright' &#125;).click()</code> — verify <code>aria-selected</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Accordion -->
+        <section class="dash-card" style="margin-bottom:1.25rem;" data-testid="section-accordion">
+          <div class="dash-card-header">
+            <h2>Accordion</h2>
+            <span class="badge" data-testid="section-accordion-badge">Expand / collapse</span>
+          </div>
+          <div data-testid="accordion-widget">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" data-testid="accordion-trigger-1">
+                How do I authenticate in API tests? <span aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" data-testid="accordion-panel-1">
+                POST <code>/api/auth/login</code> with <code>demo@automation.io / Demo123!</code>. The response includes a <code>token</code> — use it as <code>Authorization: Bearer &lt;token&gt;</code>.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" data-testid="accordion-trigger-2">
+                How are protected routes enforced? <span aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" data-testid="accordion-panel-2">
+                Pages under <code>/web/*</code> check <code>sessionStorage</code> for a valid auth object. If missing, the user is redirected to <code>/web/login.html?redirect=...</code>.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" data-testid="accordion-trigger-3">
+                Where are <code>data-testid</code> attributes documented? <span aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" data-testid="accordion-panel-3">
+                Every interactive element has a stable <code>data-testid</code>. Page containers follow <code>page-&lt;name&gt;</code>, sections <code>section-&lt;name&gt;</code>, and interactive elements their semantic name (e.g. <code>btn-primary</code>, <code>modal-confirm-btn</code>).
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-actions">
+          <a href="/web/widgets.html" class="btn btn-secondary" data-testid="page-back-btn">← Classic Widgets</a>
+          <a href="/web/activity.html" class="btn btn-primary" data-testid="page-next-btn">Activity →</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true"
+       aria-labelledby="modal-title" aria-hidden="true" data-testid="modal-overlay">
+    <div class="modal" data-testid="modal-content">
+      <h3 id="modal-title">Confirm action</h3>
+      <p>This dialog is useful for practising overlay interactions — focus trap, Escape to close, and <code>aria-hidden</code> assertions.</p>
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" id="modal-confirm-btn" data-testid="modal-confirm-btn">Confirm</button>
+        <button type="button" class="btn btn-secondary" id="modal-cancel-btn" data-testid="modal-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-secondary" id="close-modal-btn" data-testid="modal-close-btn" aria-label="Close dialog">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/web/js/site-pages.js"></script>
+</body>
+</html>

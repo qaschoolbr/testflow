@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — TestFlow Shop</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/shop/css/shop.css" />
+</head>
+<body data-page="shop-cart" class="shop-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <header class="shop-header" data-testid="shop-header">
+    <div class="shop-header-inner">
+      <a href="/shop/" class="shop-brand" data-testid="shop-logo">
+        <span class="shop-brand-mark">SH</span>
+        TestFlow Shop
+      </a>
+      <nav class="shop-nav" aria-label="Shop navigation">
+        <a href="/shop/catalog.html" data-testid="nav-catalog">Catalog</a>
+        <a href="/shop/cart.html" class="shop-cart-link" aria-current="page" data-testid="nav-cart">
+          Cart
+          <span class="shop-cart-badge" data-testid="cart-badge" hidden>0</span>
+        </a>
+        <a href="/shop/" data-testid="nav-portal">Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shop-main" data-testid="shop-cart-main">
+    <div class="shop-hero">
+      <h1 data-testid="cart-title">Shopping cart</h1>
+      <p data-testid="cart-lead">Update quantities, apply a promo code, then proceed to checkout.</p>
+    </div>
+
+    <div id="cart-alert" class="shop-alert shop-alert--error" hidden data-testid="cart-alert" role="alert"></div>
+
+    <div class="shop-layout">
+      <div>
+        <div id="cart-empty" class="shop-empty" hidden data-testid="cart-empty">
+          Your cart is empty. <a href="/shop/catalog.html">Browse products</a>
+        </div>
+        <div class="shop-cart-list" id="cart-items" data-testid="cart-items"></div>
+      </div>
+      <aside class="shop-summary" id="cart-summary" data-testid="cart-summary" aria-live="polite">
+        <h2>Order summary</h2>
+        <p class="shop-loading">Loading cart…</p>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="/shop/js/cart.js"></script>
+</body>
+</html>

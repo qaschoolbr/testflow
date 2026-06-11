@@ -1,0 +1,120 @@
+.docker-playground-shell {
+  min-height: 100vh;
+}
+
+.docker-meta-bar {
+  padding: 0.55rem 1.25rem;
+  background: rgba(37, 99, 235, 0.1);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: #93c5fd;
+}
+
+[data-theme="light"] .docker-meta-bar {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.docker-body {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr;
+  min-height: calc(100vh - 140px);
+}
+
+@media (max-width: 1100px) {
+  .docker-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docker-sidebar {
+  padding: 1rem;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.sidebar-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.sidebar-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+.docker-sidebar label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.78rem;
+  color: #93c5fd;
+}
+
+[data-theme="light"] .docker-sidebar label {
+  color: #1d4ed8;
+}
+
+.docker-sidebar select,
+.docker-sidebar input {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.docker-sidebar .btn {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.preset-btn {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.query-status {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.docker-panel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.docker-panel-header {
+  padding: 0.55rem 1rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.docker-output {
+  flex: 1;
+  margin: 0;
+  padding: 1rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: #bfdbfe;
+  background: #050a12;
+  min-height: 280px;
+}
+
+[data-theme="light"] .docker-output {
+  color: #1e3a8a;
+  background: #f8fafc;
+}

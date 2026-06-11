@@ -1,0 +1,21 @@
+{
+  "name": "automation-sandbox",
+  "version": "1.0.0",
+  "description": "Demo web page and mock API for practicing test automation (Cypress, Playwright, pytest, REST Assured, etc.)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "generate:interviews-md": "node scripts/generate-interviews-markdown.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "graphql": "^16.14.2",
+    "graphql-http": "^1.22.4",
+    "mongodb": "^7.3.0",
+    "mongodb-memory-server": "^11.2.0",
+    "multer": "^2.1.1",
+    "ws": "^8.21.0"
+  }
+}

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Career Roadmap — Become a Quality Assurance Engineer</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/roadmap/css/landing.css" />
+  <link rel="stylesheet" href="/roadmap/css/roadmap.css" />
+</head>
+<body data-page="qa-roadmap" class="landing-page roadmap-portal roadmap-portal-page">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="roadmap-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/roadmap/" class="logo" data-testid="roadmap-logo">
+          <span class="logo-mark" aria-hidden="true">QA</span>
+          QA Career Roadmap
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="QA roadmap navigation">
+        <a href="#architecture" data-testid="nav-architecture">QA architecture</a>
+        <a href="#roadmap-sh" data-testid="nav-roadmap-sh">roadmap.sh</a>
+        <a href="#interactive" data-testid="nav-interactive">Career roadmap</a>
+        <a href="#advices" data-testid="nav-advices">Advices</a>
+        <a href="#testplan" data-testid="nav-testplan">Test plan</a>
+        <a href="#journey" data-testid="nav-journey">Practice</a>
+        <a href="/" class="btn btn-secondary landing-nav-cta" data-testid="nav-hub">QA hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="roadmap-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="roadmap-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Career guide · <code>/roadmap/</code>
+          </p>
+          <h1>Your path to becoming<br /><span class="hero-gradient-text">a Software QA Engineer</span></h1>
+          <p class="hero-lead">
+            Three complementary guides: an interactive <strong>career roadmap</strong> (personal QA growth, based on
+            <a href="https://github.com/fityanos/awesome-quality-assurance-roadmap" target="_blank" rel="noopener noreferrer">Awesome QA Roadmap</a>),
+            the community <strong><a href="https://roadmap.sh/qa" target="_blank" rel="noopener noreferrer">roadmap.sh QA track</a></strong> (12 steps to become a modern QA engineer in 2026),
+            and an organizational <strong>QA architecture</strong> track (four pillars from the
+            <a href="https://github.com/403-html/the-qa-architecture-handbook" target="_blank" rel="noopener noreferrer">QA Architecture Handbook</a>
+            by 403-html). Click each step to explore concepts, tools, and sandbox links.
+          </p>
+          <div class="hero-actions">
+            <a href="#interactive" class="btn btn-primary btn-lg" data-testid="hero-roadmap-btn">Career roadmap</a>
+            <a href="#roadmap-sh" class="btn btn-secondary btn-lg" data-testid="hero-roadmap-sh-btn">roadmap.sh track</a>
+            <a href="#architecture" class="btn btn-secondary btn-lg" data-testid="hero-architecture-btn">QA architecture</a>
+          </div>
+          <div class="hero-credentials" data-testid="roadmap-credentials">
+            <span class="hero-credentials-label">Deep-link phases</span>
+            <code>?phase=start</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>?rsh=qa-automated-testing</code>
+            <span class="hero-credentials-sep">·</span>
+            <code>?pillar=automations</code>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="roadmap-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/roadmap/img/hero-roadmap.svg"
+              data-hero-dark="/roadmap/img/hero-roadmap.svg"
+              data-hero-light="/roadmap/img/hero-roadmap-light.svg"
+              alt="Illustration of a QA career learning path from fundamentals to automation"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--roadmap-1" data-testid="roadmap-hero-badge-steps">8 steps</div>
+            <div class="hero-preview-badge hero-preview-badge--roadmap-2" data-testid="roadmap-hero-badge-sandbox">Sandbox links</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="QA roadmap highlights" data-testid="roadmap-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-phases"><strong>8</strong><span>Career phases</span></div>
+        <div class="stat-item" data-testid="stat-rsh"><strong>12</strong><span>roadmap.sh steps</span></div>
+        <div class="stat-item" data-testid="stat-pillars"><strong>4</strong><span>Architecture pillars</span></div>
+        <div class="stat-item" data-testid="stat-sandbox"><strong>Practice</strong><span>Sandbox portals</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="roadmap-stack-heading" data-testid="roadmap-stack-section">
+      <div class="section-inner">
+        <p id="roadmap-stack-heading" class="section-eyebrow">Tools you'll encounter</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright</span>
+          <span class="framework-badge" data-testid="fw-cypress">Cypress</span>
+          <span class="framework-badge" data-testid="fw-postman">Postman</span>
+          <span class="framework-badge" data-testid="fw-jira">Jira / Xray</span>
+          <span class="framework-badge" data-testid="fw-k6">k6</span>
+          <span class="framework-badge" data-testid="fw-appium">Appium</span>
+          <span class="framework-badge" data-testid="fw-gh-actions">GitHub Actions</span>
+        </div>
+        <p class="roadmap-formats-note">
+          Career deep-links: <code>?phase=fundamentals</code>, <code>?phase=backend</code> —
+          roadmap.sh deep-links: <code>?rsh=qa-basics</code>, <code>?rsh=qa-ci-cd</code> —
+          Architecture deep-links: <code>?pillar=culture</code>, <code>?pillar=infrastructure</code>.
+        </p>
+      </div>
+    </section>
+
+    <section id="architecture" class="features roadmap-arch-section" aria-labelledby="architecture-heading" data-testid="roadmap-architecture-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Organizational quality</p>
+          <h2 id="architecture-heading">QA architecture handbook</h2>
+          <p class="section-subtitle">
+            End-to-end quality at the <em>organization</em> level — not personal skill growth. Four pillars from
+            <a href="https://github.com/403-html/the-qa-architecture-handbook" target="_blank" rel="noopener noreferrer">403-html/the-qa-architecture-handbook</a>
+            (MIT). Complements the career roadmap below: build culture and infrastructure while you grow individual skills.
+          </p>
+        </div>
+
+        <div class="roadmap-arch-philosophy" data-testid="roadmap-arch-philosophy">
+          <p><strong>Core philosophy:</strong> Quality is everyone’s responsibility — from conception to deployment and monitoring. QA leads processes, teaches standards, and removes barriers; the whole team delivers value to users.</p>
+        </div>
+
+        <div class="roadmap-stage roadmap-arch-stage">
+          <div class="roadmap-path-wrap roadmap-arch-path-wrap">
+            <p class="roadmap-path-label">Four pillars</p>
+            <div class="roadmap-path roadmap-arch-path" role="list" aria-label="QA architecture pillars">
+              <button type="button" class="roadmap-phase roadmap-arch-phase" data-arch-pillar="culture" data-testid="pillar-culture" aria-current="step">
+                <span class="roadmap-phase-num">1</span>
+                <span class="roadmap-phase-text">Culture Foundation<small>Quality all the way</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-arch-phase" data-arch-pillar="infrastructure" data-testid="pillar-infrastructure">
+                <span class="roadmap-phase-num">2</span>
+                <span class="roadmap-phase-text">Core Infrastructure<small>Monitor &amp; detect early</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-arch-phase" data-arch-pillar="automations" data-testid="pillar-automations">
+                <span class="roadmap-phase-num">3</span>
+                <span class="roadmap-phase-text">Automations<small>Confidence at scale</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-arch-phase" data-arch-pillar="human" data-testid="pillar-human">
+                <span class="roadmap-phase-num">4</span>
+                <span class="roadmap-phase-text">Exploratory &amp; Manual<small>Human insight</small></span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="roadmap-arch-reset" data-testid="roadmap-arch-reset">Reset to pillar 1</button>
+          </div>
+
+          <div class="roadmap-panel roadmap-arch-panel" id="roadmap-arch-panel" data-testid="roadmap-arch-panel" aria-live="polite">
+            <p class="shop-loading" style="padding:2rem;text-align:center">Loading pillar…</p>
+          </div>
+        </div>
+
+        <p class="roadmap-attribution roadmap-arch-attribution">
+          Organizational track adapted from
+          <a href="https://github.com/403-html/the-qa-architecture-handbook" target="_blank" rel="noopener noreferrer">The QA Architecture Handbook</a>
+          (403-html) · MIT License
+        </p>
+      </div>
+    </section>
+
+    <section id="roadmap-sh" class="features roadmap-sh-section" aria-labelledby="roadmap-sh-heading" data-testid="roadmap-sh-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Community roadmap</p>
+          <h2 id="roadmap-sh-heading">Modern QA Engineer — roadmap.sh</h2>
+          <p class="section-subtitle">
+            Interactive adaptation of the official
+            <a href="https://roadmap.sh/qa" target="_blank" rel="noopener noreferrer">roadmap.sh/qa</a>
+            learning path — 12 steps from fundamentals through automation, non-functional testing, CI/CD, and headless runs.
+            Each step lists topics from the community roadmap with sandbox practice links.
+          </p>
+        </div>
+
+        <div class="roadmap-sh-philosophy" data-testid="roadmap-sh-philosophy">
+          <p><strong>From roadmap.sh:</strong> Steps to follow in order to become a modern QA Engineer — learn fundamentals and SDLC first, then manual testing, automation (UI, API, mobile), non-functional skills, and finally CI/CD with headless browsers in the pipeline.</p>
+        </div>
+
+        <div class="roadmap-stage roadmap-sh-stage">
+          <div class="roadmap-path-wrap roadmap-sh-path-wrap">
+            <p class="roadmap-path-label">12 steps</p>
+            <div class="roadmap-path roadmap-sh-path" role="list" aria-label="roadmap.sh QA learning path">
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-basics" data-testid="rsh-qa-basics" aria-current="step">
+                <span class="roadmap-phase-num">1</span>
+                <span class="roadmap-phase-text">Fundamentals<small>QA mindset &amp; approaches</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-sdlc" data-testid="rsh-qa-sdlc">
+                <span class="roadmap-phase-num">2</span>
+                <span class="roadmap-phase-text">SDLC<small>Waterfall, Agile, V-Model</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-manual-testing" data-testid="rsh-qa-manual-testing">
+                <span class="roadmap-phase-num">3</span>
+                <span class="roadmap-phase-text">Manual<small>Planning &amp; validation</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-automated-testing" data-testid="rsh-qa-automated-testing">
+                <span class="roadmap-phase-num">4</span>
+                <span class="roadmap-phase-text">Automation<small>UI, API &amp; mobile</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-non-functional-testing" data-testid="rsh-qa-non-functional-testing">
+                <span class="roadmap-phase-num">5</span>
+                <span class="roadmap-phase-text">Non-functional<small>A11y, perf, security</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-email-testing" data-testid="rsh-qa-email-testing">
+                <span class="roadmap-phase-num">6</span>
+                <span class="roadmap-phase-text">Email<small>Transactional mail</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-reporting" data-testid="rsh-qa-reporting">
+                <span class="roadmap-phase-num">7</span>
+                <span class="roadmap-phase-text">Reporting<small>Allure &amp; JUnit</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-monitoring-logs" data-testid="rsh-qa-monitoring-logs">
+                <span class="roadmap-phase-num">8</span>
+                <span class="roadmap-phase-text">Monitoring<small>Logs &amp; observability</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-vcs" data-testid="rsh-qa-vcs">
+                <span class="roadmap-phase-num">9</span>
+                <span class="roadmap-phase-text">VCS<small>Git essentials</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-repo-hosting-services" data-testid="rsh-qa-repo-hosting-services">
+                <span class="roadmap-phase-num">10</span>
+                <span class="roadmap-phase-text">Repo hosting<small>GitHub, GitLab</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-ci-cd" data-testid="rsh-qa-ci-cd">
+                <span class="roadmap-phase-num">11</span>
+                <span class="roadmap-phase-text">CI/CD<small>Pipelines</small></span>
+              </button>
+              <button type="button" class="roadmap-phase roadmap-sh-phase" data-rsh-section="qa-headless-testing" data-testid="rsh-qa-headless-testing">
+                <span class="roadmap-phase-num">12</span>
+                <span class="roadmap-phase-text">Headless<small>CI browser runs</small></span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="roadmap-sh-reset" data-testid="roadmap-sh-reset">Reset to step 1</button>
+          </div>
+
+          <div class="roadmap-panel roadmap-sh-panel" id="roadmap-sh-panel" data-testid="roadmap-sh-panel" aria-live="polite">
+            <p class="shop-loading" style="padding:2rem;text-align:center">Loading step…</p>
+          </div>
+        </div>
+
+        <p class="roadmap-attribution roadmap-sh-attribution">
+          Content adapted from
+          <a href="https://roadmap.sh/qa" target="_blank" rel="noopener noreferrer">roadmap.sh/qa</a>
+          · Community roadmap by
+          <a href="https://github.com/nilbuild/developer-roadmap" target="_blank" rel="noopener noreferrer">developer-roadmap</a>
+          · Pair with the <a href="#interactive">8-phase career roadmap</a> and <a href="/interviews/">interview prep</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="interactive" class="features roadmap-interactive-section" aria-labelledby="interactive-heading" data-testid="roadmap-interactive-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Interactive guide</p>
+          <h2 id="interactive-heading">QA learning roadmap</h2>
+          <p class="section-subtitle">Eight phases from beginner to production-ready QA — personal growth track adapted from
+            <a href="https://github.com/fityanos/awesome-quality-assurance-roadmap" target="_blank" rel="noopener noreferrer">fityanos/awesome-quality-assurance-roadmap</a>
+            and the
+            <a href="https://fityanos.github.io/anasfitiani/qaroadmap.html" target="_blank" rel="noopener noreferrer">Modern QA Engineer Roadmap</a>.
+            Complements the <a href="#roadmap-sh">roadmap.sh 12-step track</a> above and <a href="#architecture">QA architecture pillars</a>.
+          </p>
+        </div>
+
+        <div class="roadmap-stage">
+          <div class="roadmap-path-wrap">
+            <p class="roadmap-path-label">Learning path</p>
+            <div class="roadmap-path" role="list" aria-label="Roadmap phases">
+              <button type="button" class="roadmap-phase" data-phase="start" data-testid="phase-start" aria-current="step">
+                <span class="roadmap-phase-num">1</span>
+                <span class="roadmap-phase-text">Getting started<small>Why testing matters</small></span>
+              </button>
+              <button type="button" class="roadmap-phase" data-phase="fundamentals" data-testid="phase-fundamentals">
+                <span class="roadmap-phase-num">2</span>
+                <span class="roadmap-phase-text">Fundamentals<small>Approaches &amp; types</small></span>
+              </button>
+              <button type="button" class="roadmap-phase" data-phase="methodologies" data-testid="phase-methodologies">
+                <span class="roadmap-phase-num">3</span>
+                <span class="roadmap-phase-text">Methodologies<small>Agile, BDD, shift-left</small></span>
+              </button>
+              <button type="button" class="roadmap-phase" data-phase="planning" data-testid="phase-planning">
+                <span class="roadmap-phase-num">4</span>
+                <span class="roadmap-phase-text">Test planning<small>Plans, cases, reports</small></span>
+              </button>
+              <button type="button" class="roadmap-phase" data-phase="frontend" data-testid="phase-frontend">
+                <span class="roadmap-phase-num">5</span>
+                <span class="roadmap-phase-text">Frontend automation<small>UI &amp; browser</small></span>
+              </button>
+              <button type="button" class="roadmap-phase" data-phase="backend" data-testid="phase-backend">
+                <span class="roadmap-phase-num">6</span>
+                <span class="roadmap-phase-text">Backend &amp; API<small>REST, contracts</small></span>
+              </button>
+              <button type="button" class="roadmap-phase" data-phase="mobile" data-testid="phase-mobile">
+                <span class="roadmap-phase-num">7</span>
+                <span class="roadmap-phase-text">Mobile &amp; NFR<small>Perf, security, a11y</small></span>
+              </button>
+              <button type="button" class="roadmap-phase" data-phase="cicd" data-testid="phase-cicd">
+                <span class="roadmap-phase-num">8</span>
+                <span class="roadmap-phase-text">CI/CD &amp; modern QA<small>Pipelines &amp; AI</small></span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="roadmap-reset" data-testid="roadmap-reset">Reset to step 1</button>
+          </div>
+
+          <div class="roadmap-panel" id="roadmap-panel" data-testid="roadmap-panel" aria-live="polite">
+            <p class="shop-loading" style="padding:2rem;text-align:center">Loading phase…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advices" class="features features--compact" aria-labelledby="advices-heading" data-testid="roadmap-advices-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Golden rules</p>
+          <h2 id="advices-heading">Advices for every QA engineer</h2>
+          <p class="section-subtitle">Essential principles from the original roadmap — keep these in mind throughout your career.</p>
+        </div>
+        <ul class="roadmap-advices-grid" id="roadmap-advices-list" data-testid="roadmap-advices-list"></ul>
+      </div>
+    </section>
+
+    <section id="testplan" class="features features--compact" aria-labelledby="testplan-heading" data-testid="roadmap-testplan-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Documentation</p>
+          <h2 id="testplan-heading">Test plan sample</h2>
+          <p class="section-subtitle">Without a test plan, the team acts blindly — not knowing criteria, scope, or when to run each testing type risks delivery quality.</p>
+        </div>
+        <div class="roadmap-testplan-card" data-testid="roadmap-testplan-card">
+          <div>
+            <h3>Generic test plan template (PDF)</h3>
+            <p>Sections vary by project, but this sample covers scope, strategy, schedule, and entry/exit criteria for most software deliveries.</p>
+          </div>
+          <a
+            href="https://github.com/fityanos/awesome-quality-assurance-roadmap/blob/master/Test_Plan_Sample.pdf"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="roadmap-testplan-download"
+          >Download sample PDF</a>
+        </div>
+        <p class="roadmap-attribution">
+          Content adapted from
+          <a href="https://github.com/fityanos/awesome-quality-assurance-roadmap" target="_blank" rel="noopener noreferrer">Awesome Quality Assurance Roadmap</a>
+          by Anas Fitiani (fityanos) · CC0 license
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features features--compact" aria-labelledby="journey-heading" data-testid="roadmap-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Hands-on practice</p>
+          <h2 id="journey-heading">Suggested sandbox path</h2>
+          <p class="section-subtitle">After each roadmap phase, practice in this sandbox — same-origin APIs and stable <code>data-testid</code> selectors.</p>
+        </div>
+        <div class="roadmap-journey-steps">
+          <article class="journey-step" data-testid="roadmap-journey-1">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/widgets/">Widget catalog</a></h4>
+            <p>Manual testing &amp; selectors — login, forms, modals, tables.</p>
+          </article>
+          <article class="journey-step" data-testid="roadmap-journey-2">
+            <span class="journey-step-num">2</span>
+            <h4><a href="/pyramid/">Test pyramid</a></h4>
+            <p>Understand test levels before choosing automation scope.</p>
+          </article>
+          <article class="journey-step" data-testid="roadmap-journey-3">
+            <span class="journey-step-num">3</span>
+            <h4><a href="/cypress/lab.html">Cypress lab</a></h4>
+            <p>First UI automation — commands, assertions, waiting.</p>
+          </article>
+          <article class="journey-step" data-testid="roadmap-journey-4">
+            <span class="journey-step-num">4</span>
+            <h4><a href="/api/">REST API</a></h4>
+            <p>API automation — Swagger, auth, CRUD, contract checks.</p>
+          </article>
+          <article class="journey-step" data-testid="roadmap-journey-5">
+            <span class="journey-step-num">5</span>
+            <h4><a href="/shop/catalog.html">TestFlow Shop</a></h4>
+            <p>Full E2E checkout — cart, promos, payment mock.</p>
+          </article>
+          <article class="journey-step" data-testid="roadmap-journey-6">
+            <span class="journey-step-num">6</span>
+            <h4><a href="/a11y/lab.html">A11y lab</a></h4>
+            <p>Non-functional — WCAG violations and axe scans.</p>
+          </article>
+          <article class="journey-step" data-testid="roadmap-journey-7">
+            <span class="journey-step-num">7</span>
+            <h4><a href="/perf/">Performance</a></h4>
+            <p>Load, latency, and spike scenarios with k6-style APIs.</p>
+          </article>
+          <article class="journey-step" data-testid="roadmap-journey-8b">
+            <span class="journey-step-num">8b</span>
+            <h4><a href="/security/playground.html">Security playground</a></h4>
+            <p>OWASP probes — SQLi, IDOR, JWT, CSRF (architecture pillar: infrastructure).</p>
+          </article>
+          <article class="journey-step" data-testid="roadmap-journey-8">
+            <span class="journey-step-num">8</span>
+            <h4><a href="/cicd/">CI/CD templates</a></h4>
+            <p>Wire tests into GitHub Actions, GitLab, Jenkins YAML.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="roadmap-cta-section">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>Ready to practice?</h2>
+          <p>
+            Pick a phase above, then jump into the
+            <a href="/">QA hub</a> — 28 portals with real APIs, stable selectors, and CI-ready templates.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/widgets/" class="btn btn-primary btn-lg" data-testid="cta-widgets-btn">Start with widgets</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-hub-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="roadmap-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">QA</span>
+        QA Career Roadmap
+      </div>
+      <p class="landing-footer-meta">
+        Based on <a href="https://github.com/fityanos/awesome-quality-assurance-roadmap">Awesome QA Roadmap</a> ·
+        <a href="https://roadmap.sh/qa">roadmap.sh/qa</a> ·
+        Architecture: <a href="https://github.com/403-html/the-qa-architecture-handbook">QA Architecture Handbook</a> ·
+        Guide: <code>/roadmap/</code> · Hub: <code>/</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="https://github.com/403-html/the-qa-architecture-handbook" target="_blank" rel="noopener noreferrer">Architecture handbook</a>
+        <a href="https://github.com/fityanos/awesome-quality-assurance-roadmap" target="_blank" rel="noopener noreferrer">Career roadmap source</a>
+        <a href="https://roadmap.sh/qa" target="_blank" rel="noopener noreferrer">roadmap.sh QA track</a>
+        <a href="/interviews/">Interview prep</a>
+        <a href="/pyramid/">Test pyramid</a>
+        <a href="/cypress/">Cypress portal</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="/roadmap/js/roadmap.js"></script>
+</body>
+</html>

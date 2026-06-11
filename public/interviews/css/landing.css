@@ -1,0 +1,84 @@
+/* QA Interviews portal — sky/cyan theme */
+
+.landing-page.interviews-portal .logo-mark,
+.landing-page.interviews-portal .logo-mark--sm {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #f0f9ff;
+}
+
+.landing-page.interviews-portal .hero-gradient-text {
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8 50%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.interviews-portal .hero-eyebrow {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+.landing-page.interviews-portal .landing-bg-glow--1 {
+  background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
+}
+
+.landing-page.interviews-portal .landing-bg-glow--2 {
+  background: radial-gradient(circle, #0284c7 0%, transparent 70%);
+}
+
+.landing-page.interviews-portal .section-eyebrow {
+  color: #38bdf8;
+}
+
+.landing-page.interviews-portal .stat-item strong {
+  background: linear-gradient(135deg, #e0f2fe, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.landing-page.interviews-portal .cta-banner-inner {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(2, 132, 199, 0.08) 100%);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.landing-page.interviews-portal .pages-note a,
+.landing-page.interviews-portal .section-subtitle a,
+.landing-page.interviews-portal .cta-banner p a,
+.landing-page.interviews-portal .interviews-formats-note a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.landing-page.interviews-portal .pages-note a:hover,
+.landing-page.interviews-portal .section-subtitle a:hover,
+.landing-page.interviews-portal .cta-banner p a:hover,
+.landing-page.interviews-portal .interviews-formats-note a:hover {
+  text-decoration: underline;
+}
+
+.hero-preview-badge--interviews-1 {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(14, 165, 233, 0.15);
+  color: #bae6fd;
+}
+
+.hero-preview-badge--interviews-2 {
+  border-color: rgba(2, 132, 199, 0.4);
+  background: rgba(2, 132, 199, 0.12);
+  color: #7dd3fc;
+}
+
+[data-theme='light'] .landing-page.interviews-portal .hero-eyebrow {
+  color: #0369a1;
+  background: rgba(14, 165, 233, 0.08);
+}
+
+[data-theme='light'] .landing-page.interviews-portal .section-eyebrow {
+  color: #0284c7;
+}
+
+[data-theme='light'] .hero-preview-badge--interviews-1,
+[data-theme='light'] .hero-preview-badge--interviews-2 {
+  color: #0369a1;
+  background: rgba(224, 242, 254, 0.9);
+}

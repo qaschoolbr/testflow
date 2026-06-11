@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestFlow MongoDB — Database Training Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/web/css/landing.css" />
+  <link rel="stylesheet" href="/mongodb/css/landing.css" />
+</head>
+<body data-page="mongodb-landing" class="landing-page mongodb-portal">
+  <a href="#main-content" class="skip-link" data-testid="skip-to-content">Skip to content</a>
+
+  <div class="landing-bg" aria-hidden="true">
+    <div class="landing-bg-glow landing-bg-glow--1"></div>
+    <div class="landing-bg-glow landing-bg-glow--2"></div>
+    <div class="landing-bg-grid"></div>
+  </div>
+
+  <header class="landing-header" data-testid="mongodb-landing-header">
+    <div class="landing-header-inner">
+      <div class="landing-header-start">
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/mongodb/" class="logo" data-testid="mongodb-logo">
+          <span class="logo-mark" aria-hidden="true">DB</span>
+          TestFlow MongoDB
+        </a>
+      </div>
+      <nav class="landing-nav" aria-label="TestFlow MongoDB navigation">
+        <a href="#pages" data-testid="nav-pages">App map</a>
+        <a href="#workflow" data-testid="nav-workflow">Workflow</a>
+        <a href="#collections" data-testid="nav-collections">Collections</a>
+        <a href="#commands" data-testid="nav-commands">Commands</a>
+        <a href="#api" data-testid="nav-api">API</a>
+        <a href="#journey" data-testid="nav-journey">Journey</a>
+        <a href="#snippets" data-testid="nav-snippets">Snippets</a>
+        <a href="/mongodb/playground.html" class="btn btn-primary landing-nav-cta" data-testid="nav-playground">Open playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-testid="mongodb-hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-testid="mongodb-hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            MongoDB training portal · <code>/mongodb/</code>
+          </p>
+          <h1>Practice database automation,<br /><span class="hero-gradient-text">real MongoDB queries</span></h1>
+          <p class="hero-lead">
+            In-memory MongoDB with seeded collections — run find, insert, update, delete,
+            and aggregation pipelines via the playground UI or REST API.
+          </p>
+          <div class="hero-actions">
+            <a href="/mongodb/playground.html" class="btn btn-primary btn-lg" data-testid="hero-playground-btn">Open playground</a>
+            <a href="#api" class="btn btn-secondary btn-lg" data-testid="hero-api-btn">API reference</a>
+          </div>
+        </div>
+
+        <div class="hero-preview" data-testid="mongodb-hero-preview" aria-hidden="true">
+          <div class="hero-preview-art">
+            <img
+              src="/mongodb/img/hero-mongodb.svg"
+              data-hero-dark="/mongodb/img/hero-mongodb.svg"
+              data-hero-light="/mongodb/img/hero-mongodb-light.svg"
+              alt="Illustration of MongoDB collections with find and aggregate queries"
+              class="portal-hero-img"
+              loading="eager"
+            />
+            <div class="hero-preview-badge hero-preview-badge--mongo-1" data-testid="mongodb-hero-badge-ops">10 operations</div>
+            <div class="hero-preview-badge hero-preview-badge--mongo-2" data-testid="mongodb-hero-badge-memory">In-memory</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="TestFlow MongoDB highlights" data-testid="mongodb-stats-strip">
+      <div class="stats-strip-inner">
+        <div class="stat-item" data-testid="stat-collections"><strong>3</strong><span>Collections</span></div>
+        <div class="stat-item" data-testid="stat-ops"><strong>10</strong><span>Operations</span></div>
+        <div class="stat-item" data-testid="stat-api"><strong>3</strong><span>API routes</span></div>
+        <div class="stat-item" data-testid="stat-memory"><strong>RAM</strong><span>memory-server</span></div>
+      </div>
+    </section>
+
+    <section class="frameworks" aria-labelledby="mongodb-tools-heading" data-testid="mongodb-tools-section">
+      <div class="section-inner">
+        <p id="mongodb-tools-heading" class="section-eyebrow">Automate MongoDB with</p>
+        <div class="framework-badges">
+          <span class="framework-badge" data-testid="fw-playwright">Playwright API</span>
+          <span class="framework-badge" data-testid="fw-pytest">pytest + httpx</span>
+          <span class="framework-badge" data-testid="fw-pymongo">PyMongo</span>
+          <span class="framework-badge" data-testid="fw-supertest">Supertest</span>
+          <span class="framework-badge" data-testid="fw-postman">Postman</span>
+        </div>
+        <p class="mongodb-formats-note">
+          Collection metadata via <code>GET /api/mongodb/meta</code> — reset seed data with
+          <code>POST /api/mongodb/reset</code> between test runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="pages" class="features mongodb-pages-map" aria-labelledby="pages-heading" data-testid="mongodb-pages-section">
+      <div class="section-inner mongodb-pages-map-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">App map</p>
+          <h2 id="pages-heading">All resources in TestFlow MongoDB</h2>
+          <p class="section-subtitle">
+            Portal docs and interactive playground under <code>/mongodb/</code> —
+            execute queries via <code>POST /api/mongodb/run</code>.
+          </p>
+        </div>
+
+        <div class="mongodb-pages-row" data-testid="mongodb-pages-row">
+          <a href="/mongodb/" class="feature-card feature-card--link" data-testid="page-portal">
+            <span class="mongodb-page-tag" data-testid="pages-group-portal">Portal</span>
+            <div class="feature-icon feature-icon--nav" aria-hidden="true">🏠</div>
+            <h3>MongoDB home</h3>
+            <p>Collection catalog, operations, API reference, and training path.</p>
+            <code class="page-path">/mongodb/</code>
+          </a>
+          <a href="/mongodb/playground.html" class="feature-card feature-card--link" data-testid="page-playground">
+            <span class="mongodb-page-tag" data-testid="pages-group-lab">Lab</span>
+            <div class="feature-icon feature-icon--data" aria-hidden="true">⌨️</div>
+            <h3>Playground</h3>
+            <p>Query builder, 8 presets, JSON editors for filter/document/update/pipeline, live results.</p>
+            <code class="page-path">/mongodb/playground.html</code>
+          </a>
+        </div>
+
+        <p class="pages-note mongodb-pages-note" data-testid="pages-note">
+          Database <code>testflow_sandbox</code> runs via <code>mongodb-memory-server</code> on server start —
+          no Docker required. Use <code>POST /api/mongodb/reset</code> to restore seed data between test runs.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow" class="features features--compact" aria-labelledby="workflow-heading" data-testid="mongodb-workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Workflow</p>
+          <h2 id="workflow-heading">Meta → query → reset</h2>
+          <p class="section-subtitle">
+            Inspect seeded collections, run operations via REST, then reset to seed state in test teardown.
+          </p>
+        </div>
+
+        <div class="mongodb-workflow-panel" data-testid="workflow-panel">
+          <div class="mongodb-flow-grid">
+            <article class="mongodb-flow-card" data-testid="flow-step-1">
+              <span class="mongodb-flow-step">1</span>
+              <h3>Inspect meta</h3>
+              <p>Fetch <code>GET /api/mongodb/meta</code> — collections, operations, live doc counts.</p>
+              <p class="mongodb-flow-response">Confirm seed data before writing assertions.</p>
+            </article>
+            <article class="mongodb-flow-card" data-testid="flow-step-2">
+              <span class="mongodb-flow-step">2</span>
+              <h3>Run query</h3>
+              <p>POST to <code>/api/mongodb/run</code> with operation, collection, and filter/document.</p>
+              <p class="mongodb-flow-response">Use find, insert, update, delete, or aggregate pipelines.</p>
+            </article>
+            <article class="mongodb-flow-card" data-testid="flow-step-3">
+              <span class="mongodb-flow-step">3</span>
+              <h3>Reset seed</h3>
+              <p>Call <code>POST /api/mongodb/reset</code> in teardown between isolated test runs.</p>
+              <p class="mongodb-flow-response">Restores users, products, and orders to startup state.</p>
+            </article>
+          </div>
+          <div class="mongodb-chip-grid">
+            <div class="mongodb-chip" data-testid="chip-meta"><strong>Meta</strong><span>GET /api/mongodb/meta</span></div>
+            <div class="mongodb-chip" data-testid="chip-run"><strong>Run</strong><span>POST /api/mongodb/run</span></div>
+            <div class="mongodb-chip" data-testid="chip-reset"><strong>Reset</strong><span>POST /api/mongodb/reset</span></div>
+            <div class="mongodb-chip" data-testid="chip-playground"><strong>Playground</strong><span>/mongodb/playground.html</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections" class="features features--compact" aria-labelledby="collections-heading" data-testid="mongodb-collections-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Seed data</p>
+          <h2 id="collections-heading">Collections &amp; operations</h2>
+          <p class="section-subtitle">Seeded on startup — counts reset when you call <code>/api/mongodb/reset</code>.</p>
+        </div>
+
+        <div class="mongo-query-compare" data-testid="query-compare">
+          <article class="mongo-query-card mongo-query-card--find" data-testid="query-find">
+            <div class="mongo-query-card-head">
+              <span class="mongo-query-badge">find</span>
+              <code class="mongo-query-endpoint">users · filter</code>
+            </div>
+            <pre>db.users.find({ role: "admin" })
+→ [{ name: "Alice QA", role: "admin" }]
+→ simple filter assertions</pre>
+            <p class="mongo-query-desc">Use for document lookup, role filters, and count assertions.</p>
+          </article>
+          <span class="mongo-query-vs" aria-hidden="true">vs</span>
+          <article class="mongo-query-card mongo-query-card--aggregate" data-testid="query-aggregate">
+            <div class="mongo-query-card-head">
+              <span class="mongo-query-badge mongo-query-badge--aggregate">aggregate</span>
+              <code class="mongo-query-endpoint">orders · pipeline</code>
+            </div>
+            <pre>db.orders.aggregate([
+  { $group: { _id: "$productId", total: { $sum: "$quantity" } } }
+])
+→ grouped results by productId</pre>
+            <p class="mongo-query-desc">Practice pipeline stages — $match, $group, $project.</p>
+          </article>
+        </div>
+
+        <h3 class="pages-group-label" data-testid="col-group-collections">Collections</h3>
+        <div class="collection-grid">
+          <div class="collection-chip" data-testid="col-users">
+            <strong>users</strong>
+            <span>3 docs · id, name, email, role, active</span>
+          </div>
+          <div class="collection-chip" data-testid="col-products">
+            <strong>products</strong>
+            <span>3 docs · id, name, price, category</span>
+          </div>
+          <div class="collection-chip" data-testid="col-orders">
+            <strong>orders</strong>
+            <span>2 docs · id, productId, quantity, total, status</span>
+          </div>
+        </div>
+
+        <h3 id="commands" class="pages-group-label mongo-op-group-label" data-testid="col-group-operations">Allowed operations</h3>
+        <div class="mongo-op-grid">
+          <article class="mongo-op-card" data-testid="op-read"><h4>Read</h4><pre>find, findOne, countDocuments</pre></article>
+          <article class="mongo-op-card" data-testid="op-write"><h4>Write</h4><pre>insertOne, insertMany</pre></article>
+          <article class="mongo-op-card" data-testid="op-update"><h4>Update</h4><pre>updateOne, updateMany</pre></article>
+          <article class="mongo-op-card" data-testid="op-delete"><h4>Delete</h4><pre>deleteOne, deleteMany</pre></article>
+          <article class="mongo-op-card" data-testid="op-aggregate"><h4>Aggregate</h4><pre>aggregate (pipeline array)</pre></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="features features--compact" aria-labelledby="api-heading" data-testid="mongodb-api-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">REST API</p>
+          <h2 id="api-heading">MongoDB portal endpoints</h2>
+          <p class="section-subtitle">Scoped to this portal — not part of the TestFlow REST catalog at <code>/api/</code>.</p>
+        </div>
+        <div class="mongodb-endpoint-grid">
+          <article class="endpoint-card" data-testid="api-meta">
+            <div>
+              <span class="endpoint-method method-get">GET</span>
+              <span class="endpoint-path">/api/mongodb/meta</span>
+            </div>
+            <p>Database name, URI hint, allowed collections/operations, live doc counts.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-run">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/mongodb/run</span>
+            </div>
+            <p>Body: <code>operation</code>, <code>collection</code>, <code>filter</code>, plus document/update/pipeline as needed.</p>
+          </article>
+          <article class="endpoint-card" data-testid="api-reset">
+            <div>
+              <span class="endpoint-method method-post">POST</span>
+              <span class="endpoint-path">/api/mongodb/reset</span>
+            </div>
+            <p>Restore all collections to seed data — use in test teardown.</p>
+          </article>
+        </div>
+        <p class="mongodb-formats-note mongodb-formats-note--center">
+          Interactive UI: <strong><a href="/mongodb/playground.html">/mongodb/playground.html</a></strong> —
+          query builder with presets and live JSON results.
+        </p>
+      </div>
+    </section>
+
+    <section id="journey" class="features" aria-labelledby="journey-heading" data-testid="mongodb-journey-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Training path</p>
+          <h2 id="journey-heading">From find to aggregate</h2>
+          <p class="section-subtitle">Run each step in the playground or via <code>POST /api/mongodb/run</code>.</p>
+        </div>
+        <div class="mongodb-journey-steps" data-testid="mongodb-journey-steps">
+          <article class="journey-step">
+            <span class="journey-step-num">1</span>
+            <h4><a href="/mongodb/playground.html">Find all</a></h4>
+            <p><code>find</code> on users — empty filter</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">2</span>
+            <h4>Filter</h4>
+            <p><code>find</code> with <code>{ role: "admin" }</code></p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">3</span>
+            <h4>Count</h4>
+            <p><code>countDocuments</code> — assert seed size</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">4</span>
+            <h4>Insert</h4>
+            <p><code>insertOne</code> test document</p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">5</span>
+            <h4>Update</h4>
+            <p><code>updateOne</code> with <code>$set</code></p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">6</span>
+            <h4>Aggregate</h4>
+            <p>Group orders by <code>productId</code></p>
+          </article>
+          <article class="journey-step">
+            <span class="journey-step-num">7</span>
+            <h4>Delete &amp; reset</h4>
+            <p><code>deleteOne</code> → <code>POST /api/mongodb/reset</code></p>
+          </article>
+        </div>
+        <div class="journey-cta">
+          <a href="/mongodb/playground.html" class="btn btn-primary btn-lg" data-testid="journey-playground-btn">Open playground →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets" class="features features--compact" aria-labelledby="automation-heading" data-testid="mongodb-automation-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Code examples</p>
+          <h2 id="automation-heading">Example test code</h2>
+          <p class="section-subtitle">Reset seed data in <code>afterEach</code> for isolated test runs.</p>
+        </div>
+        <div class="mongodb-snippet-grid">
+          <article class="snippet-card" data-testid="example-playwright">
+            <div class="snippet-card-header">Playwright API</div>
+            <pre>const res = await request.post('/api/mongodb/run', {
+  data: {
+    operation: 'find',
+    collection: 'users',
+    filter: { role: 'admin' },
+  },
+})
+const body = await res.json()
+expect(body.result).toHaveLength(1)
+
+await request.post('/api/mongodb/reset')</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pytest">
+            <div class="snippet-card-header">pytest + httpx</div>
+            <pre>def test_mongo_find(client):
+    r = client.post("/api/mongodb/run", json={
+        "operation": "countDocuments",
+        "collection": "users",
+        "filter": {},
+    })
+    assert r.json()["count"] == 3
+
+def test_teardown(client):
+    client.post("/api/mongodb/reset")</pre>
+          </article>
+          <article class="snippet-card" data-testid="example-pymongo">
+            <div class="snippet-card-header">Meta + REST wrapper</div>
+            <pre># Prefer POST /api/mongodb/run in CI
+meta = client.get("/api/mongodb/meta").json()
+assert meta["database"] == "testflow_sandbox"
+assert "find" in meta["operations"]
+
+# Direct PyMongo: read URI from meta when needed</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-testid="mongodb-cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <h2>No Docker required</h2>
+          <p><code>mongodb-memory-server</code> starts automatically with <code>npm start</code> — query from the playground or your test suite.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="/mongodb/playground.html" class="btn btn-primary btn-lg" data-testid="cta-playground-btn">Open playground</a>
+          <a href="/" class="btn btn-secondary btn-lg" data-testid="cta-catalog-btn">← QA hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" data-testid="mongodb-page-footer">
+    <div class="landing-footer-inner">
+      <div class="landing-footer-brand">
+        <span class="logo-mark logo-mark--sm">DB</span>
+        TestFlow MongoDB
+      </div>
+      <p class="landing-footer-meta">
+        Database: <code>testflow_sandbox</code> · Run: <code>POST /api/mongodb/run</code>
+      </p>
+      <nav class="landing-footer-links" aria-label="Footer links">
+        <a href="/mongodb/playground.html">Playground</a>
+        <a href="/api/mongodb/meta">API meta JSON</a>
+        <a href="/">← QA hub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
