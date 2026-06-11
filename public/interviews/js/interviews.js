@@ -18,6 +18,30 @@ const DIFFICULTY = {
   senior: { label: 'Sênior', testId: 'diff-senior' },
 }
 
+function getCategories() {
+  return typeof InterviewsLocale !== 'undefined'
+    ? InterviewsLocale.getCategoriesMeta()
+    : CATEGORIES
+}
+
+function getDifficulty() {
+  return typeof InterviewsLocale !== 'undefined'
+    ? InterviewsLocale.getDifficultyMeta()
+    : DIFFICULTY
+}
+
+function localizeQuestion(item) {
+  return typeof InterviewsLocale !== 'undefined'
+    ? InterviewsLocale.resolveQuestion(item)
+    : item
+}
+
+function uiStrings() {
+  return typeof InterviewsLocale !== 'undefined'
+    ? InterviewsLocale.strings()
+    : { expectedAnswer: 'Resposta esperada', keyPoints: 'Pontos-chave', interviewTip: 'Dica para entrevista', emptyState: 'Nenhuma pergunta encontrada.', countFiltered: (n, t) => `${n} de ${t}`, countTotal: (t) => `${t} perguntas`, filtersPrefix: 'Filtros:', searchFilter: (q) => `busca: "${q}"` }
+}
+
 const QUESTIONS_CORE = [
   {
     id: 'fund-1',
@@ -485,24 +509,27 @@ function escapeHtml(str) {
 
 function getFilteredQuestions() {
   const q = searchQuery.trim().toLowerCase()
+  const categories = getCategories()
   return QUESTIONS.filter((item) => {
     if (activeCategory !== 'all' && item.category !== activeCategory) return false
     if (activeDifficulty !== 'all' && item.difficulty !== activeDifficulty) return false
     if (!q) return true
+    const localized = localizeQuestion(item)
     const haystack = [
-      item.question,
-      item.answer,
-      item.tip || '',
-      ...(item.bullets || []),
-      CATEGORIES[item.category]?.label || '',
+      localized.question,
+      localized.answer,
+      localized.tip || '',
+      ...(localized.bullets || []),
+      categories[item.category]?.label || '',
     ].join(' ').toLowerCase()
     return haystack.includes(q)
   })
 }
 
 function renderCategoryChips(container) {
+  const categories = getCategories()
   container.replaceChildren()
-  Object.entries(CATEGORIES).forEach(([key, meta]) => {
+  Object.entries(categories).forEach(([key, meta]) => {
     const btn = document.createElement('button')
     btn.type = 'button'
     btn.className = `interviews-chip${activeCategory === key ? ' is-active' : ''}`
@@ -515,8 +542,9 @@ function renderCategoryChips(container) {
 }
 
 function renderDifficultyChips(container) {
+  const difficulty = getDifficulty()
   container.replaceChildren()
-  Object.entries(DIFFICULTY).forEach(([key, meta]) => {
+  Object.entries(difficulty).forEach(([key, meta]) => {
     const btn = document.createElement('button')
     btn.type = 'button'
     btn.className = `interviews-chip${activeDifficulty === key ? ' is-active' : ''}`
@@ -533,10 +561,12 @@ function hasActiveFilters() {
 }
 
 function getActiveFilterLabels() {
+  const categories = getCategories()
+  const difficulty = getDifficulty()
   const labels = []
-  if (activeCategory !== 'all') labels.push(CATEGORIES[activeCategory]?.label || activeCategory)
-  if (activeDifficulty !== 'all') labels.push(DIFFICULTY[activeDifficulty]?.label || activeDifficulty)
-  if (searchQuery.trim()) labels.push(`busca: "${searchQuery.trim()}"`)
+  if (activeCategory !== 'all') labels.push(categories[activeCategory]?.label || activeCategory)
+  if (activeDifficulty !== 'all') labels.push(difficulty[activeDifficulty]?.label || activeDifficulty)
+  if (searchQuery.trim()) labels.push(uiStrings().searchFilter(searchQuery.trim()))
   return labels
 }
 
@@ -561,15 +591,18 @@ function renderQuestions() {
   const clearBtn = document.getElementById('interviews-clear-filters')
   const filtered = getFilteredQuestions()
   const total = QUESTIONS.length
+  const s = uiStrings()
+  const categories = getCategories()
+  const difficulty = getDifficulty()
 
   if (meta) {
     meta.replaceChildren()
     const count = document.createElement('span')
     count.dataset.testid = 'interviews-count'
     if (hasActiveFilters() && filtered.length !== total) {
-      count.innerHTML = `<strong>${filtered.length}</strong> de <strong>${total}</strong> perguntas exibidas`
+      count.innerHTML = s.countFiltered(filtered.length, total)
     } else {
-      count.innerHTML = `<strong>${total}</strong> perguntas no acervo`
+      count.innerHTML = s.countTotal(total)
     }
     meta.appendChild(count)
 
@@ -578,7 +611,7 @@ function renderQuestions() {
       const hint = document.createElement('span')
       hint.className = 'interviews-meta-filters'
       hint.dataset.testid = 'interviews-active-filters'
-      hint.textContent = `Filtros: ${labels.join(' · ')}`
+      hint.textContent = `${s.filtersPrefix} ${labels.join(' · ')}`
       meta.appendChild(hint)
     }
   }
@@ -593,12 +626,13 @@ function renderQuestions() {
     const empty = document.createElement('div')
     empty.className = 'interviews-empty'
     empty.dataset.testid = 'interviews-empty'
-    empty.textContent = 'Nenhuma pergunta encontrada. Tente outro filtro ou termo de busca.'
+    empty.textContent = s.emptyState
     list.appendChild(empty)
     return
   }
 
   filtered.forEach((item, index) => {
+    const localized = localizeQuestion(item)
     const isOpen = openQuestionId === item.id
     const card = document.createElement('article')
     card.className = `interview-card${isOpen ? ' is-open' : ''}${openQuestionId === item.id ? ' is-highlight' : ''}`
@@ -621,18 +655,18 @@ function renderQuestions() {
 
     const questionEl = document.createElement('p')
     questionEl.className = 'interview-card-question'
-    questionEl.textContent = item.question
+    questionEl.textContent = localized.question
 
     const badges = document.createElement('div')
     badges.className = 'interview-card-badges'
 
     const catBadge = document.createElement('span')
     catBadge.className = 'interview-badge interview-badge--category'
-    catBadge.textContent = CATEGORIES[item.category]?.label || item.category
+    catBadge.textContent = categories[item.category]?.label || item.category
 
     const diffBadge = document.createElement('span')
     diffBadge.className = `interview-badge interview-badge--${item.difficulty}`
-    diffBadge.textContent = DIFFICULTY[item.difficulty]?.label || item.difficulty
+    diffBadge.textContent = difficulty[item.difficulty]?.label || item.difficulty
 
     badges.append(catBadge, diffBadge)
     head.append(questionEl, badges)
@@ -652,16 +686,16 @@ function renderQuestions() {
     const answerBlock = document.createElement('div')
     answerBlock.className = 'interview-answer-block'
     const answerTitle = document.createElement('h4')
-    answerTitle.textContent = 'Resposta esperada'
+    answerTitle.textContent = s.expectedAnswer
     const answerP = document.createElement('p')
-    answerP.textContent = item.answer
+    answerP.textContent = localized.answer
     answerBlock.append(answerTitle, answerP)
 
-    if (item.bullets?.length) {
+    if (localized.bullets?.length) {
       const bulletsTitle = document.createElement('h4')
-      bulletsTitle.textContent = 'Pontos-chave'
+      bulletsTitle.textContent = s.keyPoints
       const ul = document.createElement('ul')
-      item.bullets.forEach((bullet) => {
+      localized.bullets.forEach((bullet) => {
         const li = document.createElement('li')
         li.textContent = bullet
         ul.appendChild(li)
@@ -669,11 +703,11 @@ function renderQuestions() {
       answerBlock.append(bulletsTitle, ul)
     }
 
-    if (item.tip) {
+    if (localized.tip) {
       const tip = document.createElement('div')
       tip.className = 'interview-tip'
       tip.dataset.testid = `interview-tip-${item.id}`
-      tip.innerHTML = `<strong>Dica para entrevista:</strong> ${escapeHtml(item.tip)}`
+      tip.innerHTML = `<strong>${escapeHtml(s.interviewTip)}:</strong> ${escapeHtml(localized.tip)}`
       answerBlock.appendChild(tip)
     }
 
@@ -694,6 +728,9 @@ function renderQuestions() {
 
 function syncUrl() {
   const params = new URLSearchParams()
+  if (typeof InterviewsLocale !== 'undefined' && InterviewsLocale.getLocale() === 'pt') {
+    params.set('lang', 'pt')
+  }
   if (activeCategory !== 'all') params.set('category', activeCategory)
   if (activeDifficulty !== 'all') params.set('level', activeDifficulty)
   if (openQuestionId) params.set('q', openQuestionId)
@@ -705,17 +742,42 @@ function syncUrl() {
 
 function readUrlParams() {
   const params = new URLSearchParams(window.location.search)
+  const lang = params.get('lang')
+  if (typeof InterviewsLocale !== 'undefined' && (lang === 'en' || lang === 'pt')) {
+    InterviewsLocale.setLocale(lang, { skipStorage: true })
+  }
   const category = params.get('category')
   const level = params.get('level')
   const q = params.get('q')
   const search = params.get('search')
-  if (category && CATEGORIES[category]) activeCategory = category
-  if (level && DIFFICULTY[level]) activeDifficulty = level
+  const categories = getCategories()
+  const difficulty = getDifficulty()
+  if (category && categories[category]) activeCategory = category
+  if (level && difficulty[level]) activeDifficulty = level
   if (q && QUESTIONS.some((item) => item.id === q)) openQuestionId = q
   if (search) searchQuery = search
 }
 
+function switchLocale() {
+  if (typeof InterviewsLocale === 'undefined') return
+  InterviewsLocale.toggleLocale()
+  InterviewsLocale.applyStaticText()
+  const categoryContainer = document.getElementById('interviews-category-chips')
+  const difficultyContainer = document.getElementById('interviews-difficulty-chips')
+  renderCategoryChips(categoryContainer)
+  renderDifficultyChips(difficultyContainer)
+  syncUrl()
+  renderQuestions()
+}
+
 function initInterviews() {
+  if (typeof QUESTIONS_EN !== 'undefined' && typeof InterviewsLocale !== 'undefined') {
+    InterviewsLocale.setEnQuestions(QUESTIONS_EN)
+  }
+  if (typeof InterviewsLocale !== 'undefined') {
+    InterviewsLocale.applyStaticText()
+  }
+
   readUrlParams()
 
   const categoryContainer = document.getElementById('interviews-category-chips')
@@ -724,6 +786,9 @@ function initInterviews() {
   const expandBtn = document.getElementById('interviews-expand-all')
   const collapseBtn = document.getElementById('interviews-collapse-all')
   const clearFiltersBtn = document.getElementById('interviews-clear-filters')
+  const langToggle = document.getElementById('interviews-lang-toggle')
+
+  langToggle?.addEventListener('click', switchLocale)
 
   renderCategoryChips(categoryContainer)
   renderDifficultyChips(difficultyContainer)
@@ -794,7 +859,10 @@ function initInterviews() {
   if (statCategories) statCategories.textContent = String(Object.keys(CATEGORIES).length - 1)
 
   const heroBadgeCount = document.querySelector('[data-testid="interviews-hero-badge-count"]')
-  if (heroBadgeCount) heroBadgeCount.textContent = `${QUESTIONS.length} perguntas`
+  if (heroBadgeCount) {
+    const s = typeof InterviewsLocale !== 'undefined' ? InterviewsLocale.strings() : null
+    heroBadgeCount.textContent = s?.heroBadgeCount ?? `${QUESTIONS.length} questions`
+  }
 }
 
 document.addEventListener('DOMContentLoaded', initInterviews)

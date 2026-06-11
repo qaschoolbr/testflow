@@ -6,7 +6,7 @@ import { BULK_QUESTIONS } from './interviews-bulk-data.mjs'
 import { buildTemplateQuestions } from './interviews-templates.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const outPath = path.join(__dirname, '../public/interviews/js/interviews-questions-extra.js')
+const outPath = path.join(__dirname, '../../public/interviews/js/interviews-questions-extra.js')
 
 const TARGET_EXTRA = 466 // 500 total − 34 core questions in interviews.js
 const CORE_COUNT = 34

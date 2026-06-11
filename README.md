@@ -1,22 +1,48 @@
-# Automation Sandbox
+# TestFlow
 
-Demo web page and mock REST API for practicing test automation across multiple frameworks.
+Plataforma de treino para QA: portais interativos, APIs mock e labs práticos para Cypress, Playwright, pytest, REST Assured e mais.
 
-**Use this as a shared target** when creating separate automation projects (Cypress, Playwright, pytest, REST Assured, Vitest, etc.).
+Repositório: [github.com/qaschoolbr/testflow](https://github.com/qaschoolbr/testflow)
+
+**Use como alvo compartilhado** ao criar projetos de automação separados (E2E, API, performance, segurança, etc.).
+
+---
+
+## Banco de entrevistas / Interview prep (500 Q&A)
+
+Material completo para preparação de entrevistas de QA — respostas, níveis (Júnior / Pleno / Sênior), categorias e dicas. **500 perguntas** em português e inglês (portal + markdown).
+
+| Idioma | Portal interativo | Markdown (500 Q&A) | GitHub |
+|--------|---------------------|--------------------|--------|
+| **English (default)** | [localhost:5050/interviews/](http://localhost:5050/interviews/) | [`QA-INTERVIEW-PREP-EN.md`](public/interviews/QA-INTERVIEW-PREP-EN.md) | [View on GitHub](https://github.com/qaschoolbr/testflow/blob/main/public/interviews/QA-INTERVIEW-PREP-EN.md) |
+| **Português** | [localhost:5050/interviews/?lang=pt](http://localhost:5050/interviews/?lang=pt) | [`QA-INTERVIEW-PREP.md`](public/interviews/QA-INTERVIEW-PREP.md) | [View on GitHub](https://github.com/qaschoolbr/testflow/blob/main/public/interviews/QA-INTERVIEW-PREP.md) |
+
+Regenerar após editar perguntas:
+
+```bash
+npm run generate:interviews-extra   # se alterou fontes PT
+npm run generate:interviews-en      # atualiza JS EN (usa cache + core overrides)
+npm run generate:interviews-md      # gera QA-INTERVIEW-PREP.md + QA-INTERVIEW-PREP-EN.md
+npm run validate:interviews-en      # falha se ainda houver PT no conteúdo EN
+```
+
+---
 
 ## Quick Start
 
 ```bash
-cd ~/personal/automation-sandbox
+git clone https://github.com/qaschoolbr/testflow.git
+cd testflow
 npm install
 npm start
 ```
 
-Open **http://localhost:5050** — mega landing with all 19 portals. Classic widget catalog at **/widgets/**.
+Open **http://localhost:5050** — mega landing with all portals. Classic widget catalog at **/widgets/**.
 
 | Resource | URL |
 |----------|-----|
 | **QA hub (catalog home)** | **http://localhost:5050/** |
+| **Interview prep (500 Q&A)** | **http://localhost:5050/interviews/** (EN) · [PT `?lang=pt`](http://localhost:5050/interviews/?lang=pt) · [Markdown EN](public/interviews/QA-INTERVIEW-PREP-EN.md) · [Markdown PT](public/interviews/QA-INTERVIEW-PREP.md) |
 | **Widget catalog** | **http://localhost:5050/widgets/** |
 | **Multi-page app (TestFlow)** | **http://localhost:5050/web/** |
 | **API training portal** | **http://localhost:5050/api/** |
@@ -36,6 +62,16 @@ Open **http://localhost:5050** — mega landing with all 19 portals. Classic wid
 | **Contract testing (Pact)** | **http://localhost:5050/contracts/** |
 | **MFA / 2FA TOTP lab** | **http://localhost:5050/mfa/** |
 | **Flaky UI lab** | **http://localhost:5050/stability/** |
+| **Cypress training** | **http://localhost:5050/cypress/** |
+| **Playwright training** | **http://localhost:5050/playwright/** |
+| **Pytest training** | **http://localhost:5050/pytest/** |
+| **REST Assured training** | **http://localhost:5050/restassured/** |
+| **Security testing lab** | **http://localhost:5050/security/** |
+| **CI/CD templates** | **http://localhost:5050/cicd/** |
+| **BDD / Gherkin lab** | **http://localhost:5050/bdd/** |
+| **E-commerce shop (E2E flows)** | **http://localhost:5050/shop/** |
+| **QA career roadmap** | **http://localhost:5050/roadmap/** |
+| **Test pyramid guide** | **http://localhost:5050/pyramid/** |
 | GraphiQL playground | http://localhost:5050/graphql/playground.html |
 | MongoDB query UI | http://localhost:5050/mongodb/playground.html |
 | OAuth lab UI | http://localhost:5050/oauth/lab.html |
@@ -484,11 +520,11 @@ GET    /api/stability/meta        → Flaky scenario catalog
 
 ## Example: separate automation projects
 
-Create sibling folders under `~/personal/`:
+Clone TestFlow once and point your test repos at `http://localhost:5050`:
 
 ```
-~/personal/
-├── automation-sandbox/     ← this repo (app under test)
+~/projects/
+├── testflow/              ← this repo (app under test)
 ├── tests-cypress/
 ├── tests-playwright/
 ├── tests-pytest/
@@ -584,143 +620,44 @@ given()
 ## Folder Structure
 
 ```
-automation-sandbox/
-├── server.js           # Express: static files + mock API
-├── oauth-setup.js      # OAuth clients, grants, token logic
-├── redis-setup.js      # In-memory Redis simulator
-├── perf-setup.js       # Performance scenario handlers
-├── kafka-setup.js      # In-memory Kafka simulator
-├── files-setup.js      # File upload registry + storage
-├── ws-setup.js         # WebSocket server + rooms
-├── docker-setup.js     # In-memory Docker CLI simulator
-├── pact-setup.js       # Pact-style contract broker
-├── mfa-setup.js        # TOTP MFA simulator
-├── stability-setup.js  # Flaky scenario metadata
+testflow/
+├── server.js              # Entry point → src/server.js
 ├── package.json
 ├── README.md
-└── public/
-    ├── index.html      # Single-page catalog
-    ├── iframe.html
-    ├── css/styles.css
-    ├── js/app.js
-    └── web/            # Multi-page TestFlow app
-        ├── index.html
-        ├── login.html
-        ├── dashboard.html
-        ├── team.html
-        ├── settings.html
-        ├── components.html
-        ├── activity.html
-        ├── advanced.html
-        ├── css/site.css
-        └── js/
-            ├── site-core.js
-            └── site-pages.js
-    └── api/            # API training portal
-        ├── index.html      # Landing (same layout as /web)
-        ├── docs.html       # Swagger UI
-        ├── openapi.yaml    # OpenAPI 3.0 spec
-        └── css/api.css
-    └── mobile/         # Mobile Appium training app
-        ├── index.html      # Landing + Appium guide
-        ├── login.html
-        ├── home.html
-        ├── feed.html
-        ├── gestures.html
-        ├── profile.html
-        ├── manifest.json   # PWA manifest
-        ├── css/
-        │   ├── mobile.css
-        │   └── landing.css
-        └── js/
-            ├── mobile-core.js
-            └── mobile-pages.js
-    └── a11y/           # Accessibility training lab
-        ├── index.html      # Landing + WCAG catalog
-        ├── lab.html        # Intentional violations + axe scan
-        ├── fixed.html      # Corrected patterns
-        ├── css/
-        │   ├── a11y.css
-        │   └── landing.css
-        └── js/
-            └── a11y-lab.js
-    └── i18n/           # Internationalization training lab
-        ├── index.html
-        ├── lab.html
-        ├── css/
-        │   ├── i18n.css
-        │   └── landing.css
-        └── js/
-            ├── i18n-core.js
-            └── i18n-lab.js
-    └── graphql/        # GraphQL training portal
-        ├── index.html
-        ├── playground.html   # GraphiQL
-        ├── schema.graphql
-        └── css/
-            └── graphql.css
-    └── mongodb/        # MongoDB training playground
-        ├── index.html
-        ├── playground.html
-        ├── css/
-        │   ├── mongodb.css
-        │   └── landing.css
-        └── js/
-            └── playground.js
-    └── visual/         # Visual regression training lab
-        ├── index.html
-        ├── baseline.html
-        ├── changed.html
-        ├── playground.html
-        ├── css/
-        │   ├── visual.css
-        │   └── landing.css
-        └── js/
-            └── visual-lab.js
-    └── oauth/          # OAuth & token training lab
-        ├── index.html
-        ├── lab.html
-        ├── authorize.html
-        ├── callback.html
-        ├── css/
-        │   ├── oauth.css
-        │   └── landing.css
-        └── js/
-            └── oauth-lab.js
-    └── redis/          # Redis training playground
-        ├── index.html
-        ├── playground.html
-        ├── css/
-        └── js/
-    └── perf/           # Performance training lab
-        ├── index.html
-        ├── lab.html
-        └── css/
-    └── kafka/          # Kafka training playground
-        ├── index.html
-        ├── playground.html
-        └── css/
-    └── files/          # File upload training lab
-        ├── index.html
-        ├── lab.html
-        └── css/
-    └── ws/             # WebSocket training lab
-    └── docker/         # Docker CLI simulator portal
-    └── contracts/      # Pact contract testing portal
-    └── mfa/            # MFA TOTP lab
-    └── stability/      # Flaky UI training lab
-        ├── index.html
-        ├── lab.html
-        ├── css/
-        └── js/
-            └── lab.js
-uploads/                # Runtime file storage (gitignored)
+├── src/
+│   ├── server.js          # Express: static files + mock API
+│   ├── paths.js           # ROOT_DIR, PUBLIC_DIR, UPLOADS_DIR
+│   ├── data/
+│   │   ├── i18n-data.js
+│   │   └── graphql-schema.js
+│   └── modules/           # Portal/API simulators (one file per domain)
+│       ├── oauth-setup.js
+│       ├── redis-setup.js
+│       ├── mongodb-setup.js
+│       ├── files-setup.js
+│       ├── cypress-setup.js
+│       └── …
+├── scripts/
+│   └── interviews/        # Generators for interview question bank
+├── public/                # Static portals (19+ training areas)
+│   ├── index.html         # QA hub catalog
+│   ├── interviews/
+│   │   ├── QA-INTERVIEW-PREP.md      # 500 Q&A (PT)
+│   │   └── QA-INTERVIEW-PREP-EN.md   # 500 Q&A (EN)
+│   ├── css/
+│   ├── js/
+│   └── web/               # Multi-page TestFlow app
+└── uploads/               # Runtime file uploads (gitignored content)
 ```
 
 ## Technologies Used
 
 - Node.js, Express, CORS
 - Vanilla HTML/CSS/JS (no build step for the demo page)
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, PR guidelines, and how to update the interview question bank.
 
 ## License
 

@@ -1,12 +1,16 @@
 {
-  "name": "automation-sandbox",
+  "name": "testflow",
   "version": "1.0.0",
   "description": "Demo web page and mock API for practicing test automation (Cypress, Playwright, pytest, REST Assured, etc.)",
   "type": "module",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "generate:interviews-md": "node scripts/generate-interviews-markdown.mjs"
+    "generate:interviews-md": "node scripts/interviews/generate-interviews-markdown.mjs",
+    "generate:interviews-extra": "node scripts/interviews/generate-interviews-extra.mjs",
+    "generate:interviews-en": "node scripts/interviews/generate-interviews-en.mjs",
+    "generate:interviews-en-cache": "node scripts/interviews/generate-interviews-en-cache.mjs",
+    "validate:interviews-en": "node scripts/interviews/validate-en-translations.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",

@@ -1,14 +1,14 @@
 # QA Interview Prep — Banco de Perguntas
 
-> **500 perguntas** para preparação de entrevistas de QA (Manual, Automação, API, CI/CD, Performance, Segurança, Agile e Comportamental).
-> Conteúdo espelhado do portal interativo [`/interviews/`](/interviews/).
-> Gerado em **2026-06-11** via `scripts/generate-interviews-markdown.mjs`.
+> **TestFlow** (QA School) — 500 perguntas para preparação de entrevistas de QA (Manual, Automação, API, CI/CD, Performance, Segurança, Agile e Comportamental).
+> Conteúdo espelhado do portal interativo [`/interviews/`](/interviews/) · [`/interviews/?lang=en`](/interviews/?lang=en) para English.
+> Generated on **2026-06-11** via `scripts/interviews/generate-interviews-markdown.mjs`.
 
 ## Como usar
 
 - Estude por **categoria** ou **nível** usando o índice abaixo.
 - Cada pergunta inclui resposta esperada, pontos-chave e dica para impressionar o entrevistador.
-- No portal web, use deep-links como `?q=fund-1`, `?category=automation` ou `?level=senior`.
+- No portal web, use deep-links como `?q=fund-1`, `?category=automation`, `?level=senior` ou `?lang=en`.
 
 ## Índice por categoria
 
@@ -1684,7 +1684,7 @@ Framework prático para "o que automatizar?".
 
 **Resposta esperada**
 
-Ambiente isolado para experimentação — dados fictícios, sem impacto em prod. Automation Sandbox é exemplo para prática de QA.
+Ambiente isolado para experimentação — dados fictícios, sem impacto em prod. TestFlow é exemplo para prática de QA.
 
 **Pontos-chave**
 
@@ -12731,5 +12731,5 @@ Influence through metrics, mentoring, process improvements, cross-team initiativ
 
 ## Licença e compartilhamento
 
-Material de estudo do **Automation Sandbox**. Você pode compartilhar este arquivo com atribuição ao projeto.
+Material de estudo do **TestFlow** ([QA School](https://github.com/qaschoolbr/testflow)). Você pode compartilhar este arquivo com atribuição ao projeto.
 

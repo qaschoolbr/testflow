@@ -8,7 +8,7 @@ const IMAGE_CATALOG = {
   'redis:7.4.6': { size: '117MB', layers: 8 },
   'node:20-alpine': { size: '134MB', layers: 5 },
   'testcontainers/ryuk:0.7.0': { size: '15MB', layers: 3 },
-  'automation-sandbox:latest': { size: '89MB', layers: 12 },
+  'testflow:latest': { size: '89MB', layers: 12 },
   'mongo:7': { size: '738MB', layers: 10 },
 }
 
@@ -22,7 +22,7 @@ const COMPOSE_STACKS = {
   },
   'sandbox-stack': {
     services: [
-      { name: 'app', image: 'automation-sandbox:latest', ports: ['5050:5050'] },
+      { name: 'app', image: 'testflow:latest', ports: ['5050:5050'] },
     ],
   },
 }

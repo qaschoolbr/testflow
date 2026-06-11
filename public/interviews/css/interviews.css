@@ -75,6 +75,15 @@
   gap: 0.5rem;
 }
 
+.interviews-lang-toggle {
+  min-width: 5.5rem;
+  font-weight: 600;
+}
+
+.landing-nav .interviews-lang-toggle {
+  margin-right: 0.25rem;
+}
+
 .interviews-filter-chips {
   display: flex;
   flex-wrap: wrap;

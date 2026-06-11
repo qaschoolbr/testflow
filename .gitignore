@@ -24,6 +24,9 @@ Thumbs.db
 # Playwright MCP snapshots (local dev artifacts)
 .playwright-mcp/
 
+# Local dev artifacts (screenshots, scratch files)
+.dev/
+
 # Logs & debug
 *.log
 npm-debug.log*

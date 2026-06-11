@@ -1,10 +1,9 @@
 import fs from 'fs'
 import path from 'path'
 import crypto from 'crypto'
-import { fileURLToPath } from 'url'
+import { UPLOADS_DIR, ROOT_DIR } from '../paths.js'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const UPLOAD_DIR = path.join(__dirname, 'uploads')
+const UPLOAD_DIR = UPLOADS_DIR
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 const ALLOWED_MIME = new Set([
   'text/plain', 'text/csv', 'application/json', 'application/pdf',
@@ -46,7 +45,7 @@ function registerFile(meta) {
 
 export function getFilesMeta() {
   return {
-    uploadDir: UPLOAD_DIR.replace(__dirname, '.'),
+    uploadDir: UPLOAD_DIR.replace(ROOT_DIR, '.'),
     maxFileSizeBytes: MAX_FILE_SIZE,
     allowedMimeTypes: [...ALLOWED_MIME],
     fileCount: fileRegistry.size,

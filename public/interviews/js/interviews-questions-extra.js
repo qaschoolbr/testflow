@@ -2215,7 +2215,7 @@ const QUESTIONS_EXTRA = [
     "category": "fundamentals",
     "difficulty": "junior",
     "question": "O que é sandbox environment?",
-    "answer": "Ambiente isolado para experimentação — dados fictícios, sem impacto em prod. Automation Sandbox é exemplo para prática de QA.",
+    "answer": "Ambiente isolado para experimentação — dados fictícios, sem impacto em prod. TestFlow é exemplo para prática de QA.",
     "bullets": [
       "Resetável e reproduzível",
       "Paridade parcial com prod OK",

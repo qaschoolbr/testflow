@@ -1,5 +1,5 @@
 /**
- * Automation Sandbox — interactive behaviors for demo UI
+ * TestFlow — interactive behaviors for demo UI
  */
 
 const $ = (sel, root = document) => root.querySelector(sel)
