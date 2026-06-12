@@ -39,7 +39,29 @@ function localizeQuestion(item) {
 function uiStrings() {
   return typeof InterviewsLocale !== 'undefined'
     ? InterviewsLocale.strings()
-    : { expectedAnswer: 'Resposta esperada', keyPoints: 'Pontos-chave', interviewTip: 'Dica para entrevista', emptyState: 'Nenhuma pergunta encontrada.', countFiltered: (n, t) => `${n} de ${t}`, countTotal: (t) => `${t} perguntas`, filtersPrefix: 'Filtros:', searchFilter: (q) => `busca: "${q}"` }
+    : { expectedAnswer: 'Resposta esperada', keyPoints: 'Pontos-chave', interviewTip: 'Dica para entrevista', emptyState: 'Nenhuma pergunta encontrada.', countFiltered: (n, t) => `${n} de ${t}`, countTotal: (t) => `${t} perguntas`, filtersPrefix: 'Filtros:', searchFilter: (q) => `busca: "${q}"`, paginationShowing: (from, to, total) => `${from}–${to} de ${total}`, paginationPage: (page, totalPages) => `Página ${page} de ${totalPages}`, paginationPrev: 'Anterior', paginationNext: 'Próxima', paginationAria: 'Paginação de perguntas', expandAll: 'Expandir todas', collapseAll: 'Recolher' }
+}
+
+const PAGE_SIZE = 10
+
+const CATEGORY_STYLES = {
+  all: { mark: 'ALL', accent: '#38bdf8' },
+  fundamentals: { mark: 'FD', accent: '#0ea5e9' },
+  manual: { mark: 'MN', accent: '#8b5cf6' },
+  automation: { mark: 'AT', accent: '#22c55e' },
+  api: { mark: 'API', accent: '#f59e0b' },
+  cicd: { mark: 'CI', accent: '#6366f1' },
+  performance: { mark: 'PF', accent: '#ef4444' },
+  security: { mark: 'SC', accent: '#f97316' },
+  agile: { mark: 'AG', accent: '#14b8a6' },
+  behavioral: { mark: 'BH', accent: '#ec4899' },
+}
+
+const DIFFICULTY_STYLES = {
+  all: { mark: 'ALL', accent: '#38bdf8' },
+  junior: { mark: 'JR', accent: '#22c55e', tier: 1 },
+  mid: { mark: 'MD', accent: '#f59e0b', tier: 2 },
+  senior: { mark: 'SR', accent: '#ef4444', tier: 3 },
 }
 
 const QUESTIONS_CORE = [
@@ -498,6 +520,8 @@ let activeCategory = 'all'
 let activeDifficulty = 'all'
 let searchQuery = ''
 let openQuestionId = null
+let currentPage = 1
+let pageAllExpanded = false
 
 function escapeHtml(str) {
   return String(str)
@@ -505,6 +529,40 @@ function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
+}
+
+function getTotalPages(count) {
+  return Math.max(1, Math.ceil(count / PAGE_SIZE))
+}
+
+function findPageForQuestionId(id, filtered) {
+  const index = filtered.findIndex((item) => item.id === id)
+  if (index === -1) return 1
+  return Math.floor(index / PAGE_SIZE) + 1
+}
+
+function clampCurrentPage(filteredCount) {
+  const totalPages = getTotalPages(filteredCount)
+  if (currentPage > totalPages) currentPage = totalPages
+  if (currentPage < 1) currentPage = 1
+  return totalPages
+}
+
+function getPageSlice(filtered) {
+  clampCurrentPage(filtered.length)
+  const start = (currentPage - 1) * PAGE_SIZE
+  return filtered.slice(start, start + PAGE_SIZE)
+}
+
+function scrollToQuestionsList() {
+  document.getElementById('questions')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function goToPage(page, { scroll = true } = {}) {
+  currentPage = page
+  syncUrl()
+  renderQuestions()
+  if (scroll) scrollToQuestionsList()
 }
 
 function getFilteredQuestions() {
@@ -526,34 +584,152 @@ function getFilteredQuestions() {
   })
 }
 
-function renderCategoryChips(container) {
+function getCategoryCounts() {
+  const counts = { all: QUESTIONS.length }
+  QUESTIONS.forEach((item) => {
+    counts[item.category] = (counts[item.category] || 0) + 1
+  })
+  return counts
+}
+
+function getDifficultyCounts() {
+  const counts = { all: QUESTIONS.length }
+  QUESTIONS.forEach((item) => {
+    counts[item.difficulty] = (counts[item.difficulty] || 0) + 1
+  })
+  return counts
+}
+
+function appendChipMark(parentBtn, key, style, filterType) {
+  const mark = document.createElement('span')
+  mark.setAttribute('aria-hidden', 'true')
+
+  if (filterType === 'level' && style.tier) {
+    mark.className = 'interviews-chip-mark interviews-chip-mark--tier'
+    for (let i = 1; i <= 3; i += 1) {
+      const bar = document.createElement('span')
+      bar.className = `interviews-chip-tier-bar${i <= style.tier ? ' is-filled' : ''}`
+      mark.appendChild(bar)
+    }
+  } else {
+    mark.className = 'interviews-chip-mark'
+    mark.textContent = style.mark
+  }
+
+  parentBtn.appendChild(mark)
+  return mark
+}
+
+function createFilterChip({ key, label, count, isActive, filterType, datasetKey, testId, styles }) {
+  const style = styles[key] || styles.all
+  const btn = document.createElement('button')
+  btn.type = 'button'
+  btn.className = `interviews-chip interviews-chip--${filterType}${key === 'all' ? ' interviews-chip--all' : ''} interviews-chip--${key}${isActive ? ' is-active' : ''}`
+  btn.dataset[datasetKey] = key
+  btn.dataset.testid = testId
+  btn.setAttribute('aria-pressed', isActive ? 'true' : 'false')
+  btn.setAttribute('aria-label', `${label}, ${count}`)
+  btn.style.setProperty('--chip-accent', style.accent)
+
+  appendChipMark(btn, key, style, filterType)
+
+  const labelEl = document.createElement('span')
+  labelEl.className = 'interviews-chip-label'
+  labelEl.textContent = label
+
+  const countEl = document.createElement('span')
+  countEl.className = 'interviews-chip-count'
+  countEl.textContent = String(count)
+  countEl.setAttribute('aria-hidden', 'true')
+
+  btn.append(labelEl, countEl)
+  return btn
+}
+
+function getSortedCategoryEntries() {
   const categories = getCategories()
+  const locale = typeof InterviewsLocale !== 'undefined' && InterviewsLocale.getLocale() === 'en' ? 'en' : 'pt-BR'
+  return Object.entries(categories).sort(([keyA, metaA], [keyB, metaB]) => {
+    if (keyA === 'all') return -1
+    if (keyB === 'all') return 1
+    return metaA.label.localeCompare(metaB.label, locale, { sensitivity: 'base' })
+  })
+}
+
+function renderCategoryChips(container) {
+  const counts = getCategoryCounts()
   container.replaceChildren()
-  Object.entries(categories).forEach(([key, meta]) => {
-    const btn = document.createElement('button')
-    btn.type = 'button'
-    btn.className = `interviews-chip${activeCategory === key ? ' is-active' : ''}`
-    btn.dataset.category = key
-    btn.dataset.testid = meta.testId
-    btn.textContent = meta.label
-    btn.setAttribute('aria-pressed', activeCategory === key ? 'true' : 'false')
-    container.appendChild(btn)
+  getSortedCategoryEntries().forEach(([key, meta]) => {
+    container.appendChild(
+      createFilterChip({
+        key,
+        label: meta.label,
+        count: counts[key] ?? 0,
+        isActive: activeCategory === key,
+        filterType: 'category',
+        datasetKey: 'category',
+        testId: meta.testId,
+        styles: CATEGORY_STYLES,
+      }),
+    )
   })
 }
 
 function renderDifficultyChips(container) {
   const difficulty = getDifficulty()
+  const counts = getDifficultyCounts()
   container.replaceChildren()
   Object.entries(difficulty).forEach(([key, meta]) => {
-    const btn = document.createElement('button')
-    btn.type = 'button'
-    btn.className = `interviews-chip${activeDifficulty === key ? ' is-active' : ''}`
-    btn.dataset.difficulty = key
-    btn.dataset.testid = meta.testId
-    btn.textContent = meta.label
-    btn.setAttribute('aria-pressed', activeDifficulty === key ? 'true' : 'false')
-    container.appendChild(btn)
+    container.appendChild(
+      createFilterChip({
+        key,
+        label: meta.label,
+        count: counts[key] ?? 0,
+        isActive: activeDifficulty === key,
+        filterType: 'level',
+        datasetKey: 'difficulty',
+        testId: meta.testId,
+        styles: DIFFICULTY_STYLES,
+      }),
+    )
   })
+}
+
+function updateToggleAllButton() {
+  const btn = document.getElementById('interviews-toggle-all')
+  if (!btn) return
+  const s = uiStrings()
+  const label = pageAllExpanded ? s.collapseAll : s.expandAll
+  btn.textContent = label
+  btn.setAttribute('aria-label', label)
+  btn.setAttribute('aria-pressed', pageAllExpanded ? 'true' : 'false')
+}
+
+function expandCurrentPageCards() {
+  getPageSlice(getFilteredQuestions()).forEach((item) => {
+    const card = document.getElementById(`q-${item.id}`)
+    if (!card) return
+    card.classList.add('is-open')
+    card.querySelector('.interview-card-trigger')?.setAttribute('aria-expanded', 'true')
+  })
+}
+
+function togglePageExpansion() {
+  if (pageAllExpanded) {
+    pageAllExpanded = false
+    openQuestionId = null
+    syncUrl()
+    renderQuestions()
+    return
+  }
+  pageAllExpanded = true
+  expandCurrentPageCards()
+  updateToggleAllButton()
+}
+
+function resetPageExpansion() {
+  pageAllExpanded = false
+  updateToggleAllButton()
 }
 
 function hasActiveFilters() {
@@ -575,6 +751,8 @@ function clearFilters() {
   activeDifficulty = 'all'
   searchQuery = ''
   openQuestionId = null
+  currentPage = 1
+  pageAllExpanded = false
   const searchInput = document.getElementById('interviews-search')
   if (searchInput) searchInput.value = ''
   const categoryContainer = document.getElementById('interviews-category-chips')
@@ -585,12 +763,64 @@ function clearFilters() {
   renderQuestions()
 }
 
+function renderPagination(filteredCount, totalPages) {
+  const nav = document.getElementById('interviews-pagination')
+  if (!nav) return
+
+  nav.replaceChildren()
+
+  if (filteredCount === 0 || totalPages <= 1) {
+    nav.classList.add('is-hidden')
+    return
+  }
+
+  nav.classList.remove('is-hidden')
+  const s = uiStrings()
+  const from = (currentPage - 1) * PAGE_SIZE + 1
+  const to = Math.min(currentPage * PAGE_SIZE, filteredCount)
+
+  const info = document.createElement('p')
+  info.className = 'interviews-pagination-info'
+  info.dataset.testid = 'interviews-pagination-info'
+  info.innerHTML = s.paginationShowing(from, to, filteredCount)
+
+  const controls = document.createElement('div')
+  controls.className = 'interviews-pagination-controls'
+
+  const prevBtn = document.createElement('button')
+  prevBtn.type = 'button'
+  prevBtn.className = 'interviews-pagination-btn'
+  prevBtn.dataset.testid = 'interviews-pagination-prev'
+  prevBtn.textContent = s.paginationPrev
+  prevBtn.disabled = currentPage <= 1
+  prevBtn.addEventListener('click', () => goToPage(currentPage - 1))
+
+  const status = document.createElement('span')
+  status.className = 'interviews-pagination-status'
+  status.dataset.testid = 'interviews-pagination-status'
+  status.textContent = s.paginationPage(currentPage, totalPages)
+
+  const nextBtn = document.createElement('button')
+  nextBtn.type = 'button'
+  nextBtn.className = 'interviews-pagination-btn'
+  nextBtn.dataset.testid = 'interviews-pagination-next'
+  nextBtn.textContent = s.paginationNext
+  nextBtn.disabled = currentPage >= totalPages
+  nextBtn.addEventListener('click', () => goToPage(currentPage + 1))
+
+  controls.append(prevBtn, status, nextBtn)
+  nav.append(info, controls)
+}
+
 function renderQuestions() {
   const list = document.getElementById('interviews-list')
   const meta = document.getElementById('interviews-meta')
   const clearBtn = document.getElementById('interviews-clear-filters')
   const filtered = getFilteredQuestions()
   const total = QUESTIONS.length
+  const totalPages = clampCurrentPage(filtered.length)
+  const pageItems = getPageSlice(filtered)
+  const pageOffset = (currentPage - 1) * PAGE_SIZE
   const s = uiStrings()
   const categories = getCategories()
   const difficulty = getDifficulty()
@@ -628,10 +858,11 @@ function renderQuestions() {
     empty.dataset.testid = 'interviews-empty'
     empty.textContent = s.emptyState
     list.appendChild(empty)
+    renderPagination(0, 1)
     return
   }
 
-  filtered.forEach((item, index) => {
+  pageItems.forEach((item, index) => {
     const localized = localizeQuestion(item)
     const isOpen = openQuestionId === item.id
     const card = document.createElement('article')
@@ -648,7 +879,7 @@ function renderQuestions() {
 
     const num = document.createElement('span')
     num.className = 'interview-card-num'
-    num.textContent = String(index + 1)
+    num.textContent = String(pageOffset + index + 1)
 
     const head = document.createElement('div')
     head.className = 'interview-card-head'
@@ -716,6 +947,7 @@ function renderQuestions() {
     list.appendChild(card)
 
     trigger.addEventListener('click', () => {
+      pageAllExpanded = false
       openQuestionId = isOpen ? null : item.id
       syncUrl()
       renderQuestions()
@@ -724,6 +956,12 @@ function renderQuestions() {
       }
     })
   })
+
+  renderPagination(filtered.length, totalPages)
+  if (pageAllExpanded) {
+    requestAnimationFrame(() => expandCurrentPageCards())
+  }
+  updateToggleAllButton()
 }
 
 function syncUrl() {
@@ -735,6 +973,7 @@ function syncUrl() {
   if (activeDifficulty !== 'all') params.set('level', activeDifficulty)
   if (openQuestionId) params.set('q', openQuestionId)
   if (searchQuery.trim()) params.set('search', searchQuery.trim())
+  if (currentPage > 1) params.set('page', String(currentPage))
   const qs = params.toString()
   const next = `${window.location.pathname}${qs ? `?${qs}` : ''}`
   window.history.replaceState(null, '', next)
@@ -750,18 +989,28 @@ function readUrlParams() {
   const level = params.get('level')
   const q = params.get('q')
   const search = params.get('search')
+  const pageParam = parseInt(params.get('page'), 10)
   const categories = getCategories()
   const difficulty = getDifficulty()
   if (category && categories[category]) activeCategory = category
   if (level && difficulty[level]) activeDifficulty = level
-  if (q && QUESTIONS.some((item) => item.id === q)) openQuestionId = q
   if (search) searchQuery = search
+  if (q && QUESTIONS.some((item) => item.id === q)) openQuestionId = q
+
+  const filtered = getFilteredQuestions()
+  if (openQuestionId) {
+    currentPage = findPageForQuestionId(openQuestionId, filtered)
+  } else if (Number.isFinite(pageParam) && pageParam > 0) {
+    currentPage = pageParam
+    clampCurrentPage(filtered.length)
+  }
 }
 
 function switchLocale() {
   if (typeof InterviewsLocale === 'undefined') return
   InterviewsLocale.toggleLocale()
   InterviewsLocale.applyStaticText()
+  updateToggleAllButton()
   const categoryContainer = document.getElementById('interviews-category-chips')
   const difficultyContainer = document.getElementById('interviews-difficulty-chips')
   renderCategoryChips(categoryContainer)
@@ -783,12 +1032,12 @@ function initInterviews() {
   const categoryContainer = document.getElementById('interviews-category-chips')
   const difficultyContainer = document.getElementById('interviews-difficulty-chips')
   const searchInput = document.getElementById('interviews-search')
-  const expandBtn = document.getElementById('interviews-expand-all')
-  const collapseBtn = document.getElementById('interviews-collapse-all')
+  const toggleAllBtn = document.getElementById('interviews-toggle-all')
   const clearFiltersBtn = document.getElementById('interviews-clear-filters')
   const langToggle = document.getElementById('interviews-lang-toggle')
 
   langToggle?.addEventListener('click', switchLocale)
+  toggleAllBtn?.addEventListener('click', togglePageExpansion)
 
   renderCategoryChips(categoryContainer)
   renderDifficultyChips(difficultyContainer)
@@ -799,6 +1048,8 @@ function initInterviews() {
     searchInput.value = searchQuery
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value
+      currentPage = 1
+      pageAllExpanded = false
       syncUrl()
       renderQuestions()
     })
@@ -808,6 +1059,8 @@ function initInterviews() {
     const btn = e.target.closest('[data-category]')
     if (!btn) return
     activeCategory = btn.dataset.category
+    currentPage = 1
+    pageAllExpanded = false
     renderCategoryChips(categoryContainer)
     syncUrl()
     renderQuestions()
@@ -817,29 +1070,9 @@ function initInterviews() {
     const btn = e.target.closest('[data-difficulty]')
     if (!btn) return
     activeDifficulty = btn.dataset.difficulty
+    currentPage = 1
+    pageAllExpanded = false
     renderDifficultyChips(difficultyContainer)
-    syncUrl()
-    renderQuestions()
-  })
-
-  expandBtn?.addEventListener('click', () => {
-    getFilteredQuestions().forEach((item) => {
-      const card = document.getElementById(`q-${item.id}`)
-      if (card) card.classList.add('is-open')
-    })
-    document.querySelectorAll('.interview-card-trigger').forEach((trigger) => {
-      trigger.setAttribute('aria-expanded', 'true')
-    })
-    document.querySelectorAll('.interview-card-panel').forEach((panel) => {
-      panel.style.display = 'block'
-    })
-    document.querySelectorAll('.interview-card').forEach((card) => {
-      card.classList.add('is-open')
-    })
-  })
-
-  collapseBtn?.addEventListener('click', () => {
-    openQuestionId = null
     syncUrl()
     renderQuestions()
   })
@@ -866,3 +1099,4 @@ function initInterviews() {
 }
 
 document.addEventListener('DOMContentLoaded', initInterviews)
+window.updateInterviewsToggleAllButton = updateToggleAllButton

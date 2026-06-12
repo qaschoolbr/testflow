@@ -21,7 +21,7 @@
   <header class="landing-header" data-testid="interviews-header">
     <div class="landing-header-inner">
       <div class="landing-header-start">
-        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to QA hub">←</a>
+        <a href="/" class="portal-back-link" data-testid="nav-back-catalog" aria-label="Back to TestFlow hub">←</a>
         <a href="/interviews/" class="logo" data-testid="interviews-logo">
           <span class="logo-mark" aria-hidden="true">IV</span>
           QA Interview Prep
@@ -31,8 +31,6 @@
         <a href="#questions" data-testid="nav-questions" data-i18n="nav-questions">Questions</a>
         <a href="#tips" data-testid="nav-tips" data-i18n="nav-tips">Tips</a>
         <a href="/roadmap/" data-testid="nav-roadmap" data-i18n="nav-roadmap">Roadmap</a>
-        <button type="button" class="btn btn-secondary btn-sm interviews-lang-toggle" id="interviews-lang-toggle" data-testid="interviews-lang-toggle" data-i18n="lang-toggle" aria-label="Switch to Portuguese">Português</button>
-        <a href="/" class="btn btn-secondary landing-nav-cta" data-testid="nav-hub" data-i18n="nav-hub">QA hub</a>
       </nav>
     </div>
   </header>
@@ -147,16 +145,32 @@
           </div>
           <div class="interviews-toolbar-actions">
             <button type="button" class="btn btn-secondary btn-sm interviews-clear-filters is-hidden" id="interviews-clear-filters" data-testid="interviews-clear-filters" data-i18n="clear-filters">Clear filters</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="interviews-expand-all" data-testid="interviews-expand-all" data-i18n="expand-all">Expand all</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="interviews-collapse-all" data-testid="interviews-collapse-all" data-i18n="collapse-all">Collapse</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="interviews-toggle-all" data-testid="interviews-toggle-all" aria-pressed="false">Expand all</button>
+            <button type="button" class="interviews-lang-toggle interviews-toolbar-lang btn btn-secondary btn-sm" id="interviews-lang-toggle" data-testid="interviews-lang-toggle" aria-label="Switch to Portuguese">
+              <span class="interviews-lang-toggle-flag" aria-hidden="true">🇧🇷</span>
+              <span class="interviews-lang-toggle-label">Português</span>
+            </button>
           </div>
         </div>
 
-        <div id="interviews-category-chips" class="interviews-filter-chips" role="group" aria-label="Filter by category" data-testid="interviews-category-chips"></div>
-        <div id="interviews-difficulty-chips" class="interviews-difficulty-chips" role="group" aria-label="Filter by level" data-testid="interviews-difficulty-chips"></div>
+        <div class="interviews-filters" data-testid="interviews-filters">
+          <div class="interviews-filter-group interviews-filter-group--level" data-testid="interviews-level-filter">
+            <span class="interviews-filter-label" id="interviews-level-label" data-i18n="filter-level-label">Level</span>
+            <div class="interviews-filter-scroll">
+              <div id="interviews-difficulty-chips" class="interviews-filter-chips interviews-level-chips" role="group" aria-labelledby="interviews-level-label" data-testid="interviews-difficulty-chips"></div>
+            </div>
+          </div>
+          <div class="interviews-filter-group interviews-filter-group--category" data-testid="interviews-category-filter">
+            <span class="interviews-filter-label" id="interviews-category-label" data-i18n="filter-category-label">Category</span>
+            <div class="interviews-filter-scroll">
+              <div id="interviews-category-chips" class="interviews-filter-chips interviews-category-chips" role="group" aria-labelledby="interviews-category-label" data-testid="interviews-category-chips"></div>
+            </div>
+          </div>
+        </div>
 
         <div id="interviews-meta" class="interviews-meta" data-testid="interviews-meta"></div>
         <div id="interviews-list" class="interviews-list" data-testid="interviews-list"></div>
+        <nav id="interviews-pagination" class="interviews-pagination is-hidden" aria-label="Question pagination" data-testid="interviews-pagination"></nav>
       </div>
     </section>
 
@@ -203,7 +217,7 @@
   </main>
 
   <footer class="landing-footer" data-testid="interviews-footer">
-    <p data-i18n="footer-text">TestFlow · QA Interview Prep · <a href="/interviews/QA-INTERVIEW-PREP.md" download>Download PT (.md)</a> · <a href="/interviews/QA-INTERVIEW-PREP-EN.md" download>Download EN (.md)</a> · <a href="/">Back to hub</a></p>
+    <p data-i18n="footer-text">TestFlow · QA Interview Prep · <a href="/interviews/QA-INTERVIEW-PREP.md" download>Download PT (.md)</a> · <a href="/interviews/QA-INTERVIEW-PREP-EN.md" download>Download EN (.md)</a> · <a href="/">TestFlow hub</a></p>
   </footer>
 
   <script src="/interviews/js/interviews-locale.js"></script>

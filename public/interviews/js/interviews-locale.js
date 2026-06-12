@@ -9,7 +9,6 @@
       navQuestions: 'Perguntas',
       navTips: 'Dicas',
       navRoadmap: 'Roadmap',
-      navHub: 'QA hub',
       heroEyebrow: 'Preparação para entrevistas · /interviews/',
       heroTitle: 'As perguntas mais comuns<br /><span class="hero-gradient-text">em entrevistas de QA</span>',
       heroLead: 'Guia interativo com perguntas reais de entrevistas para QA Manual, Automação, API, CI/CD, performance e comportamental — cada uma com <strong>resposta esperada</strong>, pontos-chave e dicas para impressionar o entrevistador. Filtre por categoria, nível ou busque por palavra-chave.',
@@ -39,14 +38,20 @@
       countTotal: (total) => `<strong>${total}</strong> perguntas no acervo`,
       filtersPrefix: 'Filtros:',
       searchFilter: (q) => `busca: "${q}"`,
+      paginationShowing: (from, to, total) => `Exibindo <strong>${from}–${to}</strong> de <strong>${total}</strong>`,
+      paginationPage: (page, totalPages) => `Página ${page} de ${totalPages}`,
+      paginationPrev: 'Anterior',
+      paginationNext: 'Próxima',
+      paginationAria: 'Paginação de perguntas',
       tipsEyebrow: 'Antes da entrevista',
       tipsHeading: 'Dicas para se sair bem',
       tipsSubtitle: 'Além de decorar respostas, entrevistadores avaliam raciocínio, comunicação e experiência real.',
       ctaHeading: 'Continue estudando',
       ctaText: 'Combine este guia com o <a href="/roadmap/">QA Career Roadmap</a> para trilha completa e o <a href="/pyramid/">Test Pyramid Guide</a> para estratégia de automação em entrevistas técnicas.',
       ctaBtn: 'Ver roadmap de carreira',
-      footer: 'TestFlow · QA Interview Prep · <a href="/interviews/QA-INTERVIEW-PREP.md" download>Download PT (.md)</a> · <a href="/interviews/QA-INTERVIEW-PREP-EN.md" download>Download EN (.md)</a> · <a href="/">Voltar ao hub</a>',
+      footer: 'TestFlow · QA Interview Prep · <a href="/interviews/QA-INTERVIEW-PREP.md" download>Download PT (.md)</a> · <a href="/interviews/QA-INTERVIEW-PREP-EN.md" download>Download EN (.md)</a> · <a href="/">Hub TestFlow</a>',
       langToggle: 'English',
+      langToggleFlag: '🇺🇸',
       langToggleAria: 'Mudar para inglês',
       topicFundamentals: 'Fundamentos',
       topicAutomation: 'Automação',
@@ -64,10 +69,12 @@
       tipSandboxBody: 'Referencie portais que você usou: <a href="/cypress/lab.html">Cypress</a>, <a href="/api/">API</a>, <a href="/security/">Security</a>, <a href="/pyramid/">Pirâmide</a>.',
       tipHonestyTitle: 'Seja honesto sobre lacunas',
       tipHonestyBody: 'Não sabe Appium? Diga o que sabe, como aprenderia, e o que já fez de similar (ex.: Playwright mobile).',
-      backLinkAria: 'Voltar ao hub QA',
+      backLinkAria: 'Voltar ao hub TestFlow',
       navAria: 'Navegação do portal de entrevistas',
       filterCategoryAria: 'Filtrar por categoria',
       filterLevelAria: 'Filtrar por nível',
+      filterCategoryLabel: 'Categoria',
+      filterLevelLabel: 'Nível',
       statsAria: 'Destaques do portal de entrevistas',
       heroImgAlt: 'Ilustração de preparação para entrevista QA com pergunta e resposta esperada',
       categories: {
@@ -96,7 +103,6 @@
       navQuestions: 'Questions',
       navTips: 'Tips',
       navRoadmap: 'Roadmap',
-      navHub: 'QA hub',
       heroEyebrow: 'Interview preparation · /interviews/',
       heroTitle: 'The most common questions<br /><span class="hero-gradient-text">in QA interviews</span>',
       heroLead: 'Interactive guide with real interview questions for Manual QA, Automation, API, CI/CD, performance, and behavioral topics — each with an <strong>expected answer</strong>, key points, and tips to impress interviewers. Filter by category, level, or keyword.',
@@ -126,14 +132,20 @@
       countTotal: (total) => `<strong>${total}</strong> questions in the bank`,
       filtersPrefix: 'Filters:',
       searchFilter: (q) => `search: "${q}"`,
+      paginationShowing: (from, to, total) => `Showing <strong>${from}–${to}</strong> of <strong>${total}</strong>`,
+      paginationPage: (page, totalPages) => `Page ${page} of ${totalPages}`,
+      paginationPrev: 'Previous',
+      paginationNext: 'Next',
+      paginationAria: 'Question pagination',
       tipsEyebrow: 'Before the interview',
       tipsHeading: 'Tips to perform well',
       tipsSubtitle: 'Beyond memorizing answers, interviewers assess reasoning, communication, and real experience.',
       ctaHeading: 'Keep studying',
       ctaText: 'Combine this guide with the <a href="/roadmap/">QA Career Roadmap</a> for a full learning path and the <a href="/pyramid/">Test Pyramid Guide</a> for automation strategy in technical interviews.',
       ctaBtn: 'View career roadmap',
-      footer: 'TestFlow · QA Interview Prep · <a href="/interviews/QA-INTERVIEW-PREP.md" download>Download PT (.md)</a> · <a href="/interviews/QA-INTERVIEW-PREP-EN.md" download>Download EN (.md)</a> · <a href="/">Back to hub</a>',
+      footer: 'TestFlow · QA Interview Prep · <a href="/interviews/QA-INTERVIEW-PREP.md" download>Download PT (.md)</a> · <a href="/interviews/QA-INTERVIEW-PREP-EN.md" download>Download EN (.md)</a> · <a href="/">TestFlow hub</a>',
       langToggle: 'Português',
+      langToggleFlag: '🇧🇷',
       langToggleAria: 'Switch to Portuguese',
       topicFundamentals: 'Fundamentals',
       topicAutomation: 'Automation',
@@ -151,10 +163,12 @@
       tipSandboxBody: 'Reference portals you used: <a href="/cypress/lab.html">Cypress</a>, <a href="/api/">API</a>, <a href="/security/">Security</a>, <a href="/pyramid/">Pyramid</a>.',
       tipHonestyTitle: 'Be honest about gaps',
       tipHonestyBody: "Don't know Appium? Say what you do know, how you'd learn, and what similar work you've done (e.g. Playwright mobile).",
-      backLinkAria: 'Back to QA hub',
+      backLinkAria: 'Back to TestFlow hub',
       navAria: 'Interview portal navigation',
       filterCategoryAria: 'Filter by category',
       filterLevelAria: 'Filter by level',
+      filterCategoryLabel: 'Category',
+      filterLevelLabel: 'Level',
       statsAria: 'Interview portal highlights',
       heroImgAlt: 'QA interview prep illustration with question and expected answer',
       categories: {
@@ -247,7 +261,6 @@
       'nav-questions': s.navQuestions,
       'nav-tips': s.navTips,
       'nav-roadmap': s.navRoadmap,
-      'nav-hub': s.navHub,
       'hero-eyebrow': s.heroEyebrow,
       'hero-lead': s.heroLead,
       'hero-questions-btn': s.heroQuestionsBtn,
@@ -262,8 +275,8 @@
       'questions-heading': s.questionsHeading,
       'questions-subtitle': s.questionsSubtitle,
       'clear-filters': s.clearFilters,
-      'expand-all': s.expandAll,
-      'collapse-all': s.collapseAll,
+      'filter-category-label': s.filterCategoryLabel,
+      'filter-level-label': s.filterLevelLabel,
       'tips-eyebrow': s.tipsEyebrow,
       'tips-heading': s.tipsHeading,
       'tips-subtitle': s.tipsSubtitle,
@@ -271,7 +284,6 @@
       'cta-text': s.ctaText,
       'cta-btn': s.ctaBtn,
       'footer-text': s.footer,
-      'lang-toggle': s.langToggle,
       'topic-fundamentals': s.topicFundamentals,
       'topic-automation': s.topicAutomation,
       'topic-api': s.topicApi,
@@ -307,7 +319,17 @@
     if (searchInput) searchInput.placeholder = s.searchPlaceholder
 
     const langBtn = document.querySelector('[data-testid="interviews-lang-toggle"]')
-    if (langBtn) langBtn.setAttribute('aria-label', s.langToggleAria)
+    if (langBtn) {
+      langBtn.setAttribute('aria-label', s.langToggleAria)
+      const flag = langBtn.querySelector('.interviews-lang-toggle-flag')
+      const label = langBtn.querySelector('.interviews-lang-toggle-label')
+      if (flag) flag.textContent = s.langToggleFlag
+      if (label) label.textContent = s.langToggle
+    }
+
+    if (typeof window.updateInterviewsToggleAllButton === 'function') {
+      window.updateInterviewsToggleAllButton()
+    }
 
     const badgeCount = document.querySelector('[data-testid="interviews-hero-badge-count"]')
     if (badgeCount) badgeCount.textContent = s.heroBadgeCount
@@ -325,13 +347,16 @@
     if (nav) nav.setAttribute('aria-label', s.navAria)
 
     const catChips = document.getElementById('interviews-category-chips')
-    if (catChips) catChips.setAttribute('aria-label', s.filterCategoryAria)
+    if (catChips) catChips.setAttribute('aria-labelledby', 'interviews-category-label')
 
     const diffChips = document.getElementById('interviews-difficulty-chips')
-    if (diffChips) diffChips.setAttribute('aria-label', s.filterLevelAria)
+    if (diffChips) diffChips.setAttribute('aria-labelledby', 'interviews-level-label')
 
     const statsStrip = document.querySelector('[data-testid="interviews-stats-strip"]')
     if (statsStrip) statsStrip.setAttribute('aria-label', s.statsAria)
+
+    const paginationNav = document.getElementById('interviews-pagination')
+    if (paginationNav) paginationNav.setAttribute('aria-label', s.paginationAria)
 
     const searchLabel = document.querySelector('.interviews-search-label .visually-hidden')
     if (searchLabel) searchLabel.textContent = s.searchLabel
