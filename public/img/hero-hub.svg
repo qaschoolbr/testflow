@@ -1,43 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="QA training hub illustration">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" role="img" aria-label="Minimal quality assurance shield illustration">
   <defs>
-    <linearGradient id="hub-bg" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#3b82f6" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#6366f1" stop-opacity="0.04"/>
+    <linearGradient id="qa-bg" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b82f6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="hub-accent" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="qa-shield" x1="200" y1="108" x2="280" y2="252" gradientUnits="userSpaceOnUse">
       <stop stop-color="#60a5fa"/>
-      <stop offset="1" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#14b8a6"/>
     </linearGradient>
-    <filter id="hub-shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.2"/>
+    <radialGradient id="qa-glow" cx="50%" cy="48%" r="34%">
+      <stop stop-color="#3b82f6" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="qa-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#020617" flood-opacity="0.35"/>
     </filter>
   </defs>
-  <rect width="480" height="360" rx="16" fill="url(#hub-bg)"/>
-  <rect x="24" y="24" width="432" height="312" rx="12" fill="#1a2332" stroke="#2d3f56" stroke-width="1.5"/>
-  <rect x="44" y="44" width="56" height="10" rx="5" fill="#ef4444" opacity="0.85"/>
-  <rect x="108" y="44" width="56" height="10" rx="5" fill="#f59e0b" opacity="0.85"/>
-  <rect x="172" y="44" width="56" height="10" rx="5" fill="#22c55e" opacity="0.85"/>
-  <text x="60" y="74" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">testflow &#183; QA hub</text>
-  <g filter="url(#hub-shadow)" transform="translate(240 178) scale(1.18) translate(-240 -178)">
-    <circle cx="240" cy="178" r="58" fill="#243044" stroke="url(#hub-accent)" stroke-width="2.5"/>
-    <text x="240" y="172" text-anchor="middle" fill="#e8edf4" font-family="system-ui,sans-serif" font-size="14" font-weight="800">Test</text>
-    <text x="240" y="192" text-anchor="middle" fill="#93c5fd" font-family="system-ui,sans-serif" font-size="14" font-weight="800">Flow</text>
-    <circle cx="118" cy="118" r="26" fill="#1a2332" stroke="#3b82f6" stroke-width="2"/>
-    <text x="118" y="123" text-anchor="middle" fill="#93c5fd" font-size="9" font-family="system-ui,sans-serif" font-weight="700">WEB</text>
-    <circle cx="362" cy="118" r="26" fill="#1a2332" stroke="#10b981" stroke-width="2"/>
-    <text x="362" y="123" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="system-ui,sans-serif" font-weight="700">API</text>
-    <circle cx="92" cy="248" r="26" fill="#1a2332" stroke="#06b6d4" stroke-width="2"/>
-    <text x="92" y="253" text-anchor="middle" fill="#67e8f9" font-size="9" font-family="system-ui,sans-serif" font-weight="700">WS</text>
-    <circle cx="388" cy="248" r="26" fill="#1a2332" stroke="#f59e0b" stroke-width="2"/>
-    <text x="388" y="253" text-anchor="middle" fill="#fcd34d" font-size="9" font-family="system-ui,sans-serif" font-weight="700">KF</text>
-    <circle cx="240" cy="272" r="26" fill="#1a2332" stroke="#ec4899" stroke-width="2"/>
-    <text x="240" y="277" text-anchor="middle" fill="#f9a8d4" font-size="9" font-family="system-ui,sans-serif" font-weight="700">MOB</text>
-    <line x1="144" y1="132" x2="188" y2="158" stroke="#3b82f6" stroke-width="2" opacity="0.65"/>
-    <line x1="336" y1="132" x2="292" y2="158" stroke="#10b981" stroke-width="2" opacity="0.65"/>
-    <line x1="118" y1="228" x2="192" y2="198" stroke="#06b6d4" stroke-width="2" opacity="0.65"/>
-    <line x1="362" y1="228" x2="288" y2="198" stroke="#f59e0b" stroke-width="2" opacity="0.65"/>
-    <line x1="240" y1="234" x2="240" y2="246" stroke="#ec4899" stroke-width="2" opacity="0.65"/>
+
+  <rect width="480" height="360" rx="16" fill="url(#qa-bg)"/>
+  <rect x="24" y="24" width="432" height="312" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+
+  <rect x="44" y="44" width="8" height="8" rx="4" fill="#ef4444" opacity="0.85"/>
+  <rect x="58" y="44" width="8" height="8" rx="4" fill="#f59e0b" opacity="0.85"/>
+  <rect x="72" y="44" width="8" height="8" rx="4" fill="#22c55e" opacity="0.85"/>
+
+  <ellipse cx="240" cy="178" rx="120" ry="100" fill="url(#qa-glow)"/>
+
+  <g filter="url(#qa-shadow)">
+    <path d="M200 124 C200 108 216 100 240 100 C264 100 280 108 280 124 V188 C280 218 240 244 240 244 C240 244 200 218 200 188 Z"
+      fill="url(#qa-shield)" stroke="#bae6fd" stroke-width="2.5"/>
+    <path d="M218 170 L234 188 L266 152" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <rect x="44" y="296" width="392" height="28" rx="8" fill="#0f1419" stroke="#2d3f56"/>
-  <text x="60" y="314" fill="#8b9cb3" font-family="ui-monospace,monospace" font-size="10">Cypress &#183; Playwright &#183; pytest &#183; Appium &#183; k6</text>
+
+  <text x="240" y="286" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="15" font-weight="700">Quality Assurance</text>
+  <text x="240" y="308" text-anchor="middle" fill="#64748b" font-family="system-ui,sans-serif" font-size="11">Practice &#183; learn &#183; improve</text>
 </svg>
