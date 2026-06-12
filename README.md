@@ -30,40 +30,116 @@ npm run validate:interviews-en      # fails if EN content still contains PT frag
 
 ## Quick Start
 
-### Docker (no clone required)
+### Docker (recommended — no clone required)
 
-Pull and run from [Docker Hub](https://hub.docker.com/r/qaschool/testflow) (image namespace `qaschool`; source repo on [GitHub `qaschoolbr/testflow`](https://github.com/qaschoolbr/testflow)):
+Published image: **[`qaschool/testflow`](https://hub.docker.com/r/qaschool/testflow)** on Docker Hub (`linux/amd64` + `linux/arm64`).  
+Source code lives on GitHub at [`qaschoolbr/testflow`](https://github.com/qaschoolbr/testflow).
+
+**Requirements:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose v2).
+
+#### 1. Run TestFlow
 
 ```bash
 docker pull qaschool/testflow:latest
-docker run -d -p 5050:5050 --name testflow qaschool/testflow:latest
+docker run -d \
+  --name testflow \
+  -p 5050:5050 \
+  --restart unless-stopped \
+  qaschool/testflow:latest
 ```
 
-Or with Docker Compose (from this repo):
+#### 2. Verify it is healthy
+
+```bash
+docker ps
+curl http://localhost:5050/health
+```
+
+Expected health response: `{"status":"ok",...}` (MongoDB may take up to ~90s on first start while the in-memory server initializes).
+
+#### 3. Open the app
+
+| What | URL |
+|------|-----|
+| **Home / catalog** | http://localhost:5050/ |
+| **Interview prep** | http://localhost:5050/interviews/ |
+| **API portal** | http://localhost:5050/api/ |
+| **Web app (E2E)** | http://localhost:5050/web/ |
+
+See the full [portal list](#from-source) below.
+
+#### Custom host port
+
+Map host port `8080` instead of `5050`:
+
+```bash
+docker run -d --name testflow -p 8080:5050 qaschool/testflow:latest
+```
+
+Then open http://localhost:8080/
+
+#### Docker Compose (pull published image)
+
+Create a `docker-compose.yml` anywhere:
+
+```yaml
+services:
+  testflow:
+    image: qaschool/testflow:latest
+    container_name: testflow
+    ports:
+      - "5050:5050"
+    restart: unless-stopped
+```
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+#### Day-to-day commands
+
+```bash
+docker logs -f testflow          # follow logs
+docker stop testflow             # stop container
+docker start testflow            # start again
+docker rm -f testflow            # remove container
+docker pull qaschool/testflow:latest && docker run ...   # upgrade to latest image
+```
+
+#### Docker Compose (from this repo — build locally)
+
+For contributors who cloned the repo and want to build from source:
 
 ```bash
 docker compose up --build -d
+docker compose down
 ```
 
-Open **http://localhost:5050** — health check at `/health`.
-
-| Command | Description |
-|---------|-------------|
+| npm script | Description |
+|------------|-------------|
 | `npm run docker:build` | Build image locally as `qaschool/testflow:latest` |
 | `npm run docker:run` | Run container on port 5050 (foreground) |
 | `npm run docker:up` | `docker compose up --build -d` |
 | `npm run docker:down` | Stop compose stack |
 
-**Publish to Docker Hub** (maintainers):
+<details>
+<summary><strong>Maintainers — publish to Docker Hub</strong></summary>
+
+CI: GitHub Actions workflow **Docker Publish** (manual run or tag `v*`).  
+Secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`.
+
+Manual push:
 
 ```bash
 docker login
 docker build -t qaschool/testflow:latest .
 docker push qaschool/testflow:latest
-# optional version tag:
 docker tag qaschool/testflow:latest qaschool/testflow:1.0.0
 docker push qaschool/testflow:1.0.0
 ```
+
+</details>
 
 ### From source
 
