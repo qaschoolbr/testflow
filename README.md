@@ -1,34 +1,71 @@
 # TestFlow
 
-Plataforma de treino para QA: portais interativos, APIs mock e labs práticos para Cypress, Playwright, pytest, REST Assured e mais.
+QA training platform: interactive portals, mock APIs, and hands-on labs for Cypress, Playwright, pytest, REST Assured, and more.
 
-Repositório: [github.com/qaschoolbr/testflow](https://github.com/qaschoolbr/testflow)
+Repository: [github.com/qaschoolbr/testflow](https://github.com/qaschoolbr/testflow)
 
-**Use como alvo compartilhado** ao criar projetos de automação separados (E2E, API, performance, segurança, etc.).
+**Use as a shared target** when building separate automation projects (E2E, API, performance, security, etc.).
 
 ---
 
-## Banco de entrevistas / Interview prep (500 Q&A)
+## Interview prep (500 Q&A)
 
-Material completo para preparação de entrevistas de QA — respostas, níveis (Júnior / Pleno / Sênior), categorias e dicas. **500 perguntas** em português e inglês (portal + markdown).
+Full QA interview preparation material — expected answers, levels (Junior / Mid / Senior), categories, and tips. **500 questions** in English and Portuguese (portal + markdown).
 
-| Idioma | Portal interativo | Markdown (500 Q&A) | GitHub |
-|--------|---------------------|--------------------|--------|
+| Language | Interactive portal | Markdown (500 Q&A) | GitHub |
+|----------|--------------------|--------------------|--------|
 | **English (default)** | [localhost:5050/interviews/](http://localhost:5050/interviews/) | [`QA-INTERVIEW-PREP-EN.md`](public/interviews/QA-INTERVIEW-PREP-EN.md) | [View on GitHub](https://github.com/qaschoolbr/testflow/blob/main/public/interviews/QA-INTERVIEW-PREP-EN.md) |
-| **Português** | [localhost:5050/interviews/?lang=pt](http://localhost:5050/interviews/?lang=pt) | [`QA-INTERVIEW-PREP.md`](public/interviews/QA-INTERVIEW-PREP.md) | [View on GitHub](https://github.com/qaschoolbr/testflow/blob/main/public/interviews/QA-INTERVIEW-PREP.md) |
+| **Portuguese** | [localhost:5050/interviews/?lang=pt](http://localhost:5050/interviews/?lang=pt) | [`QA-INTERVIEW-PREP.md`](public/interviews/QA-INTERVIEW-PREP.md) | [View on GitHub](https://github.com/qaschoolbr/testflow/blob/main/public/interviews/QA-INTERVIEW-PREP.md) |
 
-Regenerar após editar perguntas:
+Regenerate after editing questions:
 
 ```bash
-npm run generate:interviews-extra   # se alterou fontes PT
-npm run generate:interviews-en      # atualiza JS EN (usa cache + core overrides)
-npm run generate:interviews-md      # gera QA-INTERVIEW-PREP.md + QA-INTERVIEW-PREP-EN.md
-npm run validate:interviews-en      # falha se ainda houver PT no conteúdo EN
+npm run generate:interviews-extra   # if PT sources changed
+npm run generate:interviews-en      # rebuild EN JS (cache + core overrides)
+npm run generate:interviews-md      # writes QA-INTERVIEW-PREP.md + QA-INTERVIEW-PREP-EN.md
+npm run validate:interviews-en      # fails if EN content still contains PT fragments
 ```
 
 ---
 
 ## Quick Start
+
+### Docker (no clone required)
+
+Pull and run from [Docker Hub](https://hub.docker.com/r/qaschool/testflow) (image namespace `qaschool`; source repo on [GitHub `qaschoolbr/testflow`](https://github.com/qaschoolbr/testflow)):
+
+```bash
+docker pull qaschool/testflow:latest
+docker run -d -p 5050:5050 --name testflow qaschool/testflow:latest
+```
+
+Or with Docker Compose (from this repo):
+
+```bash
+docker compose up --build -d
+```
+
+Open **http://localhost:5050** — health check at `/health`.
+
+| Command | Description |
+|---------|-------------|
+| `npm run docker:build` | Build image locally as `qaschool/testflow:latest` |
+| `npm run docker:run` | Run container on port 5050 (foreground) |
+| `npm run docker:up` | `docker compose up --build -d` |
+| `npm run docker:down` | Stop compose stack |
+
+**Publish to Docker Hub** (maintainers):
+
+```bash
+docker login
+docker build -t qaschool/testflow:latest .
+docker push qaschool/testflow:latest
+# optional version tag:
+docker tag qaschool/testflow:latest qaschool/testflow:1.0.0
+docker push qaschool/testflow:1.0.0
+```
+
+### From source
 
 ```bash
 git clone https://github.com/qaschoolbr/testflow.git

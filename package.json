@@ -6,11 +6,20 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "docker:build": "docker build -t qaschool/testflow:latest .",
+    "docker:run": "docker run --rm -p 5050:5050 --name testflow qaschool/testflow:latest",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
     "generate:interviews-md": "node scripts/interviews/generate-interviews-markdown.mjs",
     "generate:interviews-extra": "node scripts/interviews/generate-interviews-extra.mjs",
     "generate:interviews-en": "node scripts/interviews/generate-interviews-en.mjs",
     "generate:interviews-en-cache": "node scripts/interviews/generate-interviews-en-cache.mjs",
     "validate:interviews-en": "node scripts/interviews/validate-en-translations.mjs"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "distro": "ubuntu-22.04"
+    }
   },
   "dependencies": {
     "cors": "^2.8.5",

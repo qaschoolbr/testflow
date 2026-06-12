@@ -75,6 +75,7 @@ import {
 
 const app = express()
 const PORT = process.env.PORT || 5050
+const HOST = process.env.HOST || '0.0.0.0'
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -689,8 +690,8 @@ async function start() {
     initMfa()
     const server = createServer(app)
     attachWebSocketServer(server)
-    server.listen(PORT, () => {
-      console.log(`TestFlow running at http://localhost:${PORT}`)
+    server.listen(PORT, HOST, () => {
+      console.log(`TestFlow running at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`)
       console.log(`Catalog:    http://localhost:${PORT}/`)
       console.log(`Web app:    http://localhost:${PORT}/web/`)
       console.log(`API portal: http://localhost:${PORT}/api/`)

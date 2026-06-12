@@ -1,0 +1,19 @@
+services:
+  testflow:
+    build: .
+    image: qaschool/testflow:latest
+    container_name: testflow
+    ports:
+      - "${PORT:-5050}:5050"
+    environment:
+      NODE_ENV: production
+      PORT: 5050
+      HOST: 0.0.0.0
+      MONGOMS_DISTRO: ubuntu-22.04
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5050/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
